@@ -59,3 +59,10 @@ Kiểm tra: `dotnet test RentCar.sln`. Bộ HTTP `tests/week6_checks.py` chỉ d
 - Máy này đã được sao lưu COPY_ONLY có CHECKSUM và chuyển RentCarDb_V2. Thành viên dùng database V2 UTC cũ cần chạy script trên bản của họ; không chỉ kéo code rồi chạy với dữ liệu cũ. Cài mới dùng CreateRentCarDbV2.sql và SeedRentCarDbV2.sql đã cập nhật giờ Việt Nam. Các script BanChuan/v2_1/MigrateRentCarDbToV2 cũ là tài liệu lịch sử, không chạy lại để cập nhật bản hiện tại.
 - Một số DTO của tab yêu cầu/thông báo vẫn có hậu tố Utc: đây là giá trị đã chuyển tại biên trả dữ liệu để trình duyệt đếm ngược chính xác ở mọi múi giờ và giữ dấu đã đọc cũ, không phải cách lưu database. Không cộng giờ thêm trong trang hợp đồng.
 - Kiểm tra sau ghép: 121 ca unit test; 10 nhóm kiểm tra HTTP; luồng tích hợp hợp đồng 10 xe, chống trùng xe cuối, tài xế, giao/nhận đủ xe, quyết toán và hết hạn cọc trên database thử. Đối chiếu 24 bảng sau chuyển giờ: chỉ datetime tăng 7 giờ, dữ liệu khác giữ nguyên.
+
+
+## Header và tìm kiếm cập nhật theo bố cục SIXT
+
+Header trang khách dùng hai hàng: logo và Đội xe/Yêu cầu/Hợp đồng cạnh Đăng nhập | Đăng ký; bên dưới là ba dịch vụ và Điều khoản RentCar (/dieu-khoan). Dấu duyệt chưa đọc và số xe vẫn dùng thành phần cũ. Sidebar giữ bộ lọc; trên điện thoại có nút mở/đóng toàn bộ bộ lọc.
+
+Thanh tìm kiếm được đặt trên ba ảnh dịch vụ và thu gọn. Lịch và giờ có icon trong ô nhập, vẫn nhập tay dd/MM/yyyy và HH:mm 24 giờ. Theo yêu cầu mới nhất, riêng nút Lịch có chữ ở trang chi tiết của thành viên được thay bằng icon; phần khung đặt xe còn lại giữ nguyên. CSS/JS header chỉ dùng cho trang khách; không sửa quản lý hoặc database. Đã biên dịch, kiểm tra 5 kích thước màn hình, trang điều khoản, vị trí khung đặt xe và tìm xe qua trình duyệt.

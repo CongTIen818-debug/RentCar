@@ -19,9 +19,11 @@ public class HomeController(CatalogSearchService searcher, VehicleCatalog catalo
             if (isSearch && search.LocationId is null) throw new DomainException("Vui lòng chọn điểm nhận và trả xe.");
             var result=await searcher.SearchAsync(search,cancellationToken);
             if(search.LocationId.HasValue) selection.SetLocation(search.LocationId.Value);
-            return View(new VehicleFilterViewModel(result.Brands,search.Brands,result.Seats,search.Seats,result.Types,search.Types,
+            var model = new VehicleFilterViewModel(result.Brands,search.Brands,result.Seats,search.Seats,result.Types,search.Types,
                 result.HighestPrice,search.MaxPrice??result.HighestPrice,result.Total,search.PickupAt,search.ReturnAt,isSearch,null,result.Cars)
-                {Locations=locations,LocationId=search.LocationId,Search=search,Page=result.Page,Pages=result.Pages,Transmissions=result.Transmissions,Fuels=result.Fuels});
+                {Locations=locations,LocationId=search.LocationId,Search=search,Page=result.Page,Pages=result.Pages,Transmissions=result.Transmissions,Fuels=result.Fuels};
+            if (Request.Headers["X-RentCar-Catalog"] == "1") return PartialView("_CatalogResults", model);
+            return View(model);
         }
         catch(DomainException ex)
         {
@@ -31,6 +33,8 @@ public class HomeController(CatalogSearchService searcher, VehicleCatalog catalo
         catch(SqlException ex) {logger.LogError(ex,"Unable to search fleet.");Response.StatusCode=503;return View();}
     }
     public IActionResult Privacy()=>View();
+    [HttpGet("dieu-khoan")]
+    public IActionResult Terms()=>View();
     [ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
     public IActionResult Error()=>View(new ErrorViewModel {RequestId=Activity.Current?.Id??HttpContext.TraceIdentifier});
 }

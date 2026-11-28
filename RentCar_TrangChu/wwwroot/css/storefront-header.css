@@ -1,0 +1,152 @@
+/* Shared storefront header and compact search. Management styles are separate. */
+.rentcar-shell { --rentcar-header-height: 144px; grid-template-rows: auto 1fr; }
+.rentcar-shell .storefront-header { grid-column: 1 / -1; display: block; position: sticky; top: 0; z-index: 50; min-width: 0; padding-block: 18px 14px; background: #fff; color: #202020; border-bottom: 1px solid #e7e7e7; box-shadow: 0 3px 14px rgb(0 0 0 / 3%); }
+.storefront-header-top { display: flex; align-items: center; gap: 24px; min-width: 0; }
+.storefront-header .rentcar-brand { margin: 0 auto 0 0; flex-shrink: 0; }
+.storefront-header .rentcar-brand-mark { color: #fff; }
+.storefront-account-tabs { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.storefront-account-tabs > a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 12px; border-radius: 9px; color: #292929; font-size: .88rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.storefront-account-tabs > a:hover, .storefront-account-tabs > a[aria-current="page"] { color: var(--rentcar-orange-ink); background: var(--rentcar-orange-soft); }
+.storefront-account-tabs [data-rental-count] { margin-inline: -4px; }
+.storefront-account { display: inline-flex; align-items: center; flex-shrink: 0; gap: 9px; padding: 10px 0 10px 14px; border-left: 1px solid #e7e7e7; font-size: .9rem; font-weight: 650; }
+.storefront-account a, .storefront-account button { color: #202020; text-decoration: none; }
+.storefront-account button { background: none; padding: 0; border: 0; font: inherit; }
+.storefront-account a:hover, .storefront-account button:hover { color: var(--rentcar-orange-ink); }
+.storefront-account > span { color: #b3b3b3; font-weight: 400; }
+.storefront-account form { margin: 0; }
+.header-customer-name { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-icon { display: inline-block; flex: 0 0 auto; vertical-align: middle; }
+.storefront-services { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px; }
+.storefront-services a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 13px; border: 1px solid transparent; border-radius: 24px; color: #303030; font-size: .9rem; font-weight: 600; text-decoration: none; }
+.storefront-services a:hover, .storefront-services a[aria-current="page"] { color: var(--rentcar-orange-ink); border-color: var(--rentcar-brand-orange); background: #fff9f5; }
+.storefront-header a:focus-visible, .storefront-header button:focus-visible { outline: 2px solid var(--rentcar-brand-orange); outline-offset: 3px; }
+.rentcar-shell .rentcar-workspace { grid-template-rows: 1fr auto; }
+.rentcar-sidebar .rentcar-nav { margin-top: 0; }
+@media (min-width: 601px) { .rentcar-shell .rentcar-sidebar { top: var(--rentcar-header-height); height: calc(100dvh - var(--rentcar-header-height)); } }
+/* Keep the member's fixed booking panel clear of the new two-row header. */
+@media (min-width: 1151px) {
+ .rentcar-shell .vehicle-booking:not(.rental-cost-panel) { top: calc(var(--rentcar-header-height) + 12px); max-height: calc(100dvh - var(--rentcar-header-height) - 24px); }
+}
+/* Calendar and clock icons live within the input outlines; dates remain manually editable. */
+.rentcar-shell .rental-date-entry { display: grid; grid-template-columns: minmax(0, 1fr) 100px; gap: 8px; align-items: center; }
+.rentcar-shell .rental-date-input, .rentcar-shell .rental-time-input { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 46px; padding: 9px 10px; border: 1px solid #d5d5d5; border-radius: 9px; background: #fff; color: #333; }
+.rentcar-shell .rental-date-input:focus-within, .rentcar-shell .rental-time-input:focus-within { border-color: var(--rentcar-brand-orange); box-shadow: 0 0 0 2px #ff5e0014; }
+.rentcar-shell .rental-date-input input, .rentcar-shell .rental-time-input input { width: 100%; min-width: 0; border: 0; border-radius: 0; padding: 0; background: transparent; font-size: .88rem; line-height: 24px; outline: 0; box-shadow: none; font-variant-numeric: tabular-nums; }
+.rentcar-shell .rental-date-input .calendar-icon { display: inline-flex; justify-content: center; align-items: center; flex: 0 0 22px; width: 22px; min-height: 26px; padding: 0; margin: 0; border: 0; border-radius: 3px; background: transparent; color: #333; }
+.rentcar-shell .rental-date-input .calendar-icon:hover { color: var(--rentcar-orange-ink); background: #fff1e8; }
+.rentcar-shell .rental-date-input .calendar-icon:focus-visible { outline: 2px solid var(--rentcar-brand-orange); outline-offset: 2px; }
+.rentcar-shell .rental-time-input .ui-icon { width: 18px; height: 18px; }
+.rentcar-shell .vehicle-booking .rental-date-picker { display: block; }
+.rentcar-shell .vehicle-booking .rental-date-entry { display: grid; grid-template-columns: minmax(0, 1fr) 96px; gap: 7px; }
+.rentcar-shell .vehicle-booking .rental-date-input, .rentcar-shell .vehicle-booking .rental-time-input { min-height: 39px; padding: 6px 8px; gap: 6px; }
+.rentcar-shell .vehicle-booking .rental-date-input input, .rentcar-shell .vehicle-booking .rental-time-input input { padding: 0; font-size: .83rem; border: 0; }
+.rentcar-shell .vehicle-booking .rental-date-input .calendar-icon { background: transparent; color: #333; padding: 0; border: 0; }
+.rentcar-shell .vehicle-booking .rental-date-picker .rental-calendar { top: 43px; }
+/* Search is above service images, with a compact full-width white form. */
+.rentcar-home-light .rental-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; padding: 24px; background: #f5f5f5; color: #242424; border: 1px solid #ececec; border-radius: 18px; margin-bottom: 24px; }
+.rentcar-home-light .rental-intro { grid-column: auto; grid-row: auto; }
+.rentcar-home-light .rental-intro > p:first-child { font-size: .72rem; letter-spacing: .12em; font-weight: 700; color: var(--rentcar-orange-ink); margin: 0 0 7px; }
+.rentcar-home-light .rental-intro h1 { font-size: clamp(25px, 2.3vw, 34px); line-height: 1.15; margin: 0 0 6px; }
+.rentcar-home-light .rental-intro > p:last-child { margin: 0; font-size: .9rem; color: #777; }
+.rentcar-home-light #rental-search { display: grid; grid-column: auto; grid-row: auto; grid-template-columns: minmax(220px, 1fr) minmax(460px, 1.9fr) auto; align-items: start; gap: 12px 16px; padding: 18px; border: 1px solid #e5e5e5; border-radius: 13px; box-shadow: 0 4px 12px rgb(0 0 0 / 3%); }
+.rentcar-home-light #rental-search .rental-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rentcar-home-light #rental-search label { font-size: .79rem; margin-bottom: 7px; }
+.rentcar-home-light #rental-search .rental-location select { margin: 0; min-height: 46px; padding: 10px; border-color: #d5d5d5; border-radius: 9px; font-size: .86rem; }
+.rentcar-home-light #rental-search .rental-location p { font-size: .72rem; margin: 6px 0 0; }
+.rentcar-home-light #rental-search > button { grid-column: 3; grid-row: 1; margin: 26px 0 0; min-height: 46px; padding: 10px 20px; border-radius: 9px; }
+.search-options { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding-top: 8px; border-top: 1px solid #efefef; }
+.rentcar-home-light #rental-search .search-options label { margin: 0; color: #777; font-weight: 500; }
+.rentcar-home-light #rental-search .search-options select { width: auto; min-width: 180px; padding: 6px 10px; font-size: .8rem; border-color: #ddd; }
+.rentcar-terms { max-width: 920px; margin-inline: auto; }
+.rentcar-terms h1 { font-size: clamp(28px, 3vw, 40px); font-weight: 750; }
+.terms-intro { color: #777; line-height: 1.8; max-width: 740px; }
+.rentcar-terms section { padding: 24px 0; border-top: 1px solid #e6e6e6; }
+.rentcar-terms section h2 { font-size: 1.2rem; font-weight: 700; margin-bottom: 12px; }
+.rentcar-terms section p { line-height: 1.85; }
+@media (max-width: 1250px) {
+ .rentcar-home-light #rental-search { grid-template-columns: minmax(0, 1fr) auto; }
+ .rentcar-home-light #rental-search .rental-dates { grid-column: 1 / -1; grid-row: 2; }
+ .rentcar-home-light #rental-search > button { grid-column: 2; grid-row: 1; }
+ .search-options { grid-row: 3; }
+}
+@media (max-width: 1000px) {
+ .storefront-header-top { flex-wrap: wrap; gap: 10px 18px; }
+ .storefront-account-tabs { order: 3; flex-basis: 100%; justify-content: flex-end; }
+ .storefront-account-tabs > a { padding-block: 7px; }
+ .storefront-services { margin-top: 10px; gap: 5px; }
+ .storefront-services a { font-size: .8rem; padding-inline: 9px; }
+}
+@media (max-width: 700px) {
+ .rentcar-shell .storefront-header { position: static; padding-block: 14px 12px; }
+ .storefront-header .rentcar-brand { font-size: 1.15rem; gap: 8px; }
+ .storefront-header .rentcar-brand-mark { width: 35px; height: 35px; border-radius: 10px; }
+ .storefront-header .rentcar-brand small { font-size: .65rem; }
+ .storefront-account { gap: 6px; font-size: .79rem; padding-left: 0; border: 0; }
+ .storefront-account > .ui-icon { width: 17px; height: 17px; }
+ .storefront-account-tabs { justify-content: space-between; gap: 0; }
+ .storefront-account-tabs > a { gap: 5px; padding: 9px 6px; font-size: .76rem; }
+ .storefront-account-tabs svg { width: 17px; height: 17px; }
+ .storefront-services a { flex: 1 1 calc(50% - 8px); font-size: .76rem; padding: 8px 4px; gap: 6px; }
+ .storefront-services .ui-icon { width: 17px; height: 17px; }
+ .header-customer-name { max-width: 110px; }
+ .rentcar-home-light .rental-hero { padding: 16px; }
+ .rentcar-home-light #rental-search { padding: 14px; grid-template-columns: minmax(0, 1fr); }
+ .rentcar-home-light #rental-search .rental-dates { grid-column: auto; grid-row: auto; grid-template-columns: minmax(0, 1fr); }
+ .rentcar-home-light #rental-search > button { grid-column: auto; grid-row: auto; margin-top: 0; }
+ .search-options { grid-row: auto; flex-wrap: wrap; }
+ .rentcar-home-light #rental-search .search-options select { width: 100%; }
+ .rentcar-shell .rentcar-sidebar { position: static; height: auto; }
+}
+@media (max-width: 600px) { .rentcar-shell { grid-template-rows: auto auto 1fr; } }
+.mobile-filter-toggle { display: none; }
+@media (max-width: 600px) {
+ .rentcar-sidebar.has-filters .mobile-filter-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; border: 1px solid #e1e1e1; border-radius: 9px; padding: 10px 13px; background: #fff; color: #333; font-weight: 650; }
+ .rentcar-sidebar.has-filters:not(.is-filter-open) .rentcar-nav, .rentcar-sidebar.has-filters:not(.is-filter-open) .vehicle-filters { display: none; }
+ .rentcar-sidebar.has-filters { padding-block: 12px; }
+ .rentcar-sidebar.has-filters.is-filter-open .rentcar-nav { margin-top: 12px; }
+}
+/* Full-width gray hero; the two-row search bridges the gray and white backgrounds. */
+.rentcar-home-light .rentcar-content { padding: 0 0 28px; }
+.rentcar-home-light .rental-hero { --home-search-height: 220px; position: relative; display: block; padding: 0; margin: 0 0 28px; border: 0; border-radius: 0; background: transparent; overflow: visible; color: #fff; }
+.rentcar-home-light .rental-intro { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: clamp(350px, 27vw, 440px); padding: 32px 32px calc(var(--home-search-height) / 2 + 28px); background: linear-gradient(110deg, #272b2e 0%, #30383e 48%, #738089 100%); }
+.rentcar-home-light .rental-intro > p, .rentcar-home-light .rental-intro > h1 { position: relative; z-index: 1; max-width: 47%; }
+.rentcar-home-light .rental-intro > p:first-child { color: #ff984f; }
+.rentcar-home-light .rental-intro h1 { color: #fff; text-wrap: balance; }
+.rentcar-home-light .rental-intro > p:nth-of-type(2) { margin: 2px 0 0; color: #d2d6d9; font-size: .9rem; }
+.rental-hero-image { position: absolute; z-index: 0; top: 0; right: 0; width: auto; max-width: 78%; height: calc(100% - var(--home-search-height) / 2 + 10px); object-fit: contain; object-position: right center; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent, #000 22%), linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 22%), linear-gradient(to bottom, #000 82%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.rentcar-home-light #rental-search { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: start; gap: 10px 16px; margin: calc(var(--home-search-height) / -2) 24px 0; padding: 16px 18px; border: 5px solid var(--rentcar-brand-orange); border-radius: 14px; background: #fff; box-shadow: 0 10px 28px rgb(0 0 0 / 13%); }
+.rentcar-home-light #rental-search .rental-location { grid-column: 1 / -1; grid-row: 1; }
+.rentcar-home-light #rental-search .rental-dates { grid-column: 1 / 3; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rentcar-home-light #rental-search > button { grid-column: 3; grid-row: 2; min-height: 46px; margin: 25px 0 0; }
+.rentcar-home-light #rental-search .rental-location p { display: inline; margin-right: 10px; line-height: 1.7; }
+.rentcar-home-light #rental-search .rental-location select { margin-bottom: 3px; }
+.rentcar-home-light #rental-search > p[role="alert"] { grid-column: 1 / -1; grid-row: 3; margin-bottom: 0; }
+.sidebar-sort { margin: 18px 0; }
+.sidebar-sort label { display: block; margin-bottom: 8px; font-size: .85rem; color: #555; font-weight: 650; }
+.sidebar-sort select { width: 100%; min-width: 0; padding: 10px; border: 1px solid #d2d2d2; border-radius: 8px; background: #fff; color: #333; font-size: .85rem; }
+.sidebar-sort select:focus-visible { outline: 2px solid var(--rentcar-brand-orange); outline-offset: 2px; }
+@media (max-width: 1000px) and (min-width: 701px) {
+ .rentcar-home-light .rental-intro { padding-inline: 22px; min-height: 355px; }
+ .rentcar-home-light .rental-intro > p, .rentcar-home-light .rental-intro > h1 { max-width: 52%; }
+ .rentcar-home-light .rental-intro h1 { font-size: 27px; }
+ .rentcar-home-light #rental-search { margin-inline: 16px; padding: 14px; gap: 10px; }
+ .rentcar-home-light #rental-search .rental-dates { gap: 10px; }
+ .rentcar-home-light #rental-search .rental-date-entry { grid-template-columns: minmax(0, 1fr) 85px; gap: 5px; }
+ .rentcar-home-light #rental-search .rental-date-input, .rentcar-home-light #rental-search .rental-time-input { padding-inline: 6px; gap: 5px; }
+}
+@media (max-width: 700px) {
+ .rentcar-home-light .rental-intro { min-height: 430px; padding: 22px 18px calc(var(--home-search-height) / 2 + 172px); justify-content: flex-start; }
+ .rentcar-home-light .rental-intro > p, .rentcar-home-light .rental-intro > h1 { max-width: 100%; }
+ .rentcar-home-light .rental-intro h1 { font-size: 25px; }
+ .rental-hero-image { top: auto; bottom: calc(var(--home-search-height) / 2 + 8px); width: 100%; max-width: 100%; height: auto; max-height: 160px; object-position: right bottom; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 88%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 88%, transparent); }
+ .rentcar-home-light #rental-search { margin-inline: 12px; padding: 12px; grid-template-columns: minmax(0, 1fr); border-width: 4px; }
+ .rentcar-home-light #rental-search .rental-location { grid-column: 1; grid-row: 1; }
+ .rentcar-home-light #rental-search .rental-dates { grid-column: 1; grid-row: 2; grid-template-columns: minmax(0, 1fr); }
+ .rentcar-home-light #rental-search > button { grid-column: 1; grid-row: 3; margin: 0; }
+ .rentcar-home-light #rental-search > p[role="alert"] { grid-row: auto; }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+ .rentcar-home-light #rental-search .rental-date-entry { grid-template-columns: minmax(0, 1fr); }
+ .rentcar-home-light #rental-search > button { align-self: end; margin-top: 0; }
+}

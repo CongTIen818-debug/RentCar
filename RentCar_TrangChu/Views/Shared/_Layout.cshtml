@@ -9,22 +9,20 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/rentcar-layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront-header.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront-dark.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront-drawer.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront-benefits.css" asp-append-version="true" />
 </head>
-<body class="rentcar-shell @ViewData["BodyClass"]">
+<body class="rentcar-shell rentcar-dark @ViewData["BodyClass"]">
     <a class="skip-link" href="#main-content">Đến nội dung chính</a>
-    <aside class="rentcar-sidebar" aria-label="Thanh bên">
+    <header class="rentcar-header storefront-header">
+        <div class="storefront-header-top">
         <a class="rentcar-brand" asp-controller="Home" asp-action="Index">
             <span class="rentcar-brand-mark" aria-hidden="true">R</span>
             <span>Rent<span class="rentcar-accent">Car</span><small>Thuê xe tự lái</small></span>
         </a>
-        <nav class="rentcar-nav" aria-label="Điều hướng chính">
-            <a asp-controller="Home" asp-action="Index"
-               aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "page" : null)">
-                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
-                </svg>
-                Trang chủ
-            </a>
+            <nav class="storefront-account-tabs" aria-label="Thuê xe của tôi">
             <a asp-controller="Rental" asp-action="Index" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Rental" ? "page" : null)">
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m4 14 1-5h14l1 5v5h-3v-2H7v2H4zM4 14h16M7 9l2-4h6l2 4"/></svg>
                 Đội xe (<span data-rental-count>@Selection.Read().Count</span>)
@@ -40,6 +38,44 @@
                     <span>Hợp đồng của tôi</span>
                 </a>
             }
+            </nav>
+            <div class="storefront-account">
+                <partial name="_UiIcon" model='@("user")' />
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("KHACHHANG"))
+                    { <a asp-controller="CustomerAccount" asp-action="Profile" class="header-customer-name">@User.Identity.Name</a> }
+                    else
+                    { <a href="@Url.Content("~/QuanLy")">Trang quản lý</a> }
+                    <span aria-hidden="true">|</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit">Đăng xuất</button></form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                    <span aria-hidden="true">|</span>
+                    <a asp-controller="Account" asp-action="Register">Đăng ký</a>
+                }
+            </div>
+        </div>
+        <nav class="storefront-services" aria-label="Dịch vụ và điều khoản">
+            <button type="button" class="drawer-toggle" data-sidebar-toggle aria-controls="storefront-sidebar" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16" /></svg><span>Danh mục</span></button>
+            <a href="/dich-vu/thue-xe-tu-lai" aria-current="@(Context.Request.Path == "/dich-vu/thue-xe-tu-lai" ? "page" : null)"><partial name="_UiIcon" model='@("car")' />Thuê xe tự lái</a>
+            <a href="/dich-vu/thue-xe-kem-tai-xe" aria-current="@(Context.Request.Path == "/dich-vu/thue-xe-kem-tai-xe" ? "page" : null)"><partial name="_UiIcon" model='@("driver")' />Thuê xe kèm tài xế</a>
+            <a href="/dich-vu/thue-xe-su-kien" aria-current="@(Context.Request.Path == "/dich-vu/thue-xe-su-kien" ? "page" : null)"><partial name="_UiIcon" model='@("event")' />Thuê xe cho sự kiện</a>
+            <a asp-controller="Home" asp-action="Terms" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Terms" ? "page" : null)"><partial name="_UiIcon" model='@("file")' />Điều khoản RentCar</a>
+        </nav>
+    </header>
+    <aside id="storefront-sidebar" tabindex="-1" class="rentcar-sidebar @(IsSectionDefined("Sidebar") ? "has-filters" : null)" aria-label="Thanh bên">
+        <div class="drawer-heading"><strong>@(IsSectionDefined("Sidebar") ? "Bộ lọc xe" : "Điều hướng")</strong><button type="button" data-sidebar-close aria-label="Đóng thanh bên">×</button></div>
+        <nav class="rentcar-nav" aria-label="Điều hướng chính">
+            <a asp-controller="Home" asp-action="Index"
+               aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "page" : null)">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" />
+                </svg>
+                Trang chủ
+            </a>
             @if(User.IsInRole("KHACHHANG"))
             {
                 <a asp-controller="CustomerAccount" asp-action="Profile" aria-current="@(ViewContext.RouteData.Values["controller"]?.ToString()=="CustomerAccount"?"page":null)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg>Hồ sơ của tôi</a>
@@ -48,27 +84,8 @@
         </nav>
         @await RenderSectionAsync("Sidebar", required: false)
     </aside>
+    <button type="button" class="drawer-backdrop" data-sidebar-close aria-label="Đóng thanh bên" hidden></button>
     <div class="rentcar-workspace">
-        <header class="rentcar-header">
-            <span>@ViewData["Title"]</span>
-            @if (User.Identity?.IsAuthenticated == true)
-            {
-                <form asp-controller="Account" asp-action="Logout" method="post" class="ms-auto d-flex gap-2 align-items-center">
-                    @if(User.IsInRole("KHACHHANG")) { <a class="account-header-link" asp-controller="CustomerAccount" asp-action="Profile">@User.Identity.Name</a> }
-                    else { <span>@User.Identity.Name</span> }
-                    @if (!User.IsInRole("KHACHHANG"))
-                    {
-                        <a class="btn management-primary" href="@Url.Content("~/QuanLy")">Trang quản lý</a>
-                    }
-                    <button class="btn management-primary" type="submit">Đăng xuất</button>
-                </form>
-            }
-            else
-            {
-                <a class="account-header-link ms-auto me-3 small" asp-controller="CustomerAccount" asp-action="ForgotPassword">Quên mật khẩu?</a>
-                <a class="btn management-primary" asp-controller="Account" asp-action="Login">Đăng nhập</a>
-            }
-        </header>
         <main id="main-content" class="rentcar-content" tabindex="-1">
             @if (TempData["CustomerMessage"] is string message)
             {
@@ -80,9 +97,11 @@
     </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/storefront-header.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/customer-requests.js" asp-append-version="true"></script>
     <script src="~/js/customer-fleet.js" asp-append-version="true"></script>
+    <script src="~/js/catalog-pagination.js" asp-append-version="true"></script>
     <script src="~/js/customer-account.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

@@ -39,27 +39,31 @@
         }
 
         function render() {
-            calendar.replaceChildren();
-            const heading = document.createElement('div');
-            heading.className = 'calendar-heading';
-            const title = document.createElement('span');
-            title.setAttribute('aria-live', 'polite');
-            title.textContent = 'Tháng ' + (month.getMonth() + 1) + ' / ' + month.getFullYear();
-            for (const direction of [-1, 1]) {
-                const button = document.createElement('button');
-                button.type = 'button';
-                button.textContent = direction === -1 ? '‹' : '›';
-                button.setAttribute('aria-label', direction === -1 ? 'Tháng trước' : 'Tháng sau');
-                button.addEventListener('click', () => {
-                    month = new Date(month.getFullYear(), month.getMonth() + direction, 1);
-                    render();
-                    calendar.querySelector(direction === -1
-                        ? '.calendar-heading button:first-child' : '.calendar-heading button:last-child').focus();
-                });
-                heading.append(button);
-                if (direction === -1) heading.append(title);
+            // Keep month controls mounted so clicks and focus remain inside the picker.
+            if (!calendar.querySelector('.calendar-heading')) {
+                const heading = document.createElement('div');
+                heading.className = 'calendar-heading';
+                const title = document.createElement('span');
+                title.setAttribute('aria-live', 'polite');
+                title.textContent = 'Tháng ' + (month.getMonth() + 1) + ' / ' + month.getFullYear();
+                for (const direction of [-1, 1]) {
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.textContent = direction === -1 ? '‹' : '›';
+                    button.setAttribute('aria-label', direction === -1 ? 'Tháng trước' : 'Tháng sau');
+                    button.addEventListener('click', () => {
+                        month = new Date(month.getFullYear(), month.getMonth() + direction, 1);
+                        render();
+                        calendar.querySelector(direction === -1
+                            ? '.calendar-heading button:first-child' : '.calendar-heading button:last-child').focus();
+                    });
+                    heading.append(button);
+                    if (direction === -1) heading.append(title);
+                }
+                calendar.append(heading);
             }
-            calendar.append(heading);
+            calendar.querySelector('.calendar-heading span').textContent = 'Tháng ' + (month.getMonth() + 1) + ' / ' + month.getFullYear();
+            calendar.querySelector('.calendar-days')?.remove();
             const grid = document.createElement('div');
             grid.className = 'calendar-days';
             for (const day of ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN']) {

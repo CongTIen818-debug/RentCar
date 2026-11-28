@@ -8,7 +8,7 @@ public static class ServiceContent
     public static ServicePageViewModel Create(string slug, IReadOnlyList<VehicleSearchResult> cars) => slug switch
     {
         "thue-xe-tu-lai" => new(slug, "Thuê xe tự lái", "Cầm lái chiếc xe bạn thích. Tự chọn nhịp đi cho hành trình.",
-            "/images/services/self-drive.png",
+            "/images/services/self-drive-showroom.png",
             "Một chuyến nghỉ dưỡng, buổi gặp gỡ quan trọng hay đơn giản là trải nghiệm chiếc xe bạn yêu thích: RentCar giúp bạn chọn từng chiếc xe cụ thể, kiểm tra lịch trống và gom nhiều xe vào cùng danh sách thuê.",
             [
                 new("Riêng tư trên từng chặng đường", "Bạn chủ động lịch trình, điểm dừng và người đồng hành. Xe hai chỗ phù hợp chuyến đi đôi; sedan và SUV dành cho nhóm cần thêm không gian."),
