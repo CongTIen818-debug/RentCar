@@ -33,7 +33,7 @@ public sealed class VehicleDetailVm
     public DateTime StartAt { get; set; }
     public DateTime EndAt { get; set; }
     public List<PickupLocation> Locations { get; set; } = new();
-    /// <summary>Email hoặc số điện thoại khách mà nhân viên đã nhập khi đặt hộ; giữ lại để không phải gõ lại sau khi có lỗi.</summary>
+    ///                                                                                                                                
     public string? CustomerKey { get; set; }
 }
 
@@ -57,11 +57,11 @@ public sealed class ContractVm
     public bool CanConfirm { get; set; }
     public decimal Paid { get; set; }
     public ContractBalance Balance { get; set; } = new(0, 0, 0, 0);
-    /// <summary>UC-03 A4: đã quá 4 giờ kể từ giờ nhận xe mà chưa bàn giao.</summary>
+    ///                                                                              
     public bool NoShowAvailable { get; set; }
 }
 
-/// <summary>v8 (#13): dữ liệu cho trang biên nhận đặt cọc.</summary>
+///                                                                  
 public sealed class DepositReceiptVm
 {
     public RentalContract Contract { get; set; } = null!;

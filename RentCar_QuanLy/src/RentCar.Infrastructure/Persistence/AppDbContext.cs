@@ -7,7 +7,7 @@ using RentCar.Domain.Entities;
 
 namespace RentCar.Infrastructure.Persistence;
 
-/// <summary>DbContext ánh xạ vào CSDL RentCarDb có sẵn (script database/RentCarDb_BanChuan.sql), không tạo lại bảng bằng migration.</summary>
+///                                                                                                                                           
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options), IAppDbContext
 {
     public DbSet<Role> Roles => Set<Role>();
@@ -42,10 +42,10 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     public Task<int> ExecuteSqlAsync(FormattableString sql, CancellationToken ct = default) =>
         Database.ExecuteSqlAsync(sql, ct);
 
-    /// <summary>
-    /// Trigger trong CSDL dùng RAISERROR (mã 50000) cho vi phạm nghiệp vụ như chồng lịch xe (BR-01, BR-11).
-    /// Chuyển thành lỗi 409 để tầng giao diện hiển thị đúng thông báo.
-    /// </summary>
+    ///          
+                                                                                                            
+                                                                       
+                  
     public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
     {
         try
@@ -61,6 +61,6 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
-        // datetime2 stores Vietnam wall-clock time (UTC+7); no UTC storage converter.
+                                                                                      
     }
 }

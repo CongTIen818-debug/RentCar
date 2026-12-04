@@ -245,5 +245,170 @@
     },
     "sourceName": "RichCars",
     "sourceUrl": "https://richcars.vn/vi/richcars-dich-vu-thue-xe-sang-uy-tin-lau-doi/"
+  },
+  {
+    "name": "Rolls-Royce Cullinan",
+    "edition": "Black Badge",
+    "description": "SUV siêu sang với dáng vẻ bề thế và không gian hành khách rộng rãi. Cấu hình Black Badge phù hợp cho chuyến đi nghỉ dưỡng và những dịp đón tiếp trang trọng.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/rolls-royce-cullinan-2025-black-badge/"
+  },
+  {
+    "name": "Bentley Continental GT",
+    "edition": "Centenary",
+    "description": "Mẫu grand tourer hai cửa kết hợp đường nét thanh lịch với không gian nội thất cao cấp. Ngoại thất trắng tạo hình ảnh tinh tế cho những chuyến đi cuối tuần.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/bentley-continental-gt-2019-ki-niem-100-nam/"
+  },
+  {
+    "name": "Bentley Bentayga",
+    "edition": "First Edition",
+    "description": "Bentayga mang phong cách SUV sang trọng cùng vị trí ngồi cao. Phiên bản First Edition phù hợp với hành trình gia đình hoặc sử dụng kèm tài xế.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/bentley-bentayga-first-edition-2020/"
+  },
+  {
+    "name": "Rolls-Royce Wraith",
+    "edition": "Coupe",
+    "description": "Wraith nổi bật với thân xe dài, cấu hình hai cửa và đường mui vuốt về phía sau. Ngoại thất trắng phù hợp với sự kiện và những hành trình cần dấu ấn riêng.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/rolls-royce-wraith/"
+  },
+  {
+    "name": "Mercedes-AMG G63",
+    "edition": "AMG",
+    "description": "G63 giữ phom dáng vuông vức đặc trưng của G-Class và thiết kế AMG mạnh mẽ. Xe phù hợp với người yêu SUV nổi bật và những chuyến đi cùng nhóm nhỏ.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/mercedes-amg-g63-2022-2/"
+  },
+  {
+    "name": "Lamborghini Urus",
+    "edition": "V8",
+    "description": "Urus kết hợp phong cách Lamborghini với tính linh hoạt của một chiếc SUV. Ngoại thất xám tạo vẻ hiện đại cho hành trình cá nhân, chuyến đi nhóm hoặc sự kiện.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/lamborghini-urus-20213/"
+  },
+  {
+    "name": "Nissan GT-R Nismo",
+    "edition": "R35",
+    "description": "GT-R Nismo mang diện mạo thể thao với chi tiết khí động học và điểm nhấn đỏ. Đây là lựa chọn dành cho người yêu xe hiệu năng cao của Nhật Bản.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/nissan-g-tr-nismo-r35/"
+  },
+  {
+    "name": "Porsche 718 Cayman",
+    "edition": "PDK",
+    "description": "718 Cayman là mẫu coupe hai chỗ với động cơ đặt giữa, dáng xe gọn và màu vàng nổi bật. Cấu hình hai chỗ của RentCar chỉ hỗ trợ tự lái.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/porsche-718-cayman-2021/"
+  },
+  {
+    "name": "Morgan Plus Six",
+    "edition": "Roadster",
+    "description": "Morgan Plus Six kết hợp kiểu dáng roadster cổ điển với nền tảng vận hành hiện đại. Màu đỏ mận phù hợp cho những dịp cần phong cách khác biệt.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/8951/"
+  },
+  {
+    "name": "Mercedes-Maybach S450",
+    "edition": "Maybach",
+    "description": "Mercedes-Maybach S450 chú trọng không gian hàng ghế sau và vẻ ngoài trang trọng. Xe phù hợp để tiếp khách, đi công tác hoặc thuê kèm tài xế.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Sơn Tùng Auto",
+    "sourceUrl": "https://sontungauto.vn/listings/mercedes-benz-s450-maybach-2022/"
+  },
+  {
+    "name": "Ferrari SF90 XX Stradale",
+    "edition": "XX Stradale",
+    "description": "SF90 XX Stradale nổi bật với cánh gió cố định và thiết kế khí động học đậm chất đường đua. Hệ truyền động hybrid kết hợp động cơ V8 tăng áp kép với mô-tơ điện.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Hybrid"
+    },
+    "sourceName": "Romans International",
+    "sourceUrl": "https://www.romansinternational.com/used/cars/ferrari/sf90/xx-stradale-4939"
+  },
+  {
+    "name": "Ferrari 488 Pista Spider",
+    "edition": "Pista Spider",
+    "description": "488 Pista Spider mang cấu hình mui mở và phong cách thể thao của Ferrari. Ngoại thất xám bạc cùng sọc trang trí tạo điểm nhấn cho bộ sưu tập siêu xe.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Romans International",
+    "sourceUrl": "https://www.romansinternational.com/used/cars/ferrari/488-pista/spider-4428"
+  },
+  {
+    "name": "Lamborghini Aventador",
+    "edition": "LP 780-4 Ultimae",
+    "description": "Aventador Ultimae sở hữu đường nét góc cạnh và động cơ V12. Ngoại thất đen nhám mang diện mạo mạnh mẽ cho những hành trình và dịp đặc biệt.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Romans International",
+    "sourceUrl": "https://www.romansinternational.com/used/cars/lamborghini/aventador/lp-780-4-ultimae-3918"
+  },
+  {
+    "name": "McLaren 765LT Spider",
+    "edition": "LT Spider",
+    "description": "McLaren 765LT Spider kết hợp cấu hình mui mở với thân xe mang phong cách Longtail. Ngoại thất xanh dương nổi bật phù hợp để tạo điểm nhấn cho sự kiện.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Romans International",
+    "sourceUrl": "https://www.romansinternational.com/used/cars/mclaren/765lt/spider-4928"
+  },
+  {
+    "name": "Lamborghini Huracan STO",
+    "edition": "STO",
+    "description": "Huracan STO mang phong cách đường đua với cánh gió lớn và các chi tiết khí động học rõ nét. Ngoại thất xám cùng điểm nhấn xanh lá khác biệt với Huracan hiện có trong RentCar.",
+    "specifications": {
+      "Hộp số": "Tự động",
+      "Nhiên liệu": "Xăng"
+    },
+    "sourceName": "Romans International",
+    "sourceUrl": "https://www.romansinternational.com/used/cars/lamborghini/huracan/sto-4808"
   }
 ]

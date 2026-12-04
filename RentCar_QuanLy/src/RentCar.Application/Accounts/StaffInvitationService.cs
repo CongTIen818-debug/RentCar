@@ -5,31 +5,31 @@ using RentCar.Domain.Entities;
 
 namespace RentCar.Application.Accounts;
 
-/// <summary>Trạng thái hiển thị của một mã đăng ký nhân viên.</summary>
+///                                                                     
 public enum InvitationStatus { Pending, Used, Expired, Revoked }
 
-/// <summary>Một dòng trong danh sách mã đăng ký. Không chứa mã thô hay bản băm.</summary>
+///                                                                                       
 public sealed record StaffInvitationItem(int Id, string Email, string FullName, string RoleName, string RoleCode,
     DateTime IssuedAt, DateTime ExpiresAt, DateTime? UsedAt, string IssuedByName, InvitationStatus Status);
 
-/// <summary>Kết quả cấp mã. Code là mã thô, chỉ được hiện cho quản trị viên đúng một lần.</summary>
+///                                                                                                 
 public sealed record IssuedStaffCode(string Code, string Email, string FullName, string RoleName, DateTime ExpiresAt);
 
-/// <summary>Dữ liệu nhân viên gửi lên khi tự đăng ký bằng mã. Họ tên và vai trò lấy từ mã, không nhập lại.</summary>
+///                                                                                                                  
 public sealed record StaffRedeemRequest(string Code, string Email, string? Phone, string Password, string ConfirmPassword);
 
-/// <summary>Một dòng thô đọc từ CSDL, trước khi tính trạng thái.</summary>
+///                                                                        
 public sealed record StaffInvitationRow(int Id, string Email, string FullName, string RoleName, string RoleCode,
     DateTime IssuedAt, DateTime ExpiresAt, DateTime? UsedAt, bool IsRevoked, string IssuedByName);
 
-/// <summary>
-/// v4 (thay cho việc quản trị viên đặt mật khẩu ban đầu): quản trị viên cấp mã đăng ký cho nhân viên;
-/// nhân viên dùng mã để tự tạo tài khoản. Mã dùng một lần, gắn với một email và một vai trò,
-/// hết hạn sau 7 ngày, chỉ lưu bản băm SHA-256.
-/// </summary>
+///          
+                                                                                                      
+                                                                                             
+                                                
+              
 public sealed class StaffInvitationService(IAppDbContext db, IPasswordHasher hasher)
 {
-    /// <summary>Một thông báo chung cho mọi lỗi về mã, để không tiết lộ mã nào đã dùng, bị thu hồi hay tồn tại.</summary>
+    ///                                                                                                                   
     private const string CodeRejected =
         "Mã đăng ký không đúng, đã dùng, đã thu hồi hoặc hết hạn, hoặc email không khớp với mã. " +
         "Hãy liên hệ quản trị viên để được cấp mã mới.";
@@ -52,7 +52,7 @@ public sealed class StaffInvitationService(IAppDbContext db, IPasswordHasher has
         return items;
     }
 
-    /// <summary>Cấp mã cho một nhân viên. Mã thô chỉ được trả về một lần; CSDL chỉ lưu bản băm.</summary>
+    ///                                                                                                   
     public async Task<IssuedStaffCode> IssueAsync(string email, string fullName, string roleCode, int adminId,
         CancellationToken ct = default)
     {
@@ -78,8 +78,8 @@ public sealed class StaffInvitationService(IAppDbContext db, IPasswordHasher has
 
         await using var tx = await db.BeginTransactionAsync(ct);
 
-        // Mỗi email chỉ có một mã chưa dùng. Mã cũ còn hạn thì chặn việc cấp mã mới;
-        // mã cũ đã hết hạn thì tự thu hồi để cho phép cấp mã mới.
+                                                                                     
+                                                                  
         var unused = await db.StaffInvitations
             .Where(x => x.Email == normalizedEmail && x.UsedAt == null && !x.IsRevoked)
             .ToListAsync(ct);
@@ -135,7 +135,7 @@ public sealed class StaffInvitationService(IAppDbContext db, IPasswordHasher has
         return new IssuedStaffCode(AccountRules.FormatCode(code), normalizedEmail, name, role.Name, invitation.ExpiresAt);
     }
 
-    /// <summary>Nhân viên dùng mã để tạo tài khoản. Tài khoản dùng được ngay, với đúng vai trò ghi trong mã.</summary>
+    ///                                                                                                                
     public async Task RedeemAsync(StaffRedeemRequest r, CancellationToken ct = default)
     {
         var now = VietnamTime.Now;
@@ -165,7 +165,7 @@ public sealed class StaffInvitationService(IAppDbContext db, IPasswordHasher has
 
         await using var tx = await db.BeginTransactionAsync(ct);
 
-        // Đánh dấu đã dùng bằng một lệnh UPDATE có điều kiện: nếu hai lần gửi đến cùng lúc, chỉ một lần thành công.
+                                                                                                                    
         var invitationId = invitation.Id;
         var claimed = await db.StaffInvitations
             .Where(x => x.Id == invitationId && x.UsedAt == null && !x.IsRevoked)
@@ -202,7 +202,7 @@ public sealed class StaffInvitationService(IAppDbContext db, IPasswordHasher has
         await tx.CommitAsync(ct);
     }
 
-    /// <summary>Thu hồi mã chưa dùng. Mã đã dùng không thu hồi được vì tài khoản đã được tạo từ mã đó.</summary>
+    ///                                                                                                          
     public async Task RevokeAsync(int id, int adminId, CancellationToken ct = default)
     {
         var invitation = await db.StaffInvitations.FirstOrDefaultAsync(x => x.Id == id, ct)

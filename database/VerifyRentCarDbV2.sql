@@ -1,10 +1,10 @@
--- Regression checks only. All temporary records are rolled back; never run a payment.
+                                                                                      
 USE RentCarDb_V2;
 GO
 SET ANSI_NULLS ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON;
 SET CONCAT_NULL_YIELDS_NULL ON; SET QUOTED_IDENTIFIER ON; SET NUMERIC_ROUNDABORT OFF;
 GO
--- 10 cars per request and contract, per-car driver, one handover
+                                                                 
 BEGIN TRANSACTION;
 DECLARE @r int,@h int;
 INSERT dbo.yeuCauThue(idNguoiDung,ngayNhan,ngayTra,idDiemNhan,idDiemTra)
@@ -31,7 +31,7 @@ IF (SELECT COUNT(*) FROM dbo.chiTietHopDong WHERE idHopDong=@h)<>10
 ROLLBACK TRANSACTION;
 PRINT N'PASS: 10 cars per request and contract, per-car driver, one handover';
 GO
--- duplicate car within one contract rejected
+                                             
 BEGIN TRY
 BEGIN TRANSACTION;
 DECLARE @h int;
@@ -53,7 +53,7 @@ IF NOT(ERROR_NUMBER() IN(2601,2627)) THROW;
 PRINT N'PASS: duplicate car within one contract rejected';
 END CATCH;
 GO
--- overlapping contracts rejected
+                                 
 BEGIN TRY
 BEGIN TRANSACTION;
 DECLARE @h int;
@@ -78,7 +78,7 @@ IF NOT(ERROR_NUMBER()=50000 AND ERROR_MESSAGE() LIKE N'%409%') THROW;
 PRINT N'PASS: overlapping contracts rejected';
 END CATCH;
 GO
--- adjacent schedules accepted
+                              
 BEGIN TRANSACTION;
 DECLARE @h int;
 INSERT dbo.hopDong(maHopDong,ngayBatDauThue,ngayKetThucThue,trangThai,hanGiuCho,idNguoiDung,idDiemNhan,idDiemTra)
@@ -96,7 +96,7 @@ VALUES(@b,11,1000000,6000000,2);
 ROLLBACK TRANSACTION;
 PRINT N'PASS: adjacent schedules accepted';
 GO
--- overlapping pending requests rejected
+                                        
 BEGIN TRY
 BEGIN TRANSACTION;
 DECLARE @r int,@b int;
@@ -118,7 +118,7 @@ IF NOT(ERROR_NUMBER()=50000 AND ERROR_MESSAGE() LIKE N'%409%') THROW;
 PRINT N'PASS: overlapping pending requests rejected';
 END CATCH;
 GO
--- driver for a two-seat car rejected
+                                     
 BEGIN TRY
 BEGIN TRANSACTION;
 DECLARE @h int;
@@ -140,7 +140,7 @@ IF NOT(ERROR_NUMBER()=50000 AND ERROR_MESSAGE() LIKE N'%2 chỗ%') THROW;
 PRINT N'PASS: driver for a two-seat car rejected';
 END CATCH;
 GO
--- invalid contract state transition rejected
+                                             
 BEGIN TRY
 BEGIN TRANSACTION;
 DECLARE @h int;
@@ -161,7 +161,7 @@ IF NOT(ERROR_NUMBER()=50000 AND ERROR_MESSAGE() LIKE N'%trạng thái%') THROW;
 PRINT N'PASS: invalid contract state transition rejected';
 END CATCH;
 GO
--- valid contract state transitions
+                                   
 BEGIN TRANSACTION;
 DECLARE @h int;
 INSERT dbo.hopDong(maHopDong,ngayBatDauThue,ngayKetThucThue,trangThai,hanGiuCho,idNguoiDung,idDiemNhan,idDiemTra)

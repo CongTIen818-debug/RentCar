@@ -18,13 +18,13 @@ public static class ManagementModule
 {
     public static IServiceCollection AddRentCarManagement(this IServiceCollection services, IConfiguration configuration)
     {
-// Tầng dữ liệu: DbContext ánh xạ vào CSDL RentCarDb (SQL Server 2019 trở lên).
+                                                                               
 services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(configuration.GetConnectionString("RentCar")));
 services.AddScoped<IAppDbContext>(sp => sp.GetRequiredService<AppDbContext>());
 services.AddSingleton<IPasswordHasher, PasswordHasherAdapter>();
 
-// Gửi email: dùng SMTP khi đã cấu hình Smtp:Host; chưa cấu hình thì chạy chế độ mô phỏng (không gửi).
+                                                                                                      
 services.AddSingleton<IEmailSender>(sp =>
 {
     var smtp = configuration.GetSection("Smtp");
@@ -42,7 +42,7 @@ services.AddSingleton<IEmailSender>(sp =>
     return new SmtpEmailSender(settings, sp.GetRequiredService<ILogger<SmtpEmailSender>>());
 });
 
-// Tầng nghiệp vụ.
+                  
 services.AddScoped<AuthService>();
 services.AddScoped<StaffAccountService>();
 services.AddScoped<StaffInvitationService>();
@@ -56,14 +56,14 @@ services.AddScoped<RentCar.Application.Handover.HandoverService>();
 
 services.AddSharedAuthenticationKeys(configuration);
 
-// Xác thực bằng cookie phiên, dùng chung với trang chủ.
+                                                        
 services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
         SharedAuthentication.ConfigureCookie(options);
-        // Kiểm tra lại tài khoản ở mỗi yêu cầu: khóa tài khoản hoặc đổi vai trò có hiệu lực ngay,
-        // không chờ hết phiên (FR-6.3, FR-6.4).
+                                                                                                  
+                                                
         options.Events.OnValidatePrincipal = async context =>
         {
             var db = context.HttpContext.RequestServices.GetRequiredService<IAppDbContext>();

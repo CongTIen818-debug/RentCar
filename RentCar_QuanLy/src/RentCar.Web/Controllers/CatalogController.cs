@@ -9,7 +9,7 @@ using RentCar.Web.Models;
 
 namespace RentCar.Web.Controllers;
 
-/// <summary>FR-2.1 đến FR-2.4: tra cứu xe khả dụng và xem chi tiết. Không yêu cầu đăng nhập.</summary>
+///                                                                                                    
 public sealed class CatalogController(CatalogService catalog, IAppDbContext db) : Controller
 {
     [HttpGet]
@@ -56,7 +56,7 @@ public sealed class CatalogController(CatalogService catalog, IAppDbContext db) 
                 .OrderBy(p => p.Id)
                 .ToListAsync(ct);
 
-            // Chỉ nhân viên bán hàng dùng ô khách; không đưa giá trị này ra cho vai trò khác.
+                                                                                              
             var canBookForCustomer = User.IsInRole(RoleCodes.Sales) || User.IsInRole(RoleCodes.Admin);
             return View(new VehicleDetailVm
             {
@@ -71,7 +71,7 @@ public sealed class CatalogController(CatalogService catalog, IAppDbContext db) 
         }
     }
 
-    /// <summary>Mặc định: 09:00 ngày mai, thuê 3 ngày.</summary>
+    ///                                                          
     private static DateTime DefaultStart()
     {
         var t = VietnamTime.Now.AddDays(1);

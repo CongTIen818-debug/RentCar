@@ -1,6 +1,6 @@
--- Run once on the EXISTING UTC-based V2 database after a verified backup and with the app stopped.
--- Does not recreate tables, change statuses/money/IDs, or change DATE-only birth/license dates.
--- Run with sqlcmd -b -I. No USE statement: explicitly choose the intended database with -d.
+                                                                                                   
+                                                                                                
+                                                                                            
 SET NOCOUNT ON;
 SET XACT_ABORT ON;
 SET ANSI_NULLS ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON;
@@ -16,7 +16,7 @@ BEGIN TRY
  DECLARE @lock int;
  EXEC @lock=sys.sp_getapplock @Resource=N'RentCar.TimeStorageMigration',@LockMode='Exclusive',@LockOwner='Transaction',@LockTimeout=10000;
  IF @lock<0 THROW 50122,N'Không lấy được khóa chuyển giờ.',1;
- -- A second concurrent invocation must recheck after acquiring the lock.
+                                                                         
  IF EXISTS(SELECT 1 FROM sys.extended_properties WHERE class=0 AND name=N'RentCar.TimeStorage')
  BEGIN COMMIT; PRINT N'Đã chuyển trước đó.'; RETURN; END;
  DECLARE @triggers TABLE(Name nvarchar(520));
@@ -50,7 +50,7 @@ BEGIN TRY
  SET @sql=REPLACE(@definition,N'SYSUTCDATETIME()',N'DATEADD(HOUR,7,SYSUTCDATETIME())');
  IF UPPER(@sql) NOT LIKE N'%CREATE OR ALTER%' AND CHARINDEX(N'CREATE',UPPER(@sql))>0
  SET @sql=STUFF(@sql,CHARINDEX(N'CREATE',UPPER(@sql)),6,N'ALTER');
- -- Reuse original module settings; dynamic ALTER must start its own batch.
+                                                                           
  IF @ansi=1 SET ANSI_NULLS ON ELSE SET ANSI_NULLS OFF;
  IF @quoted=1 SET QUOTED_IDENTIFIER ON ELSE SET QUOTED_IDENTIFIER OFF;
  EXEC sys.sp_executesql @sql; FETCH NEXT FROM module_updates INTO @definition,@ansi,@quoted; END;

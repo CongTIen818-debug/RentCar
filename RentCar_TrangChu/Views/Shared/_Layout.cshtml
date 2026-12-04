@@ -1,5 +1,7 @@
 @inject RentCar.Services.RentalSelection Selection
 @inject IConfiguration Configuration
+                                                                   
+                                                                                                          
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -13,6 +15,9 @@
     <link rel="stylesheet" href="~/css/storefront-dark.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/storefront-drawer.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/storefront-benefits.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront-story.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront-footer.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront-theme.css" asp-append-version="true" />
 </head>
 <body class="rentcar-shell rentcar-dark @ViewData["BodyClass"]">
     <a class="skip-link" href="#main-content">Đến nội dung chính</a>
@@ -58,14 +63,17 @@
                 }
             </div>
         </div>
+    </header>
+        @if (ViewContext.RouteData.Values["controller"]?.ToString() == "Home" &&
+             ViewContext.RouteData.Values["action"]?.ToString() == "Index")
+        {
         <nav class="storefront-services" aria-label="Dịch vụ và điều khoản">
-            <button type="button" class="drawer-toggle" data-sidebar-toggle aria-controls="storefront-sidebar" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16" /></svg><span>Danh mục</span></button>
             <a href="/dich-vu/thue-xe-tu-lai" aria-current="@(Context.Request.Path == "/dich-vu/thue-xe-tu-lai" ? "page" : null)"><partial name="_UiIcon" model='@("car")' />Thuê xe tự lái</a>
             <a href="/dich-vu/thue-xe-kem-tai-xe" aria-current="@(Context.Request.Path == "/dich-vu/thue-xe-kem-tai-xe" ? "page" : null)"><partial name="_UiIcon" model='@("driver")' />Thuê xe kèm tài xế</a>
             <a href="/dich-vu/thue-xe-su-kien" aria-current="@(Context.Request.Path == "/dich-vu/thue-xe-su-kien" ? "page" : null)"><partial name="_UiIcon" model='@("event")' />Thuê xe cho sự kiện</a>
             <a asp-controller="Home" asp-action="Terms" aria-current="@(ViewContext.RouteData.Values["action"]?.ToString() == "Terms" ? "page" : null)"><partial name="_UiIcon" model='@("file")' />Điều khoản RentCar</a>
         </nav>
-    </header>
+        }
     <aside id="storefront-sidebar" tabindex="-1" class="rentcar-sidebar @(IsSectionDefined("Sidebar") ? "has-filters" : null)" aria-label="Thanh bên">
         <div class="drawer-heading"><strong>@(IsSectionDefined("Sidebar") ? "Bộ lọc xe" : "Điều hướng")</strong><button type="button" data-sidebar-close aria-label="Đóng thanh bên">×</button></div>
         <nav class="rentcar-nav" aria-label="Điều hướng chính">
@@ -93,7 +101,7 @@
             }
             @RenderBody()
         </main>
-        <footer class="rentcar-footer">&copy; @DateTime.Today.Year RentCar · <a asp-controller="Home" asp-action="Privacy">Chính sách dữ liệu</a></footer>
+        <partial name="_StorefrontFooter" />
     </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

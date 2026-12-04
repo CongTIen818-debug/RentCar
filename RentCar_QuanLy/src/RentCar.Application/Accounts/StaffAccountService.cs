@@ -11,11 +11,11 @@ public sealed record StaffListItem(int Id, string FullName, string Email, string
 
 public sealed record StaffUpdateRequest(int Id, string FullName, string? Phone, string RoleCode);
 
-/// <summary>
-/// Must #3 (FR-6.3, UC-06): Quản trị viên xem, sửa, khóa, mở khóa và đổi vai trò tài khoản nhân viên.
-/// Tài khoản nhân viên được tạo bằng mã đăng ký (StaffInvitationService), không do quản trị viên đặt mật khẩu.
-/// Không cho khóa hoặc hạ quyền quản trị viên hoạt động cuối cùng.
-/// </summary>
+///          
+                                                                                                      
+                                                                                                               
+                                                                   
+              
 public sealed class StaffAccountService(IAppDbContext db, IPasswordHasher hasher)
 {
     public async Task<IReadOnlyList<StaffListItem>> ListAsync(string? keyword, string? roleCode,
@@ -100,7 +100,7 @@ public sealed class StaffAccountService(IAppDbContext db, IPasswordHasher hasher
         user.IsActive = active;
         if (active)
         {
-            // Mở khóa thì xóa luôn bộ đếm sai và khóa tạm cũ.
+                                                              
             user.FailedAttempts = 0;
             user.LockedUntil = null;
         }
@@ -123,7 +123,7 @@ public sealed class StaffAccountService(IAppDbContext db, IPasswordHasher hasher
         return user ?? throw new DomainException("Không tìm thấy tài khoản nhân viên.", 404);
     }
 
-    /// <summary>Phải còn ít nhất một quản trị viên đang hoạt động ngoài người đang bị thao tác.</summary>
+    ///                                                                                                   
     private async Task EnsureAnotherActiveAdminAsync(int userId, CancellationToken ct)
     {
         var others = await db.Users.CountAsync(

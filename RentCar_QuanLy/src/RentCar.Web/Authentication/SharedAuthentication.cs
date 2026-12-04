@@ -5,7 +5,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace RentCar.Shared;
 
-// Cấu hình phiên đăng nhập duy nhất; nghiệp vụ đăng nhập ở RentCar.Application.
+                                                                                
 public static class SharedAuthentication
 {
     public static void AddSharedAuthenticationKeys(this IServiceCollection services, IConfiguration configuration)

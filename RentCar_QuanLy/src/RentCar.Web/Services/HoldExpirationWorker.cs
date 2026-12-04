@@ -4,13 +4,13 @@ using RentCar.Infrastructure.Persistence;
 
 namespace RentCar.Web.Services;
 
-/// <summary>
-/// #12 (FR-3.7, BR-15): tự hủy hợp đồng Chờ xác nhận quá hạn giữ chỗ mà chưa đặt cọc.
-/// Logic nằm trong thủ tục dbo.spHuyHopDongQuaHanGiuCho (CSDL). Job SQL Server Agent là cách chính;
-/// worker này là dự phòng cho máy không có Agent (Express, LocalDB). Cả hai cùng gọi một thủ tục idempotent,
-/// nên chạy song song vẫn an toàn: lần chạy sau không tìm thấy hợp đồng nào để hủy nữa.
-/// Tắt bằng HoldCleanup:Enabled = false trong appsettings khi đã có job Agent.
-/// </summary>
+///          
+                                                                                      
+                                                                                                    
+                                                                                                             
+                                                                                        
+                                                                               
+              
 public sealed class HoldExpirationWorker(
     IServiceScopeFactory scopeFactory,
     IConfiguration configuration,
@@ -30,7 +30,7 @@ public sealed class HoldExpirationWorker(
 
         try
         {
-            // Đợi ứng dụng khởi động xong rồi mới chạy lần đầu.
+                                                                
             await Task.Delay(TimeSpan.FromSeconds(15), stoppingToken);
 
             using var timer = new PeriodicTimer(TimeSpan.FromMinutes(intervalMinutes));
@@ -42,7 +42,7 @@ public sealed class HoldExpirationWorker(
         }
         catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
         {
-            // Ứng dụng đang tắt: dừng bình thường.
+                                                   
         }
     }
 
@@ -50,7 +50,7 @@ public sealed class HoldExpirationWorker(
     {
         try
         {
-            // Mỗi lần chạy dùng một scope riêng để DbContext không giữ kết nối giữa các lần.
+                                                                                             
             await using var scope = scopeFactory.CreateAsyncScope();
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
             await db.Database.ExecuteSqlInterpolatedAsync(
@@ -62,7 +62,7 @@ public sealed class HoldExpirationWorker(
         }
         catch (Exception ex)
         {
-            // Lỗi tạm thời (mất kết nối, chưa chạy script CSDL) không làm sập ứng dụng; lần sau sẽ thử lại.
+                                                                                                            
             logger.LogError(ex, "Không chạy được spHuyHopDongQuaHanGiuCho; sẽ thử lại sau.");
         }
     }

@@ -12,10 +12,10 @@ public sealed record ProfileData(string FullName, string Email, string Phone, Da
 public sealed record ProfileUpdateRequest(string FullName, string Phone, string? Address,
     string LicenseNumber, string LicenseClass, DateOnly? LicenseExpiry);
 
-/// <summary>
-/// Must #5 (FR-6.2a): khách cập nhật họ tên, số điện thoại, địa chỉ và GPLX.
-/// Số giấy tờ tùy thân chỉ xem, không sửa tại đây.
-/// </summary>
+///          
+                                                                             
+                                                   
+              
 public sealed class ProfileService(IAppDbContext db)
 {
     public async Task<ProfileData> GetAsync(int userId, CancellationToken ct = default)

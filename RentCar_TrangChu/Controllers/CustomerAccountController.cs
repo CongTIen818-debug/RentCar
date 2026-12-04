@@ -19,6 +19,8 @@ public sealed class PrivacyForm
 [RequestSizeLimit(16384)]
 [AutoValidateAntiforgeryToken]
 [ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
+                                                                                                  
+                                                                                                       
 public sealed class CustomerAccountController(ProfileService profile,AccountSecurityService security,CustomerRecovery recovery,CustomerPrivacy privacy) : Controller
 {
     private int UserId=>int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);

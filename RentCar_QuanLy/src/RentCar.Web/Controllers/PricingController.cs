@@ -10,7 +10,7 @@ using RentCar.Web.Models;
 
 namespace RentCar.Web.Controllers;
 
-/// <summary>Quản lý bảng giá, ưu đãi và chính sách phụ phí theo FR-7.1 đến FR-7.3.</summary>
+///                                                                                          
 [Authorize(Roles = RoleCodes.Admin)]
 public sealed class PricingController(IAppDbContext db) : Controller
 {

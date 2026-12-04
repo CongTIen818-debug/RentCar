@@ -7,6 +7,8 @@ using RentCar.Services;
 namespace RentCar.Controllers;
 public class HomeController(CatalogSearchService searcher, VehicleCatalog catalog, RentalSelection selection, ILogger<HomeController> logger) : Controller
 {
+                                                                                                   
+                                                                                                  
     public async Task<IActionResult> Index([FromQuery] CatalogSearch search, CancellationToken cancellationToken)
     {
         try
@@ -17,11 +19,15 @@ public class HomeController(CatalogSearchService searcher, VehicleCatalog catalo
             if (search.LocationId.HasValue && !locations.Any(l=>l.Id==search.LocationId)) throw new DomainException("Điểm giao nhận không hợp lệ. Vui lòng chọn lại.");
             var isSearch=search.PickupAt.HasValue || search.ReturnAt.HasValue;
             if (isSearch && search.LocationId is null) throw new DomainException("Vui lòng chọn điểm nhận và trả xe.");
+                                                                                                              
+                                                                                                    
             var result=await searcher.SearchAsync(search,cancellationToken);
             if(search.LocationId.HasValue) selection.SetLocation(search.LocationId.Value);
             var model = new VehicleFilterViewModel(result.Brands,search.Brands,result.Seats,search.Seats,result.Types,search.Types,
                 result.HighestPrice,search.MaxPrice??result.HighestPrice,result.Total,search.PickupAt,search.ReturnAt,isSearch,null,result.Cars)
                 {Locations=locations,LocationId=search.LocationId,Search=search,Page=result.Page,Pages=result.Pages,Transmissions=result.Transmissions,Fuels=result.Fuels};
+                                                                                                           
+                                                                                                  
             if (Request.Headers["X-RentCar-Catalog"] == "1") return PartialView("_CatalogResults", model);
             return View(model);
         }

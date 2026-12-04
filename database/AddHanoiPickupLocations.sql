@@ -1,9 +1,9 @@
-/* Địa chỉ tham khảo cho đồ án, không khẳng định liên kết kinh doanh với các showroom.
-Nguồn tra cứu 26/11/2026:
-https://www.bmw.vn/vi/find-us/
-https://www.mercedes-benz.com.vn/content/dam/vietnam/passengercars/the-brand/mbv/MBV_CS_booklet_2025updated.pdf
-Chạy lại an toàn: chỉ thêm địa điểm chưa có, không xóa/sửa dữ liệu lịch sử.
-*/
+                                                                                      
+                         
+                              
+                                                                                                               
+                                                                           
+  
 USE [RentCarDb_V2];
 GO
 SET XACT_ABORT ON;

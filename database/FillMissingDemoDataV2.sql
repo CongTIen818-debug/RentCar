@@ -1,5 +1,5 @@
-﻿-- Fill missing descriptive demo data only. Random values are NOT verified manufacturer specifications.
--- Existing nonempty values, rental/payment amounts and workflow state are preserved.
+                                                                                                       
+                                                                                     
 USE RentCarDb_V2;
 GO
 SET ANSI_NULLS ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON; SET QUOTED_IDENTIFIER ON;
@@ -23,7 +23,7 @@ SET moTa=CONCAT(tenXe,N' ',namSanXuat,N', màu ',mauSac,N', ',soCho,
                N'. Phù hợp cho hành trình cá nhân, công tác hoặc các dịp đặc biệt.')
 WHERE NULLIF(LTRIM(RTRIM(moTa)),N'') IS NULL;
 
--- Demo birth dates for existing profiles; do not populate lock/reset-token or handover dates.
+                                                                                              
 UPDATE dbo.nguoiDung
 SET ngaySinh=DATEFROMPARTS(1980+CONVERT(int,ABS(CONVERT(bigint,CHECKSUM(NEWID())))%22),
                           1+CONVERT(int,ABS(CONVERT(bigint,CHECKSUM(NEWID())))%12),

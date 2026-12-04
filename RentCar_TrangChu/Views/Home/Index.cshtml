@@ -3,16 +3,19 @@
 @inject RentCar.Services.VehicleCatalog Catalog
 @{
     ViewData["Title"] = "Trang chủ";
+                                                                                                
     var showingResults = Model is { IsSearch: true, SearchError: null };
     ViewData["BodyClass"] = showingResults ? "rentcar-home-light rentcar-search-results" : "rentcar-home-light";
 }
 
+                                                                                       
+                                                                                                         
 <section class="rental-hero">
     <div class="rental-intro">
         <p>RENTCAR · THUÊ XE TỰ LÁI</p>
         <h1>Tìm xe cho chuyến đi của bạn</h1>
         <p>Khám phá xe sang cho chuyến đi của bạn.</p>
-        <img class="rental-hero-image" src="~/images/hero/rentcar-black-supercar-gradient.png" asp-append-version="true" alt="Siêu xe màu đen bóng chụp góc chéo ba phần tư" fetchpriority="high" width="1984" height="792" />
+        <img class="rental-hero-image" src="~/images/hero/rentcar-black-supercar-gradient.png" asp-append-version="true" alt="Lamborghini đen hướng đầu sang trái trên nền xám" fetchpriority="high" width="1984" height="792" />
     </div>
     <form id="rental-search" class="rental-search" method="get" asp-controller="Home" asp-action="Index">
         <div class="rental-location">
@@ -68,7 +71,7 @@
         <h2>Thuê kèm tài xế</h2>
     </a>
     <a class="rental-service rental-service-event" href="/dich-vu/thue-xe-su-kien">
-        <img src="~/images/services/event-rental.png" asp-append-version="true" alt="Người mẫu bên chiếc Rolls-Royce vàng tại showroom" />
+        <img src="~/images/services/event-rental-corrected.png" asp-append-version="true" alt="Người mẫu bên chiếc Rolls-Royce vàng tại showroom" />
         <h2>Thuê xe sự kiện</h2>
     </a>
 </section>
@@ -87,10 +90,18 @@
             <p role="status">Chưa có xe phù hợp. Bạn hãy thử lịch thuê hoặc bộ lọc khác.</p>
         }
         <p class="catalog-feedback" data-catalog-feedback role="status" aria-live="polite"></p>
+        <div class="catalog-toolbar">
+            <button type="button" class="drawer-toggle" data-sidebar-toggle aria-controls="storefront-sidebar" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16" /></svg><span>Danh mục</span></button>
+        </div>
         <div data-catalog-results tabindex="-1" aria-label="Danh sách xe">
             <partial name="_CatalogResults" model="Model" />
         </div>
     </section>
+}
+
+@if (!showingResults)
+{
+    <partial name="_HomeStory" />
 }
 
 @section Sidebar {

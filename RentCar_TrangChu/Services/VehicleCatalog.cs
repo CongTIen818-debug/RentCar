@@ -7,6 +7,12 @@ namespace RentCar.Services;
 
 public class VehicleCatalog(RentCarDbContext database, IWebHostEnvironment environment)
 {
+                                                                                            
+                                                                                   
+                                                                                                     
+                                                                                       
+                                                                                          
+                                                                                         
     public IQueryable<VehicleSearchResult> Query(bool readyOnly = true, DateTime? atVietnam = null)
     {
         var now = atVietnam ?? RentCar.Domain.Common.VietnamTime.Now;
@@ -47,16 +53,24 @@ public class VehicleCatalog(RentCarDbContext database, IWebHostEnvironment envir
     public async Task<IQueryable<VehicleSearchResult>> AvailableAsync(
         IQueryable<VehicleSearchResult> cars, DateTime start, DateTime end, CancellationToken cancellationToken)
     {
+                                                                               
+                                                                                                 
+                                                                                                           
+                                                                             
+                                                                                                     
         var occupied = await database.Database.SqlQuery<OccupiedVehicle>($"""
             SELECT DISTINCT idXe AS VehicleId
             FROM dbo.vLichXe
             WHERE {start} < ketThuc AND batDau < {end}
             """).ToListAsync(cancellationToken);
+                                                                                                        
+                                                                            
+                                                                                        
         var ids = occupied.Select(item => item.VehicleId).ToArray();
         return ids.Length == 0 ? cars : cars.Where(car => !ids.Contains(car.Id));
     }
 
-    // Location catalogue shared by request forms; keep historical placeholders out of new bookings.
+                                                                                                    
     public Task<List<PickupLocationOption>> LocationsAsync(CancellationToken ct) =>
         database.Database.SqlQuery<PickupLocationOption>($"""
             SELECT idDiem AS Id, tenDiem AS Name, diaChi AS Address FROM dbo.diemGiaoNhan
@@ -65,6 +79,8 @@ public class VehicleCatalog(RentCarDbContext database, IWebHostEnvironment envir
 
     public int Seats(VehicleSearchResult car) => car.Seats;
 
+                                                                           
+                                                                                                  
     public VehicleProfile? Profile(VehicleSearchResult car)
     {
         var path = Path.Combine(environment.ContentRootPath, "Data", "vehicle-profiles.json");
@@ -74,7 +90,7 @@ public class VehicleCatalog(RentCarDbContext database, IWebHostEnvironment envir
             string.Equals(item.Name, car.Name, StringComparison.OrdinalIgnoreCase) &&
             (string.Equals(item.Edition ?? "", car.Edition ?? "", StringComparison.OrdinalIgnoreCase) ||
              (car.Edition == "Tiêu chuẩn" && string.IsNullOrWhiteSpace(item.Edition))));
-        // Structured seat counts come from dbo.xe, not the descriptive profile file.
+                                                                                     
         profile?.Specifications.Remove("Số chỗ tham khảo");
         return profile;
     }

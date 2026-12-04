@@ -4,24 +4,24 @@ using RentCar.Domain.Enums;
 
 namespace RentCar.Application.Dashboard;
 
-/// <summary>Một chỉ số so sánh giữa kỳ hiện tại và kỳ trước đó.</summary>
+///                                                                       
 public sealed record KpiValue(decimal Current, decimal Previous)
 {
-    /// <summary>Tỷ lệ tăng trưởng so với kỳ trước (%). Null khi kỳ trước bằng 0.</summary>
+    ///                                                                                    
     public decimal? GrowthPercent => Previous == 0 ? null : Math.Round((Current - Previous) / Previous * 100m, 1);
 }
 
-/// <summary>Doanh thu theo ngày, dùng cho biểu đồ.</summary>
+///                                                          
 public sealed record DailyRevenue(DateOnly Day, decimal Amount);
 
-/// <summary>Số liệu tổng quan. Doanh thu tính theo tiền đã thu thực tế (StatusCode = 1).</summary>
+///                                                                                                
 public sealed record DashboardSnapshot(KpiValue Rentals, KpiValue Revenue, KpiValue NetRevenue, IReadOnlyList<DailyRevenue> Daily);
 
-/// <summary>
-/// v9: thống kê cho trang Tổng quan của Quản trị viên.
-/// Doanh thu gồm tiền thuê, phụ phí và khoản giữ cọc khi hủy. Doanh thu thuần trừ thêm tiền hoàn cọc.
-/// CSDL chưa có chi phí vận hành, nên chưa tính được lợi nhuận thật.
-/// </summary>
+///          
+                                                       
+                                                                                                      
+                                                                     
+              
 public sealed class DashboardService(IAppDbContext db)
 {
     private const int PeriodDays = 30;

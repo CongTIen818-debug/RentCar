@@ -1,4 +1,4 @@
--- Bo sung du lieu hop dong nhieu xe, khong xoa/tao lai database.
+                                                                 
 USE [RentCarDb_V2];
 GO
 SET ANSI_NULLS ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON;

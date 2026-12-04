@@ -3,11 +3,22 @@ using RentCar.Domain.Common;
 
 namespace RentCar.Models;
 
-// Quy ước phía khách: yêu cầu chỉ có 1 chờ duyệt, 2 đã duyệt, 3 đã hủy.
+                                                                        
+                                                                                               
+                                                                                                 
+                                                                                                  
+                                                                                              
+                                                                                                    
+                                                                        
 public static class CustomerRequestRules
 {
+                                                        
+                                                                                               
+                                                                                                   
     public static bool IsExpired(int status, bool depositPaid, DateTime deadlineUtc, DateTime nowUtc) =>
         status == 2 && !depositPaid && nowUtc >= deadlineUtc;
+                                                                                       
+                                                                                                      
     public static bool CanPay(int status, bool depositPaid, DateTime deadlineUtc, DateTime nowUtc, int vehicleCount) =>
         status == 2 && !depositPaid && nowUtc < deadlineUtc && vehicleCount > 0;
     public static string Label(int status) => status switch { 1 => "Đang chờ duyệt", 2 => "Đã duyệt", 3 => "Đã hủy", _ => "Chưa xác định" };
@@ -49,6 +60,9 @@ public sealed record CustomerRequestCard(CustomerRequestRow Request, IReadOnlyLi
 {
     public bool IsExpired => CustomerRequestRules.IsExpired(Request.Status, Request.HasDeposit, Request.DeadlineUtc, NowUtc);
     public bool CanPay => CustomerRequestRules.CanPay(Request.Status, Request.HasDeposit, Request.DeadlineUtc, NowUtc, Vehicles.Count);
+                                                                                
+                                                                                                    
+                                                                                                        
     public string Version => Request.DeadlineUtc.ToString("yyyy-MM-dd'T'HH:mm:ss", CultureInfo.InvariantCulture);
     public static string When(DateTime utc) => VietnamTime.FromUtc(utc).ToString("dd/MM/yyyy HH:mm", CultureInfo.GetCultureInfo("vi-VN"));
 }

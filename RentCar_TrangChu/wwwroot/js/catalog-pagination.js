@@ -1,3 +1,6 @@
+                                                                                                   
+                                                                                                  
+                                                                                                     
 (() => {
     const results = document.querySelector('[data-catalog-results]');
     if (!results) return;
@@ -7,6 +10,7 @@
     history.replaceState({ ...history.state, rentCarCatalog: true }, '', location.href);
 
     async function loadPage(url, pushHistory) {
+                                                                                           
         pending?.abort();
         const request = new AbortController();
         pending = request;
@@ -26,7 +30,8 @@
             if (pushHistory) history.pushState({ rentCarCatalog: true }, '', url);
             feedback.textContent = results.querySelector('.requests-pagination span')?.textContent || 'Đã tải danh sách xe.';
             const header = document.querySelector('.storefront-header');
-            const top = results.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height || 0) - 20;
+            const scrollTarget = document.querySelector('.catalog-toolbar') || results;
+            const top = scrollTarget.getBoundingClientRect().top + window.scrollY - (header?.getBoundingClientRect().height || 0) - 20;
             results.focus({ preventScroll: true });
             window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
         } catch (error) {

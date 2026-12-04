@@ -1,0 +1,35 @@
+.rentcar-shell.rentcar-dark .storefront-footer {
+    background: #080808;
+    border-top: 1px solid #262626;
+    padding: 58px 32px 0;
+    color: #aaa;
+    font-size: 14px;
+}
+.storefront-footer-inner { max-width: 1240px; margin: 0 auto; }
+.storefront-footer-columns { display: grid; grid-template-columns: 1.2fr 1.15fr 1fr 1fr; gap: 42px; padding-bottom: 40px; }
+.footer-wordmark { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.footer-wordmark strong { color: #fff; font-size: 36px; letter-spacing: -1.5px; line-height: 1.2; }
+.footer-wordmark strong span { color: var(--brand-accent); }
+.footer-brand-mark { display: grid; place-items: center; width: 52px; height: 56px; border-radius: 15px; background: var(--brand-accent); color: #fff; font-size: 31px; font-weight: 800; }
+.storefront-footer-brand p { color: #c3c3c3; margin: 0 0 12px; }
+.footer-brand-caption { font-size: 10px; letter-spacing: 1.5px; color: var(--brand-text); }
+.footer-column h2 { margin: 0 0 23px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; color: #f5f5f5; }
+.footer-column p { margin: 0 0 10px; line-height: 1.6; }
+.footer-column .footer-highlight { color: var(--brand-text); }
+.footer-column ul { margin: 0; padding-left: 18px; }
+.footer-column li { margin-bottom: 12px; line-height: 1.5; }
+.footer-column li::marker { color: #777; }
+.footer-column li span { color: var(--brand-text); }
+.storefront-footer-bottom { border-top: 1px solid #2a2a2a; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.storefront-footer-bottom p { margin: 0; color: #999; font-size: 12px; line-height: 1.6; }
+.storefront-footer-bottom p span { color: var(--brand-text); }
+.storefront-footer-bottom .footer-signature { font-size: 10px; letter-spacing: 2px; color: #888; }
+@media (max-width: 1000px) {
+    .storefront-footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
+}
+@media (max-width: 540px) {
+    .rentcar-shell.rentcar-dark .storefront-footer { padding: 36px 24px 0; }
+    .storefront-footer-columns { grid-template-columns: minmax(0, 1fr); gap: 30px; padding-bottom: 28px; }
+    .footer-column h2 { margin-bottom: 15px; }
+    .storefront-footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
+}

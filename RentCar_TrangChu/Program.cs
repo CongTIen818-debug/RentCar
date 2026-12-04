@@ -3,11 +3,20 @@ using RentCar.Data;
 using RentCar.Web;
 using RentCar.Services;
 
+                                                                                                      
+                                                                                     
+                                                                                   
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRentCarManagement(builder.Configuration);
+                                                                                                          
+                                                                                         
+builder.Services.Configure<Microsoft.AspNetCore.Mvc.Razor.RazorViewEngineOptions>(options =>
+    options.ViewLocationExpanders.Add(new StorefrontAccountViews()));
 builder.Services.AddCustomerFeatures(builder.Configuration);
 builder.Services.AddDistributedMemoryCache();
+                                                                              
+                                                                                                 
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);
@@ -34,7 +43,7 @@ if (!app.Environment.IsDevelopment())
 }
 app.UseHttpsRedirection();
 app.UseStaticFiles();
-// Legacy management uploads remain available; new uploads use the one host's wwwroot.
+                                                                                      
 var legacyUploads = Path.GetFullPath(Path.Combine(app.Environment.ContentRootPath, "../RentCar_QuanLy/src/RentCar.Web/wwwroot/uploads"));
 if (Directory.Exists(legacyUploads))
     app.UseStaticFiles(new StaticFileOptions
@@ -42,6 +51,9 @@ if (Directory.Exists(legacyUploads))
         FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(legacyUploads),
         RequestPath = "/uploads"
     });
+                                                                                                       
+                                                                                            
+                                                                                                    
 app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
@@ -50,6 +62,8 @@ app.UseRateLimiter();
 app.Use(CustomerWebFeatures.CustomerHeaders);
 if (app.Environment.IsDevelopment()) { app.UseSwagger(); app.UseSwaggerUI(o=>o.UseRequestInterceptor("function(request) { if(request.method === 'GET') return request; return fetch('/api/csrf',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(t){request.headers['X-CSRF-TOKEN']=t.token;return request;}); }")); }
 
+                                                                                                  
+                                                                                     
 app.MapGet("/QuanLy", (System.Security.Claims.ClaimsPrincipal user) =>
     Results.LocalRedirect(user.IsInRole("GIAONHAN") ? "/QuanLy/Handover" : "/QuanLy/Staff")).RequireAuthorization();
 app.MapControllerRoute(

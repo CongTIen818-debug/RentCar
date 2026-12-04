@@ -1,7 +1,7 @@
-/* Brief service highlights between the search and the three service images. */
+                                                                               
 .rental-benefits { margin: 0 24px 36px; padding: 28px 16px 32px; border-bottom: 1px solid #2d2d2d; }
 .rental-benefits h2 { margin: 0 0 28px; color: #f5f5f5; font-size: clamp(23px, 2vw, 32px); font-weight: 750; line-height: 1.35; }
-.rental-benefits h2 span { color: #ff984f; }
+.rental-benefits h2 span { color: var(--brand-text); }
 .rental-benefits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; }
 .rental-benefits article { display: flex; align-items: flex-start; gap: 15px; min-width: 0; }
 .rental-benefits .benefit-icon { flex: 0 0 32px; color: var(--rentcar-brand-orange); margin-top: 2px; }
@@ -19,5 +19,7 @@
 [data-catalog-results][aria-busy="true"] .showroom-grid { opacity: .55; }
 [data-catalog-results]:focus { outline: none; }
 
-/* Search results follow the search panel directly, without promotional sections. */
+                                                                                    
 .rentcar-search-results .showroom-catalog { margin-top: 24px; }
+
+.catalog-toolbar { display: flex; justify-content: flex-start; margin-bottom: 20px; }

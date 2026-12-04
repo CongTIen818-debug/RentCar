@@ -2,7 +2,7 @@ using RentCar.Models;
 
 namespace RentCar.Services;
 
-// Original RentCar copy informed by RichCars service pages and Vietnam Transport / Saigon VIP Service.
+                                                                                                       
 public static class ServiceContent
 {
     public static ServicePageViewModel Create(string slug, IReadOnlyList<VehicleSearchResult> cars) => slug switch
@@ -36,7 +36,7 @@ public static class ServiceContent
                 new("Phí cầu đường, đỗ xe có nằm trong phí tài xế không?", "Bảng dự tính hiện tách tiền xe, phí tài xế và VAT. Các chi phí cầu đường, đỗ xe, ăn ở hoặc lịch trình ngoài thỏa thuận cần được xác nhận riêng trước khi ký hợp đồng.")
             ], "Xe kèm tài xế · Ưu tiên dòng cao cấp", cars),
         _ => new(slug, "Thuê xe sự kiện", "Một đội xe cho ngày đặc biệt. Một danh sách thuê để cùng quản lý.",
-            "/images/services/event-rental.png",
+            "/images/services/event-rental-corrected.png",
             "RentCar hỗ trợ thuê nhiều xe để phục vụ lễ cưới, hội nghị, ra mắt sản phẩm, chụp hình và đón tiếp khách mời. Chọn nhiều chiếc xe khác nhau, tập hợp vào cùng danh sách và thống nhất thời gian thuê cho cả đội xe.",
             [
                 new("Lễ cưới và ngày kỷ niệm", "Kết hợp xe dành cho nhân vật chính với xe đưa đón gia đình, khách mời. Màu sắc, số chỗ và thời gian di chuyển là những thông tin nên chốt trước."),

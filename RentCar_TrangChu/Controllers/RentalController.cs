@@ -13,9 +13,12 @@ namespace RentCar.Controllers;
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public class RentalController(
     VehicleCatalog catalog, RentalSelection selection, RentalPricing pricing, RentCarDbContext db,
-    CustomerRequestSubmission submission, ILogger<RentalController> logger) : Controller
+    CustomerRequestSubmission submission, ILogger<RentalController> logger, CustomerRequests requests) : Controller
 {
 
+                                                                            
+                                                                                            
+                                                                                                    
     [HttpGet]
     public Task<IActionResult> Index(DateTime? pickupAt, DateTime? returnAt, int? pickupLocationId, CancellationToken cancellationToken) =>
         Build(null, null, pickupAt, returnAt, pickupLocationId, cancellationToken);
@@ -25,6 +28,9 @@ public class RentalController(
         DateTime? pickupAt, DateTime? returnAt, int? pickupLocationId, CancellationToken cancellationToken)
     {
         if (!ModelState.IsValid) return BadRequest();
+                                                                               
+                                                                                                         
+                                                                                           
         var car = await catalog.Query().SingleOrDefaultAsync(car => car.Id == id, cancellationToken);
         if (car is null) return NotFound();
         if (withDriver && catalog.Seats(car) <= 2)
@@ -34,7 +40,11 @@ public class RentalController(
             if (!(await catalog.LocationsAsync(cancellationToken)).Any(l => l.Id == pickupLocationId)) return BadRequest("Điểm giao nhận không hợp lệ.");
             selection.SetLocation(pickupLocationId.Value);
         }
+                                                                                         
+                                                                                            
         selection.Add(id, withDriver);
+                                                                                          
+                                                                                                
         if (intent == "review")
             return RedirectToAction(nameof(Index), new { pickupAt, returnAt });
         if(Request.Headers.Accept.ToString().Contains("application/json",StringComparison.OrdinalIgnoreCase))
@@ -68,9 +78,14 @@ public class RentalController(
     public Task<IActionResult> Review(int? id, bool? withDriver, DateTime? pickupAt, DateTime? returnAt,
         int? pickupLocationId, CancellationToken cancellationToken) => Build(id, withDriver, pickupAt, returnAt, pickupLocationId, cancellationToken);
 
+                                                                                                  
+                                                                                                  
+                                                                                                     
     private async Task<IActionResult> Build(int? id, bool? withDriver, DateTime? pickupAt, DateTime? returnAt,
         int? pickupLocationId, CancellationToken cancellationToken)
     {
+                                                                                                
+                                                                                                     
         var ids = id.HasValue ? new List<int> { id.Value } : selection.Read();
         var cars = await catalog.Query(false, pickupAt.HasValue ? pickupAt.Value : null).Where(car => ids.Contains(car.Id))
             .OrderBy(car => car.Id).ToListAsync(cancellationToken);
@@ -80,6 +95,8 @@ public class RentalController(
         {
             if (withDriver.Value) driverIds.Add(id.Value); else driverIds.Remove(id.Value);
         }
+                                                                                                                
+                                                                                                            
         var lines = cars.Select(car => new RentalLine(car, catalog.Seats(car) > 2,
             catalog.Seats(car) > 2 && driverIds.Contains(car.Id))).ToList();
         var error = cars.Count != ids.Count ? "Có xe không còn trong danh sách. Vui lòng chọn lại." :
@@ -105,9 +122,14 @@ public class RentalController(
                 var available = await catalog.AvailableAsync(catalog.Query(), start, end, cancellationToken);
                 if (await available.CountAsync(car => ids.Contains(car.Id), cancellationToken) != cars.Count)
                     error = "Có xe không còn trống trong thời gian này. Vui lòng đổi lịch hoặc chọn xe khác.";
+                                                                                         
+                                                                                                       
                 else days = (int)Math.Ceiling((returnAt.Value - pickupAt.Value).TotalDays);
             }
         }
+                                                                                     
+                                                                                                           
+                                                                                              
         var price = await pricing.QuoteAsync(cars, lines.Count(line => line.WithDriver), Math.Max(1, days), pickupAt.HasValue?pickupAt.Value:VietnamTime.Now, cancellationToken);
         var locations = await catalog.LocationsAsync(cancellationToken);
         var selectedLocation = pickupLocationId ?? selection.LocationId();
@@ -116,11 +138,36 @@ public class RentalController(
         return View("Index", new RentalReviewViewModel(lines, pickupAt, returnAt, days, price, error, id)
         { Locations = locations, PickupLocationId = selectedLocation });
     }
-    //mơi
+         
     [HttpGet]
     public async Task<IActionResult> Checkout(int? id, int[]? carIds, DateTime? pickupAt, DateTime? returnAt,
-    CancellationToken cancellationToken)
+    CancellationToken cancellationToken, int? requestId = null)
     {
+                                                                                       
+                                                                                                        
+                                                                                                      
+        CustomerRequestCard? approvedRequest = null;
+        if (requestId.HasValue)
+        {
+            if (User.Identity?.IsAuthenticated != true)
+                return RedirectToAction("Login", "Account", new { returnUrl = Url.Action(nameof(Checkout), "Rental", new { requestId }) });
+            if (!User.IsInRole("KHACHHANG")) return Forbid();
+            var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            approvedRequest = await requests.FindAsync(ownerId, requestId.Value, cancellationToken);
+            if (approvedRequest is null) return NotFound();
+            if (!approvedRequest.CanPay)
+            {
+                TempData["RequestError"] = approvedRequest.IsExpired
+                    ? "Đã quá thời hạn thanh toán cọc 24 tiếng, vui lòng gửi lại yêu cầu."
+                    : "Yêu cầu chưa đủ điều kiện thanh toán cọc hoặc đã được ghi nhận cọc.";
+                return RedirectToAction("Index", "MyRequests");
+            }
+                                                                                                   
+            id = null;
+            carIds = approvedRequest.Vehicles.Select(v => v.VehicleId).ToArray();
+            pickupAt = VietnamTime.FromUtc(approvedRequest.Request.PickupAtUtc);
+            returnAt = VietnamTime.FromUtc(approvedRequest.Request.ReturnAtUtc);
+        }
         var ids = carIds is { Length: > 0 }
             ? carIds.Distinct().ToList()
             : id.HasValue
@@ -188,8 +235,16 @@ public class RentalController(
             {
                 var start = DateTime.SpecifyKind(pickupAt.Value, DateTimeKind.Unspecified);
                 var end = DateTime.SpecifyKind(returnAt.Value, DateTimeKind.Unspecified);
-                var available = await catalog.AvailableAsync(catalog.Query(), start, end, cancellationToken);
-                var availableCount = await available.CountAsync(car => ids.Contains(car.Id), cancellationToken);
+                                                                                                 
+                                                                                                   
+                                                                                          
+                                                                                                          
+                var availableCount = cars.Count;
+                if (approvedRequest is null)
+                {
+                    var available = await catalog.AvailableAsync(catalog.Query(), start, end, cancellationToken);
+                    availableCount = await available.CountAsync(car => ids.Contains(car.Id), cancellationToken);
+                }
 
                 if (availableCount != cars.Count)
                     scheduleError = "Có xe không còn trống trong khoảng thời gian này. Vui lòng đổi lịch.";
@@ -202,6 +257,7 @@ public class RentalController(
             }
         }
 
+        ViewBag.RequestId = approvedRequest?.Request.Id;
         ViewBag.Days = days;
         ViewBag.Total = total;
         ViewBag.PickupAt = pickupAt;
@@ -211,6 +267,10 @@ public class RentalController(
         ViewBag.IsScheduleValid = isScheduleValid;
         return View(cars);
     }
+                                                                                               
+                                                                                                
+                                                                                                 
+                                                                                                     
     [HttpPost]
     public async Task<IActionResult> Checkout(int? id, string? carIds, DateTime? pickupAt, DateTime? returnAt,
         string? paymentMethod, string? note, CancellationToken cancellationToken)
@@ -260,7 +320,7 @@ public class RentalController(
         var days = (int)Math.Ceiling((returnAt.Value - pickupAt.Value).TotalDays);
         var total = cars.Sum(car => car.DailyRate * days);
 
-        // TODO: Tạo bản ghi đơn thuê / chi tiết thuê / thanh toán trên `db` (RentCarDbContext) rồi SaveChangesAsync
+                                                                                                                    
 
         foreach (var carId in ids)
             selection.Remove(carId);
@@ -268,8 +328,8 @@ public class RentalController(
         TempData["CustomerMessage"] = $"Đặt thuê thành công ({days} ngày, tổng {total:N0} ₫).";
         return RedirectToAction(nameof(Index));
     }
-    //moi
-    // Selectively integrated from RentCar(yêu cầu): request creation, never contract/payment creation.
+         
+                                                                                                       
     [HttpPost]
     public Task<IActionResult> CreateRequest(int id, DateTime? pickupAt, DateTime? returnAt,
         int? pickupLocationId, bool withDriver, CancellationToken cancellationToken) =>
@@ -284,9 +344,14 @@ public class RentalController(
         return SendRequest(ids.Select(id => new RequestedVehicle(id, drivers.Contains(id))).ToArray(),
             true, null, pickupAt, returnAt, pickupLocationId, cancellationToken);
     }
+                                                                                                              
+                                                                               
+                                                                                                      
     private async Task<IActionResult> SendRequest(IReadOnlyList<RequestedVehicle> vehicles, bool isList, int? id,
         DateTime? pickupAt, DateTime? returnAt, int? pickupLocationId, CancellationToken ct)
     {
+                                                                                           
+                                                                                                
         var locationId = pickupLocationId ?? selection.LocationId();
         var route = new { id, pickupAt=pickupAt?.ToString("s"), returnAt=returnAt?.ToString("s"), pickupLocationId=locationId, withDriver=vehicles.FirstOrDefault()?.WithDriver };
         var returnUrl = isList ? Url.Action(nameof(Index), "Rental", route) : Url.Action("Details", "Cars", route);
@@ -297,8 +362,13 @@ public class RentalController(
         {
             if (!ModelState.IsValid || pickupAt is null || returnAt is null || locationId is null)
                 throw new DomainException("Vui lòng nhập đầy đủ ngày giờ nhận, trả và chọn điểm giao nhận hợp lệ.");
+                                                                                  
+                                                                                               
+                                                                                                           
             var requestId = await submission.SubmitAsync(customerId, vehicles, pickupAt.Value, returnAt.Value, locationId.Value, ct);
             selection.SetLocation(locationId.Value);
+                                                                             
+                                                                                     
             if (isList) foreach (var vehicle in vehicles) selection.Remove(vehicle.VehicleId);
             TempData["CustomerMessage"] = $"Đã gửi yêu cầu #{requestId} ({vehicles.Count} xe). Yêu cầu được giữ chỗ 24 giờ kể từ lúc gửi.";
             return Redirect(Url.Action("Index", "MyRequests") + "#yeu-cau-" + requestId);

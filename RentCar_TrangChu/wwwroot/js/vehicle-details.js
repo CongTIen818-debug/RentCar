@@ -1,4 +1,4 @@
-// sua: kiem tra du thong tin (ke ca 4h-30 ngay) truoc khi gui yeu cau thue truc tiep
+                                                                                     
 (() => {
     const mainImage = document.getElementById('vehicle-main-image');
     const thumbnails = document.querySelectorAll('[data-gallery-image]');
@@ -10,7 +10,7 @@
         });
     }
 
-    // sua kiem tra du thong tin truoc khi gui yeu cau thue
+                                                           
     const bookNowBtn = document.getElementById('btn-book-now');
     const warningEl = document.getElementById('booking-warning');
     if (bookNowBtn) {
@@ -34,7 +34,7 @@
         }
 
         bookNowBtn.addEventListener('click', event => {
-            // Sync/validate the visible member date inputs before reading hidden POST values.
+                                                                                              
             const validation = new Event('rental:validate', { cancelable: true });
             document.getElementById('rental-search').dispatchEvent(validation);
             if (validation.defaultPrevented) { event.preventDefault(); return; }
@@ -83,6 +83,6 @@
             hideWarning();
         });
     }
-    //
+      
 })();
 

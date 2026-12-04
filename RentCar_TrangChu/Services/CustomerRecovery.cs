@@ -14,6 +14,9 @@ public sealed class CustomerRecovery(AppDbContext db, IPasswordHasher hasher, IE
         var normalized=email.Trim().ToLowerInvariant();
         var user=await db.Users.Include(u=>u.Role).SingleOrDefaultAsync(u=>u.Email==normalized && u.IsActive,ct);
         if(user is null || user.Role.Code!="KHACHHANG") return null;
+                                                                                          
+                                                                                                            
+                                                                                                     
         var code=Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
         user.ResetCodeHash=AccountRules.HashCode(code); user.ResetCodeExpiresAt=VietnamTime.Now.AddMinutes(30);
         await db.SaveChangesAsync(ct);
@@ -33,13 +36,15 @@ public sealed class CustomerRecovery(AppDbContext db, IPasswordHasher hasher, IE
         if(password!=confirm) errors["ConfirmPassword"]="Mật khẩu xác nhận không khớp.";
         if(errors.Count>0) throw new FieldValidationException(errors);
         var hash=hasher.Hash(password);
+                                                                                                
+                                                                                                           
         await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable,ct);
         var normalized=email.Trim().ToLowerInvariant();
         var user=await db.Users.FromSqlInterpolated($"SELECT * FROM dbo.nguoiDung WITH (UPDLOCK,HOLDLOCK) WHERE email={normalized}").Include(u=>u.Role).SingleOrDefaultAsync(ct);
         if(user is null || user.Role.Code!="KHACHHANG" || !user.IsActive || user.ResetCodeHash is null || user.ResetCodeExpiresAt is null || user.ResetCodeExpiresAt<=VietnamTime.Now || !AccountRules.CodeMatches(user.ResetCodeHash,code))
             throw new FieldValidationException(new Dictionary<string,string>{{"Code","Liên kết không hợp lệ, đã dùng hoặc đã hết hạn."}});
         user.PasswordHash=hash; user.ResetCodeHash=null;user.ResetCodeExpiresAt=null;
-        // Keep the member's account lock; resetting a password must not unlock a locked account.
+                                                                                                 
         db.AuditLogs.Add(new AuditLog {ActorId=null,ObjectType="NguoiDung",ObjectId=user.Id.ToString(),Action="KHACH_DAT_LAI_MAT_KHAU",At=VietnamTime.Now});
         await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);
     }

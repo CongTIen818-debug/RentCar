@@ -39,7 +39,7 @@ Check(total==contract.TotalPayable,"database total equals domain total including
 await rental.RecordPaymentAsync(contract.Id,PaymentType.Deposit,contract.DepositAmount,"Tiền mặt",admin);
 await rental.ConfirmContractAsync(contract.Id,admin);
 Check(contract.Status==ContractStatus.Confirmed,"confirm after deposit checks ALL cars");
-// Move the test rental window back in time so delivery/return are realistic without waiting.
+                                                                                             
 contract.StartAt=VietnamTime.Now.AddDays(-2);contract.EndAt=VietnamTime.Now.AddDays(1);await db.SaveChangesAsync();
 var delivered=cars.Select(v=>new VehicleInspection(v.Id,10000,100,"Đạt")).ToArray();
 try {await handover.RecordDeliveryAsync(new DeliveryRequest(contract.Id,admin,VietnamTime.Now.AddHours(-1),0,100,"Đạt",null,true,[],delivered[..9]));throw new Exception("partial delivery accepted");}catch(DomainException){Console.WriteLine("PASS cannot deliver only 9 of 10 cars");}

@@ -22,7 +22,7 @@ public sealed record CatalogPage(IReadOnlyList<VehicleCard> Items, int Total, in
 
 public sealed record VehicleDetail(Vehicle Vehicle, bool IsAvailable, PriceQuote? Quote);
 
-/// <summary>FR-2.1 đến FR-2.4: tra cứu xe khả dụng, lọc, xem chi tiết và báo giá dự kiến.</summary>
+///                                                                                                 
 public sealed class CatalogService(IAppDbContext db)
 {
     public async Task<CatalogPage> SearchAsync(CatalogFilter f, CancellationToken ct = default)
@@ -35,7 +35,7 @@ public sealed class CatalogService(IAppDbContext db)
             .Where(v => availableIds.Contains(v.Id));
 
         if (f.VehicleTypeId is { } typeId) query = query.Where(v => v.VehicleTypeId == typeId);
-        // Kẹp về 1-255 (đúng miền của cột TINYINT soCho) để giá trị lọc quá lớn không gây lỗi tràn số.
+                                                                                                       
         if (f.MinSeats is { } seats) query = query.Where(v => v.Seats >= Math.Clamp(seats, 1, 255));
         if (!string.IsNullOrWhiteSpace(f.Transmission)) query = query.Where(v => v.Transmission == f.Transmission);
         if (!string.IsNullOrWhiteSpace(f.FuelType)) query = query.Where(v => v.FuelType == f.FuelType);
@@ -86,7 +86,7 @@ public sealed class CatalogService(IAppDbContext db)
         return new VehicleDetail(vehicle, available, quote);
     }
 
-    /// <summary>BR-10a: hệ số bảng giá có hiệu lực tại thời điểm nhận xe, theo loại xe.</summary>
+    ///                                                                                           
     private async Task<Dictionary<int, decimal>> GetPriceFactorsAsync(List<int> typeIds, DateTime at, CancellationToken ct)
     {
         var rules = await db.PriceRules.AsNoTracking()

@@ -8,10 +8,10 @@ using RentCar.Domain.Rules;
 
 namespace RentCar.Application.Rentals;
 
-/// <summary>
-/// UC-02 (yêu cầu thuê, lập và xác nhận hợp đồng), ghi nhận giao dịch (FR-5.1) và truy vấn hợp đồng.
-/// Mọi thay đổi trạng thái đều ghi lịch sử hợp đồng và nhật ký kiểm toán trong cùng một giao dịch (NFR-05, NFR-09).
-/// </summary>
+///          
+                                                                                                     
+                                                                                                                    
+              
 public sealed class RentalService(IAppDbContext db)
 {
     public Task<RentalRequest> CreateRequestAsync(int customerId, int? createdById, int vehicleId,
@@ -54,10 +54,10 @@ public sealed class RentalService(IAppDbContext db)
         return request;
     }
 
-    /// <summary>
-    /// UC-02 A7: nhân viên đặt xe hộ khách đã có tài khoản và hồ sơ. Khách được tìm theo email hoặc số điện thoại.
-    /// Yêu cầu ghi nhân viên là người tạo (idNguoiTao) và có nhật ký kiểm toán; việc tạo và ghi nhật ký cùng một giao dịch.
-    /// </summary>
+    ///          
+                                                                                                                   
+                                                                                                                            
+                  
     public async Task<RentalRequest> CreateRequestForCustomerAsync(int staffId, string? customerKey, int vehicleId,
         DateTime startAt, DateTime endAt, int pickupLocationId, int returnLocationId, CancellationToken ct = default)
     {
@@ -86,21 +86,21 @@ public sealed class RentalService(IAppDbContext db)
         }
         catch (DomainException ex) when (IsScheduleConflict(ex))
         {
-            // Hai người cùng giữ một xe một lúc: trigger CSDL từ chối người đến sau (BR-01).
-            // AppDbContext đổi lỗi RAISERROR (mã 50000) thành DomainException 409 nên bắt ở đây.
+                                                                                             
+                                                                                                 
             throw new DomainException("Xe vừa được giữ chỗ trong khoảng thời gian này, vui lòng chọn lại (BR-01).", 409);
         }
     }
 
-    /// <summary>
-    /// FR-3.5: hủy yêu cầu thuê chưa lập hợp đồng. Khách chỉ hủy được yêu cầu của chính mình (BR-06);
-    /// nhân viên hủy được mọi yêu cầu nhưng phải ghi lý do (NFR-09). Hợp đồng đã lập thì hủy ở hợp đồng (FR-3.6).
-    /// </summary>
+    ///          
+                                                                                                      
+                                                                                                                  
+                  
     public async Task<RentalRequest> CancelRequestAsync(int requestId, int actorId, bool isStaff, string? reason,
         CancellationToken ct = default)
     {
         var request = await db.RentalRequests.FirstOrDefaultAsync(r => r.Id == requestId, ct);
-        // Khách xem yêu cầu của người khác cũng chỉ thấy "không tìm thấy", không lộ yêu cầu đó có tồn tại.
+                                                                                                           
         if (request is null || (!isStaff && request.CustomerId != actorId))
             throw new DomainException("Không tìm thấy yêu cầu thuê.", 404);
 
@@ -132,13 +132,13 @@ public sealed class RentalService(IAppDbContext db)
         }
         catch (DomainException ex) when (ex.StatusCode == 409 && ex.Message.Contains("BR-08", StringComparison.Ordinal))
         {
-            // Yêu cầu vừa được chuyển sang hợp đồng ở một phiên khác: trigger BR-08 từ chối 2 -> 3.
+                                                                                                    
             throw new DomainException("Yêu cầu vừa được xử lý ở nơi khác. Vui lòng tải lại trang.", 409);
         }
         return request;
     }
 
-    /// <summary>UC-02 bước 5 đến 6: tính giá, lập hợp đồng Chờ xác nhận và chuyển yêu cầu sang Đã chuyển hợp đồng.</summary>
+    ///                                                                                                                      
     public async Task<RentalContract> CreateContractFromRequestAsync(int requestId, int staffId, string? promotionCode = null, CancellationToken ct = default)
     {
         var now = VietnamTime.Now;
@@ -152,7 +152,7 @@ public sealed class RentalService(IAppDbContext db)
 
         if (request.HoldUntil <= now)
         {
-            // BR-15: quá hạn giữ chỗ thì tự hủy yêu cầu để giải phóng lịch xe; vẫn ghi nhật ký (NFR-09).
+                                                                                                         
             request.Status = RentalRequestStatus.Cancelled;
             db.AuditLogs.Add(new AuditLog
             {
@@ -250,7 +250,7 @@ public sealed class RentalService(IAppDbContext db)
         return contract;
     }
 
-    /// <summary>Tải đầy đủ thông tin để kiểm tra điều kiện xác nhận (BR-03).</summary>
+    ///                                                                                
     public async Task<IReadOnlyList<ConfirmationCheck>> EvaluateChecksAsync(RentalContract contract, CancellationToken ct = default)
     {
         var now = VietnamTime.Now;
@@ -261,7 +261,7 @@ public sealed class RentalService(IAppDbContext db)
         return ConfirmationRules.Evaluate(contract, paid, clash);
     }
 
-    /// <summary>UC-02 bước 7: nhân viên xác nhận hợp đồng sau khi đủ cọc. Chỉ chuyển nếu mọi điều kiện đạt.</summary>
+    ///                                                                                                               
     public async Task<RentalContract> ConfirmContractAsync(int contractId, int staffId, CancellationToken ct = default)
     {
         var now = VietnamTime.Now;
@@ -309,7 +309,7 @@ public sealed class RentalService(IAppDbContext db)
         return contract;
     }
 
-    /// <summary>FR-5.1 và BR-04: ghi nhận đặt cọc hoặc thanh toán, có người thực hiện và thời điểm.</summary>
+    ///                                                                                                       
     public async Task<Payment> RecordPaymentAsync(int contractId, PaymentType type, decimal amount, string method,
         int actorId, CancellationToken ct = default)
     {
@@ -334,9 +334,9 @@ public sealed class RentalService(IAppDbContext db)
         await using var tx = await db.BeginTransactionAsync(ct);
         if (type == PaymentType.Deposit)
         {
-            // #12 (BR-15): khóa dòng hợp đồng bằng UPDATE có điều kiện trong cùng giao dịch. Thủ tục tự hủy quá hạn
-            // cập nhật đúng dòng này, nên hai bên không thể chạy chồng nhau: hoặc cọc vào trước (thủ tục bỏ qua hợp đồng),
-            // hoặc thủ tục hủy trước (cọc bị từ chối). Giờ so sánh theo đồng hồ CSDL, cùng nguồn với spHuyHopDongQuaHanGiuCho.
+                                                                                                                    
+                                                                                                                           
+                                                                                                                               
             var locked = await db.ExecuteSqlAsync(
                 $"UPDATE dbo.hopDong SET trangThai = trangThai WHERE idHopDong = {contractId} AND trangThai = 0 AND hanGiuCho > DATEADD(HOUR,7,SYSUTCDATETIME())",
                 ct);
@@ -370,11 +370,11 @@ public sealed class RentalService(IAppDbContext db)
         return payment;
     }
 
-    /// <summary>
-    /// FR-3.6 và UC-03 A4: hủy hợp đồng đã xác nhận nhưng chưa bàn giao. Tiền cọc xử lý theo BR-14:
-    /// phần giữ lại ghi thành giao dịch Giữ cọc, phần hoàn để kế toán chi sau.
-    /// Khách không đến (NoShow) chỉ được ghi nhận sau 4 giờ kể từ giờ nhận xe.
-    /// </summary>
+    ///          
+                                                                                                    
+                                                                               
+                                                                               
+                  
     public async Task<RentalContract> CancelContractAsync(int contractId, int staffId, CancellationKind kind,
         string reason, CancellationToken ct = default)
     {
@@ -411,7 +411,7 @@ public sealed class RentalService(IAppDbContext db)
         });
         if (settlement.Retained > 0)
         {
-            // Method để trống vì CSDL không có hình thức "Giữ cọc" (CK_thanhToan_phuongThuc).
+                                                                                              
             contract.Payments.Add(new Payment
             {
                 Code = NewCode("GD", now),
@@ -466,9 +466,9 @@ public sealed class RentalService(IAppDbContext db)
             .OrderByDescending(c => c.CreatedAt)
             .ToListAsync(ct);
 
-    /// <summary>
-    /// Chi tiết hợp đồng. Khi customerId có giá trị, chỉ trả về hợp đồng của chính khách đó (BR-06, NFR-03).
-    /// </summary>
+    ///          
+                                                                                                             
+                  
     public async Task<RentalContract?> GetContractAsync(int id, int? customerId, CancellationToken ct = default)
     {
         IQueryable<RentalContract> query = db.Contracts.AsNoTracking()
@@ -515,10 +515,10 @@ public sealed class RentalService(IAppDbContext db)
         return factor ?? 1m;
     }
 
-    /// <summary>
-    /// Tìm khách để đặt hộ theo email (duy nhất) hoặc số điện thoại. Bắt buộc là tài khoản khách đang hoạt động,
-    /// có hồ sơ và GPLX. Nếu số điện thoại trùng nhiều tài khoản thì không đoán, yêu cầu dùng email.
-    /// </summary>
+    ///          
+                                                                                                                 
+                                                                                                     
+                  
     private async Task<User> FindCustomerForBookingAsync(string? customerKey, CancellationToken ct)
     {
         var key = (customerKey ?? "").Trim();
@@ -537,7 +537,7 @@ public sealed class RentalService(IAppDbContext db)
         }
         else
         {
-            // Số điện thoại lưu dạng chỉ có chữ số; bỏ khoảng trắng, dấu chấm, gạch nối khi nhập.
+                                                                                                  
             var phone = new string(key.Where(char.IsDigit).ToArray());
             if (phone.Length < 10)
                 throw new DomainException("Vui lòng nhập email hoặc số điện thoại hợp lệ của khách.");
@@ -567,20 +567,20 @@ public sealed class RentalService(IAppDbContext db)
         return customer;
     }
 
-    /// <summary>Trigger CSDL báo chồng lịch (BR-01) đã được AppDbContext đổi thành DomainException 409.</summary>
+    ///                                                                                                           
     private static bool IsScheduleConflict(DomainException ex) =>
         ex.StatusCode == 409 && ex.Message.Contains("BR-01", StringComparison.Ordinal);
 
-    /// <summary>Mã theo giây cộng 6 ký tự ngẫu nhiên từ GUID, tránh trùng mã UNIQUE khi hai giao dịch cùng giây.</summary>
+    ///                                                                                                                    
     private static string NewCode(string prefix, DateTime now) =>
         $"{prefix}{now:yyyyMMddHHmmss}{Guid.NewGuid().ToString("N")[..6].ToUpperInvariant()}";
 
     private const string HoldExpiredMessage =
         "Hợp đồng đã hết hạn giữ chỗ hoặc không còn ở trạng thái Chờ xác nhận, nên không nhận đặt cọc (BR-15).";
 
-    /// <summary>
-    /// v8 (#13, FR-3.4): các khoản đặt cọc đã ghi nhận của hợp đồng, kèm tên người thu, dùng cho biên nhận.
-    /// </summary>
+    ///          
+                                                                                                            
+                  
     public async Task<IReadOnlyList<DepositReceiptLine>> GetDepositReceiptsAsync(int contractId, CancellationToken ct = default)
     {
         var deposits = await db.Payments.AsNoTracking()
@@ -601,7 +601,7 @@ public sealed class RentalService(IAppDbContext db)
     }
 }
 
-/// <summary>Một khoản đặt cọc trên biên nhận (FR-3.4).</summary>
+///                                                              
 public sealed record DepositReceiptLine(string Code, decimal Amount, string? Method, DateTime PaidAt, string ActorName);
 
 public sealed record RequestedVehicle(int VehicleId, bool WithDriver);

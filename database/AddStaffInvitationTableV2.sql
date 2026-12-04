@@ -1,5 +1,5 @@
--- Chi bo sung maDangKyNhanVien theo database/RentCarDb_BanChuan.sql.
--- Khong xoa/tao lai database, khong sua du lieu cac bang hien co.
+                                                                     
+                                                                  
 USE [RentCarDb_V2];
 GO
 SET ANSI_NULLS ON;
@@ -16,15 +16,15 @@ IF OBJECT_ID(N'dbo.maDangKyNhanVien', N'U') IS NULL
 BEGIN
 CREATE TABLE dbo.maDangKyNhanVien (
     idMa INT IDENTITY(1,1) NOT NULL,
-    maBam VARCHAR(64) NOT NULL,  -- SHA-256 (dạng hex) của mã đã chuẩn hóa; duy nhất
-    email VARCHAR(100) NOT NULL,  -- Email nhân viên phải dùng khi đăng ký; luôn lưu chữ thường
-    hoTen NVARCHAR(100) NOT NULL,  -- Họ tên gắn với mã; tài khoản được tạo sẽ lấy họ tên này
-    idVaiTro INT NOT NULL,  -- Vai trò của tài khoản được tạo từ mã
-    hetHan DATETIME2(0) NOT NULL,  -- Hết hạn sau 7 ngày kể từ lúc cấp
-    ngayDung DATETIME2(0) NULL,  -- Thời điểm nhân viên đã dùng mã; NULL = chưa dùng
-    idNguoiCap INT NOT NULL,  -- Quản trị viên đã cấp mã
+    maBam VARCHAR(64) NOT NULL,                                                     
+    email VARCHAR(100) NOT NULL,                                                               
+    hoTen NVARCHAR(100) NOT NULL,                                                            
+    idVaiTro INT NOT NULL,                                         
+    hetHan DATETIME2(0) NOT NULL,                                     
+    ngayDung DATETIME2(0) NULL,                                                     
+    idNguoiCap INT NOT NULL,                            
     ngayCap DATETIME2(0) NOT NULL CONSTRAINT DF_maDangKyNhanVien_ngayCap DEFAULT (DATEADD(HOUR,7,SYSUTCDATETIME())),
-    thuHoi BIT NOT NULL CONSTRAINT DF_maDangKyNhanVien_thuHoi DEFAULT (0),  -- 1 = đã thu hồi, hoặc tự thu hồi khi cấp mã mới cho mã đã hết hạn
+    thuHoi BIT NOT NULL CONSTRAINT DF_maDangKyNhanVien_thuHoi DEFAULT (0),                                                                     
     CONSTRAINT PK_maDangKyNhanVien PRIMARY KEY CLUSTERED (idMa),
     CONSTRAINT UQ_maDangKyNhanVien_maBam UNIQUE (maBam),
     CONSTRAINT FK_maDangKyNhanVien_vaiTro FOREIGN KEY (idVaiTro) REFERENCES dbo.vaiTro (idVaiTro),

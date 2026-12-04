@@ -1,6 +1,6 @@
 namespace RentCar.Domain.Enums;
 
-/// <summary>Trạng thái vận hành của xe (SRS mục 3.8, bảng 5.3a). Lịch đặt không nằm ở đây.</summary>
+///                                                                                                  
 public enum VehicleStatus
 {
     Ready = 1,
@@ -9,7 +9,7 @@ public enum VehicleStatus
     Retired = 4
 }
 
-/// <summary>Trạng thái yêu cầu thuê.</summary>
+///                                            
 public enum RentalRequestStatus
 {
     Pending = 1,
@@ -17,7 +17,7 @@ public enum RentalRequestStatus
     Cancelled = 3
 }
 
-/// <summary>Trạng thái hợp đồng thuê. Quá hạn là cờ tính từ dữ liệu, không phải trạng thái (BR-13).</summary>
+///                                                                                                           
 public enum ContractStatus
 {
     PendingConfirmation = 0,
@@ -27,7 +27,7 @@ public enum ContractStatus
     Cancelled = 4
 }
 
-/// <summary>Loại giao dịch tài chính (bảng 5.3a).</summary>
+///                                                         
 public enum PaymentType
 {
     Deposit = 1,
@@ -37,14 +37,14 @@ public enum PaymentType
     Forfeit = 5
 }
 
-/// <summary>Loại ảnh biên bản: 1 giao xe, 2 nhận lại xe (CHECK trong bảng anhBienBan).</summary>
+///                                                                                              
 public enum HandoverImageKind
 {
     Delivery = 1,
     Return = 2
 }
 
-/// <summary>Hình thức thanh toán được CSDL chấp nhận (CK_thanhToan_phuongThuc).</summary>
+///                                                                                       
 public static class PaymentMethods
 {
     public static readonly string[] All = ["Tiền mặt", "Chuyển khoản", "Cổng thử nghiệm"];
@@ -52,7 +52,7 @@ public static class PaymentMethods
     public static bool IsAllowed(string? method) => method is null || All.Contains(method);
 }
 
-/// <summary>Mã vai trò, khớp cột maVaiTro trong bảng vaiTro.</summary>
+///                                                                    
 public static class RoleCodes
 {
     public const string Admin = "ADMIN";

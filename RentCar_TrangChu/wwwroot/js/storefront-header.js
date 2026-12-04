@@ -1,10 +1,14 @@
+                                                                    
+                                                                                        
 (() => {
     const header = document.querySelector('.storefront-header');
     if (!header) return;
+    const services = document.querySelector('.storefront-services');
     const resize = () => {
         const height = `${Math.ceil(header.getBoundingClientRect().height)}px`;
         document.documentElement.style.setProperty('--rentcar-header-height', height);
         document.body.style.setProperty('--rentcar-header-height', height);
+        document.body.style.setProperty('--rentcar-services-height', `${Math.ceil(services?.getBoundingClientRect().height || 0)}px`);
     };
     const sidebar = document.getElementById('storefront-sidebar');
     const toggles = [...document.querySelectorAll('[data-sidebar-toggle]')];
@@ -42,6 +46,10 @@
         else window.addEventListener('resize', fitSearch);
     }
     resize();
-    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(header);
+    if ('ResizeObserver' in window) {
+        const observer = new ResizeObserver(resize);
+        observer.observe(header);
+        if (services) observer.observe(services);
+    }
     else window.addEventListener('resize', resize);
 })();

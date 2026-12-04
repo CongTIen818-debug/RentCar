@@ -23,10 +23,10 @@ public sealed record HandoverDesk(
     IReadOnlyList<RentalContract> OnRent,
     IReadOnlyList<Vehicle> PendingInspection);
 
-/// <summary>
-/// UC-03: bàn giao và nhận lại xe (FR-4.1 đến FR-4.4) và thanh toán sau thuê (FR-5.1).
-/// Mỗi thay đổi trạng thái ghi lịch sử hợp đồng và nhật ký kiểm toán trong cùng một giao dịch (NFR-09).
-/// </summary>
+///          
+                                                                                       
+                                                                                                        
+              
 public sealed class HandoverService(IAppDbContext db)
 {
     private const int MaxImages = 10;
@@ -56,7 +56,7 @@ public sealed class HandoverService(IAppDbContext db)
         return new HandoverDesk(ready, onRent, pending);
     }
 
-    /// <summary>UC-03 bước 2 đến 4: đối chiếu, ghi biên bản giao và chuyển hợp đồng sang Đang thuê.</summary>
+    ///                                                                                                       
     public async Task<HandoverRecord> RecordDeliveryAsync(DeliveryRequest r, CancellationToken ct = default)
     {
         if (!r.IdentityAndVehicleChecked)
@@ -116,10 +116,10 @@ public sealed class HandoverService(IAppDbContext db)
         return record;
     }
 
-    /// <summary>
-    /// UC-03 bước 5 đến 7a: ghi km, nhiên liệu, tình trạng khi nhận lại; tính SP-01, SP-02 và SP-03;
-    /// xe chuyển sang Chờ kiểm tra (hoặc Bảo trì, A3). Hợp đồng vẫn Đang thuê cho đến khi thu đủ.
-    /// </summary>
+    ///          
+                                                                                                     
+                                                                                                  
+                  
     public async Task<HandoverRecord> RecordReturnAsync(ReturnRequest r, CancellationToken ct = default)
     {
         ValidateInspection(r.Km, r.FuelPercent, r.Condition, r.ImagePaths);
@@ -170,7 +170,7 @@ public sealed class HandoverService(IAppDbContext db)
         foreach (var path in r.ImagePaths)
             record.Images.Add(new HandoverImage { Path = path, Kind = HandoverImageKind.Return });
 
-        // Ghi thời điểm trả trước để trigger trạng thái thấy xe đã được nhận lại. Vẫn cùng transaction.
+                                                                                                        
         await db.SaveChangesAsync(ct);
         foreach (var line in contract.Lines)
             line.Vehicle.Status = checks.Single(x => x.VehicleId == line.VehicleId).NeedsMaintenance
@@ -192,7 +192,7 @@ public sealed class HandoverService(IAppDbContext db)
         return record;
     }
 
-    /// <summary>FR-4.4: xe chỉ về Sẵn sàng khi giao nhận xác nhận kiểm tra đạt; không đạt thì chuyển Bảo trì.</summary>
+    ///                                                                                                                 
     public async Task CompleteInspectionAsync(int vehicleId, int staffId, bool passed, CancellationToken ct = default)
     {
         var vehicle = await db.Vehicles.FirstOrDefaultAsync(v => v.Id == vehicleId, ct)
@@ -215,10 +215,10 @@ public sealed class HandoverService(IAppDbContext db)
         await db.SaveChangesAsync(ct);
     }
 
-    /// <summary>
-    /// FR-5.1, BR-04: ghi nhận tiền thuê, phụ phí hoặc hoàn cọc. Khi thu đủ và hoàn đủ, hợp đồng chuyển sang Hoàn thành
-    /// (UC-03 bước 7b). Đặt cọc ghi ở màn hình hợp đồng; giữ cọc khi hủy ghi trong luồng hủy.
-    /// </summary>
+    ///          
+                                                                                                                        
+                                                                                              
+                  
     public async Task<Payment> RecordSettlementPaymentAsync(int contractId, PaymentType type, decimal amount,
         string? method, int actorId, CancellationToken ct = default)
     {

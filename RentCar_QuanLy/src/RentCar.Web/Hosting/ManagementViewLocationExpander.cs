@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.Razor;
 
 namespace RentCar.Web.Hosting;
 
-// Controller của thư viện quản lý dùng bộ View/Layout riêng; controller trang chủ dùng View/Layout trang chủ.
+                                                                                                              
 public sealed class ManagementViewLocationExpander : IViewLocationExpander
 {
     public void PopulateValues(ViewLocationExpanderContext context)

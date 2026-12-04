@@ -5,12 +5,12 @@ using Xunit;
 
 namespace RentCar.Tests;
 
-/// <summary>Khoản phát sinh khi trả xe và cân đối thu chi: V4, V5, TC-11, TC-14, TC-15, TC-34 (SRS mục 8.2).</summary>
+///                                                                                                                    
 public class SettlementTests
 {
     private static readonly DateTime Start = new(2026, 12, 1, 9, 0, 0);
 
-    [Fact] // V4: trả muộn 125 phút, làm tròn lên 1 ngày
+    [Fact]                                              
     public void ReturnCharges_LateByOneHundredTwentyFiveMinutes_ChargesOneDay()
     {
         var planned = Start.AddDays(2);
@@ -19,7 +19,7 @@ public class SettlementTests
         Assert.Equal(800_000m, c.Total);
     }
 
-    [Fact] // V5: 720 km trong 3 ngày, hạn mức 600 km
+    [Fact]                                           
     public void ReturnCharges_720KmOverThreeDays_ChargesMileage()
     {
         var c = SettlementRules.CalculateReturnCharges(Start.AddDays(3), Start.AddDays(3), 800_000m, 3, 720, 0m);
@@ -27,7 +27,7 @@ public class SettlementTests
         Assert.Equal(600_000m, c.Mileage);
     }
 
-    [Fact] // TC-11 và SP-03: chi phí hư hỏng cộng vào tổng phát sinh
+    [Fact]                                                           
     public void ReturnCharges_DamageIsAddedToTotal()
     {
         var c = SettlementRules.CalculateReturnCharges(Start.AddDays(3), Start.AddDays(3), 800_000m, 3, 0, 1_500_000m);
@@ -42,7 +42,7 @@ public class SettlementTests
             SettlementRules.CalculateReturnCharges(Start, Start, 800_000m, 1, 0, -1m));
     }
 
-    [Fact] // V1 đã thu đủ tiền thuê, đã hoàn đủ cọc: hợp đồng đủ điều kiện hoàn thành
+    [Fact]                                                                            
     public void Balance_RentAndDepositFullySettled_IsSettled()
     {
         var c = Contract(ContractStatus.Active, gross: 2_400_000m, discount: 240_000m, deposit: 3_000_000m,
@@ -52,7 +52,7 @@ public class SettlementTests
         Assert.True(SettlementRules.Balance(c).IsSettled);
     }
 
-    [Fact] // TC-14: phụ phí trả muộn chưa thu nên chưa hoàn thành
+    [Fact]                                                        
     public void Balance_LateChargeUnpaid_LeavesOutstandingRent()
     {
         var c = Contract(ContractStatus.Active, gross: 2_400_000m, discount: 0m, deposit: 3_000_000m,
@@ -64,7 +64,7 @@ public class SettlementTests
         Assert.False(b.IsSettled);
     }
 
-    [Fact] // Chưa hoàn đủ cọc thì chưa hoàn thành dù đã thu đủ tiền thuê
+    [Fact]                                                               
     public void Balance_DepositNotFullyRefunded_IsNotSettled()
     {
         var c = Contract(ContractStatus.Active, gross: 2_400_000m, discount: 0m, deposit: 3_000_000m,
@@ -76,7 +76,7 @@ public class SettlementTests
         Assert.False(b.IsSettled);
     }
 
-    [Fact] // TC-34: hủy dưới 48 giờ giữ 30% cọc, chỉ hoàn 70%
+    [Fact]                                                    
     public void Balance_CancelledWithForfeit_RefundsRemainderOnly()
     {
         var c = Contract(ContractStatus.Cancelled, gross: 2_400_000m, discount: 0m, deposit: 1_000_000m,
@@ -88,7 +88,7 @@ public class SettlementTests
         Assert.True(b.IsSettled);
     }
 
-    [Fact] // Giao dịch đã đảo bút toán (StatusCode 0) không được tính
+    [Fact]                                                            
     public void Balance_ReversedPayment_IsIgnored()
     {
         var reversed = Pay(PaymentType.Rent, 2_160_000m);
@@ -98,7 +98,7 @@ public class SettlementTests
         Assert.Equal(2_160_000m, SettlementRules.Balance(c).OutstandingRent);
     }
 
-    [Fact] // CSDL không có hình thức "Giữ cọc" (CK_thanhToan_phuongThuc)
+    [Fact]                                                               
     public void PaymentMethods_OnlyAcceptValuesAllowedByDatabase()
     {
         Assert.True(PaymentMethods.IsAllowed("Tiền mặt"));

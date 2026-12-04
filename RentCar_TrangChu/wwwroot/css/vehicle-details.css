@@ -1,6 +1,6 @@
-/* sua: css rieng cho trang chi tiet xe - co dinh header voi khung dat xe ben phai cho hien full */
+                                                                                                   
 
-/* co dinh thanh ten xe va tai khoan o header khi cuon */
+                                                         
 .rentcar-header {
     position: sticky;
     top: 0;
@@ -8,7 +8,7 @@
     background: #fff;
 }
 
-/* co dinh khung dat xe ben phai va thu gon khoang cach de hien full khong bi cat nut */
+                                                                                        
 .vehicle-detail-grid:not(.rental-review) {
     grid-template-columns: minmax(0, 1fr) 370px;
 }
@@ -146,7 +146,7 @@
     font-weight: 500;
 }
 
-/* sua doi thong tin xe sang dang danh sach cham tron gon nhu bai viet */
+                                                                         
 .vehicle-specs {
     margin: 0 0 16px;
     padding-left: 20px;
@@ -174,7 +174,7 @@
 .vehicle-specs dt::after {
     content: ": ";
 }
-/* */
+     
 
 @media (max-width: 1150px) {
     .vehicle-booking:not(.rental-cost-panel) {
@@ -185,7 +185,7 @@
     }
 }
 
-/* Keep the member calendar's original appearance alongside the compact homepage calendar. */
+                                                                                             
 .vehicle-booking:not(.rental-cost-panel) .rental-date-entry { display: flex; gap: 6px; align-items: center; min-width: 0; }
 .vehicle-booking:not(.rental-cost-panel) .rental-date-entry input { min-width: 0; width: 100%; }
 .vehicle-booking:not(.rental-cost-panel) .rental-date-entry .calendar-toggle { flex: 0 0 auto; margin: 0; background: var(--rentcar-brand-orange); color: #fff; border: 0; border-radius: 6px; }

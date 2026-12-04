@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - RentCar</title>
+    <link rel="stylesheet" href="~/css/storefront-auth.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/storefront-theme.css" asp-append-version="true" />
+</head>
+<body class="auth-page @(ViewData["AuthClass"])">
+    <a class="auth-skip" href="#auth-form">Đến biểu mẫu</a>
+    <aside class="auth-story" aria-label="RentCar">
+        <a class="auth-brand" asp-controller="Home" asp-action="Index"><span class="auth-brand-mark">R</span><span>Rent<span class="auth-orange">Car</span><small>THUÊ XE SANG & SIÊU XE</small></span></a>
+        <div class="auth-story-copy">
+            <p class="auth-eyebrow">MỖI CHUYẾN ĐI, MỘT TRẢI NGHIỆM</p>
+            <h2>Hành trình của bạn.<br /><span>Dấu ấn riêng bạn.</span></h2>
+            <p>Từ những chuyến đi tự lái đến sự kiện đặc biệt.<br />Tìm chiếc xe phù hợp và bắt đầu cùng RentCar.</p>
+        </div>
+        <img class="auth-cars" src="~/images/services/supercars-dark-studio.png" asp-append-version="true" alt="Bugatti xanh và McLaren bạc trong studio tối" />
+        <p class="auth-story-caption"><span></span> XE SANG · TỰ LÁI · KÈM TÀI XẾ · SỰ KIỆN</p>
+    </aside>
+    <main class="auth-main">
+        <a class="auth-back" asp-controller="Home" asp-action="Index"><span aria-hidden="true">←</span> Về trang chủ</a>
+        <div id="auth-form" class="auth-content" tabindex="-1">
+            @if (TempData["Success"] is string success)
+            { <div class="auth-notice auth-notice-success" role="status">@success</div> }
+            @RenderBody()
+        </div>
+        <footer class="auth-footer">© @DateTime.Today.Year RentCar <span>·</span> <a href="/dieu-khoan">Điều khoản RentCar</a></footer>
+    </main>
+    <script src="~/js/storefront-auth.js" asp-append-version="true"></script>
+</body>
+</html>

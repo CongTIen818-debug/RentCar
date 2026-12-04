@@ -67,7 +67,7 @@ public sealed class RentalRequestForm
     public int ReturnLocationId { get; set; }
 }
 
-/// <summary>Đặt cọc ghi tại hợp đồng chờ xác nhận (FR-3.3b).</summary>
+///                                                                    
 public sealed class PaymentForm
 {
     public int ContractId { get; set; }
@@ -76,7 +76,7 @@ public sealed class PaymentForm
     public string? Method { get; set; } = "Tiền mặt";
 }
 
-/// <summary>UC-03 bước 3: biên bản bàn giao.</summary>
+///                                                    
 public sealed class DeliveryForm
 {
     public int ContractId { get; set; }
@@ -97,7 +97,7 @@ public sealed class DeliveryForm
     public List<RentCar.Application.Handover.VehicleInspection> Vehicles { get; set; } = new();
 }
 
-/// <summary>UC-03 bước 5 đến 7a: biên bản nhận lại xe.</summary>
+///                                                              
 public sealed class ReturnForm
 {
     public int ContractId { get; set; }
@@ -131,7 +131,7 @@ public sealed class CancelForm
     public string Reason { get; set; } = "";
 }
 
-/// <summary>FR-4.4: kết quả kiểm tra xe sau khi trả.</summary>
+///                                                            
 public sealed class InspectionForm
 {
     public int VehicleId { get; set; }

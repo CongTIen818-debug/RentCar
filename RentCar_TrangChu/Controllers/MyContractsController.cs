@@ -30,6 +30,8 @@ public sealed class MyContractsController(CustomerContracts contracts, ILogger<M
     public Task<IActionResult> Details(int id, CancellationToken cancellationToken) => Show(id, "Details", cancellationToken);
     [HttpGet("{id:int}/in")]
     public Task<IActionResult> Print(int id, CancellationToken cancellationToken) => Show(id, "Print", cancellationToken);
+                                                                        
+                                                                                       
     private async Task<IActionResult> Show(int id, string viewName, CancellationToken ct)
     {
         try
@@ -44,7 +46,7 @@ public sealed class MyContractsController(CustomerContracts contracts, ILogger<M
     {
         try
         {
-            // Check ownership before querying receipt lines, including when opening a copied direct link.
+                                                                                                          
             var model = await contracts.FindAsync(CustomerId, id, cancellationToken);
             if (model is null) return NotFound();
             return View(new CustomerDepositReceipt(model.Contract, await contracts.ReceiptsAsync(id, cancellationToken)));

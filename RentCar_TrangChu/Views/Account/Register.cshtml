@@ -1,0 +1,67 @@
+@model RentCar.Web.Models.RegisterForm
+@{ Layout = "/Views/Shared/_AuthLayout.cshtml"; ViewData["Title"] = "Đăng ký"; ViewData["AuthClass"] = "auth-register"; }
+<p class="auth-eyebrow">HÀNH TRÌNH MỚI BẮT ĐẦU TỪ ĐÂY</p>
+<h1>Tạo tài khoản</h1>
+<p class="auth-intro">Một tài khoản để chọn xe, gửi yêu cầu và theo dõi hợp đồng.</p>
+<nav class="auth-tabs" aria-label="Tài khoản"><a asp-controller="Account" asp-action="Login">Đăng nhập</a><a asp-controller="Account" asp-action="Register" aria-current="page">Đăng ký</a></nav>
+@Html.ValidationSummary(true, "", new { @class = "auth-notice auth-notice-error", role = "alert" })
+<form class="auth-form" method="post" asp-controller="Account" asp-action="Register" novalidate>
+<div class="auth-form-grid">
+<h2 class="auth-section-title auth-full"><span>01</span> Thông tin cá nhân</h2>
+                <label class="auth-field auth-full">
+                    <span class="auth-label">Họ và tên</span>
+                    <input class="auth-input" asp-for="FullName" autocomplete="name" />
+                    <span class="auth-error" asp-validation-for="FullName"></span>
+                </label>
+                <label class="auth-field">
+                    <span class="auth-label">Ngày sinh</span>
+                    <input class="auth-input" asp-for="BirthDate" type="date" />
+                    <span class="auth-error" asp-validation-for="BirthDate"></span>
+                </label>
+                <label class="auth-field">
+                    <span class="auth-label">Số điện thoại</span>
+                    <input class="auth-input" asp-for="Phone" autocomplete="tel" placeholder="0901234567" />
+                    <span class="auth-error" asp-validation-for="Phone"></span>
+                </label>
+                <label class="auth-field auth-full">
+                    <span class="auth-label">Email</span>
+                    <input class="auth-input" asp-for="Email" autocomplete="email" />
+                    <span class="auth-error" asp-validation-for="Email"></span>
+                </label>
+                <label class="auth-field">
+                    <span class="auth-label">Số CCCD / giấy tờ tùy thân</span>
+                    <input class="auth-input" asp-for="IdNumber" />
+                    <span class="auth-error" asp-validation-for="IdNumber"></span>
+                </label>
+                <label class="auth-field">
+                    <span class="auth-label">Địa chỉ</span>
+                    <input class="auth-input" asp-for="Address" autocomplete="street-address" />
+                </label>
+<h2 class="auth-section-title auth-full"><span>02</span> Giấy phép lái xe</h2>
+                <label class="auth-field">
+                    <span class="auth-label">Số GPLX</span>
+                    <input class="auth-input" asp-for="LicenseNumber" />
+                    <span class="auth-error" asp-validation-for="LicenseNumber"></span>
+                </label>
+                <label class="auth-field">
+                    <span class="auth-label">Hạng GPLX</span>
+                    <select class="auth-input" asp-for="LicenseClass">
+                        <option value="B">Hạng B (xe con)</option>
+                        <option value="C">Hạng C (xe tải)</option>
+                    </select>
+                    <span class="auth-error" asp-validation-for="LicenseClass"></span>
+                </label>
+                <label class="auth-field">
+                    <span class="auth-label">GPLX hết hạn ngày</span>
+                    <input class="auth-input" asp-for="LicenseExpiry" type="date" />
+                    <span class="auth-error" asp-validation-for="LicenseExpiry"></span>
+                </label>
+<h2 class="auth-section-title auth-full"><span>03</span> Bảo mật tài khoản</h2>
+                <div class="auth-field"><label for="Password">Mật khẩu</label><div class="auth-password"><input class="auth-input" asp-for="Password" autocomplete="new-password" /><button type="button" data-password-toggle aria-controls="Password" aria-pressed="false" aria-label="Hiện mật khẩu">Hiện</button></div><span class="auth-error" asp-validation-for="Password"></span></div>
+                <div class="auth-field"><label for="ConfirmPassword">Nhập lại mật khẩu</label><div class="auth-password"><input class="auth-input" asp-for="ConfirmPassword" autocomplete="new-password" /><button type="button" data-password-toggle aria-controls="ConfirmPassword" aria-pressed="false" aria-label="Hiện mật khẩu">Hiện</button></div><span class="auth-error" asp-validation-for="ConfirmPassword"></span></div>
+
+</div>
+<p class="auth-form-note">Vui lòng cung cấp thông tin chính xác để RentCar kiểm tra điều kiện thuê xe.</p>
+<button class="auth-submit" type="submit">Tạo tài khoản <span aria-hidden="true">→</span></button>
+</form>
+<p class="auth-switch">Đã có tài khoản? <a asp-controller="Account" asp-action="Login">Đăng nhập</a></p>

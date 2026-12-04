@@ -6,16 +6,16 @@ using RentCar.Application.Abstractions;
 
 namespace RentCar.Infrastructure.Services;
 
-/// <summary>
-/// Cấu hình SMTP đọc từ mục Smtp của appsettings.json. Mật khẩu SMTP đặt bằng user-secrets (Smtp:Password),
-/// không ghi trong mã nguồn hay appsettings.json.
-/// </summary>
+///          
+                                                                                                            
+                                                  
+              
 public sealed record SmtpSettings(string Host, int Port, bool EnableSsl, string From, string? UserName, string? Password);
 
-/// <summary>
-/// Gửi email qua System.Net.Mail (không thêm package ngoài). Email chỉ chứa mã, không chứa đường link.
-/// Khi gửi lỗi chỉ ghi log chung (loại lỗi), không ghi địa chỉ, nội dung hay mã.
-/// </summary>
+///          
+                                                                                                       
+                                                                                 
+              
 public sealed class SmtpEmailSender(SmtpSettings settings, ILogger<SmtpEmailSender> logger) : IEmailSender
 {
     public bool IsSimulated => false;

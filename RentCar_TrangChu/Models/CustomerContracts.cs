@@ -10,7 +10,7 @@ namespace RentCar.Models;
 public static class CustomerContractDisplay
 {
     public static string Money(decimal amount) => amount.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) + " ₫";
-    // Database and domain both use Vietnam wall-clock time; display directly without adding hours.
+                                                                                                   
     public static string When(DateTime date) => date.ToString("dd/MM/yyyy HH:mm", CultureInfo.GetCultureInfo("vi-VN"));
     public static string Label(ContractStatus status) => status switch
     {
@@ -23,6 +23,8 @@ public static class CustomerContractDisplay
     { PaymentType.Deposit => "Thu cọc", PaymentType.Rent => "Tiền thuê", PaymentType.Surcharge => "Phụ phí", PaymentType.DepositRefund => "Hoàn cọc", PaymentType.Forfeit => "Giữ cọc / phí hủy", _ => "Giao dịch" };
 }
 
+                                                                                                        
+                                                                                                         
 public sealed class CustomerContractMoney(RentalContract contract)
 {
     private decimal Sum(PaymentType type) => contract.Payments.Where(p => p.StatusCode == 1 && p.Type == type).Sum(p => p.Amount);

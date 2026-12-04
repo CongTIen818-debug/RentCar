@@ -1,6 +1,6 @@
--- Fixed datetime literals converted once from the previous UTC seed to Vietnam wall-clock time.
--- Demo data for the NEW V2 schema. Run only on an empty database.
--- The in-place data copy is a different script: MigrateRentCarDbToV2.sql.
+                                                                                                
+                                                                  
+                                                                          
 USE RentCarDb_V2;
 GO
 SET ANSI_NULLS ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON;

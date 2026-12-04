@@ -3,10 +3,10 @@ using Xunit;
 
 namespace RentCar.Tests;
 
-/// <summary>
-/// Kiểm thử quy tắc tài khoản dùng chung (YEU_CAU_TIEP_THEO mục 3.D): mã đăng ký nhân viên và mã đặt lại mật khẩu,
-/// định dạng email, số điện thoại, mật khẩu và hạng GPLX. Các hàm đều thuần, không cần CSDL.
-/// </summary>
+///          
+                                                                                                                   
+                                                                                             
+              
 public class AccountRulesTests
 {
     private const string CodeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -25,7 +25,7 @@ public class AccountRulesTests
     [Fact]
     public void NewCode_NeverUsesConfusableCharacters()
     {
-        // Bỏ 0, 1, I, O để người dùng không nhầm khi chép mã.
+                                                              
         for (var i = 0; i < 50; i++)
             Assert.False(AccountRules.NewCode().Any(ch => "01IO".Contains(ch)));
     }
@@ -89,10 +89,10 @@ public class AccountRulesTests
 
     [Theory]
     [InlineData("Abcdef12", true)]
-    [InlineData("abcdefg1", false)] // thiếu chữ hoa
-    [InlineData("ABCDEFG1", false)] // thiếu chữ thường
-    [InlineData("Abcdefgh", false)] // thiếu chữ số
-    [InlineData("Ab1", false)]      // dưới 8 ký tự
+    [InlineData("abcdefg1", false)]                 
+    [InlineData("ABCDEFG1", false)]                    
+    [InlineData("Abcdefgh", false)]                
+    [InlineData("Ab1", false)]                     
     public void IsStrongPassword_NeedsLengthUpperLowerAndDigit(string password, bool expected)
     {
         Assert.Equal(expected, AccountRules.IsStrongPassword(password));

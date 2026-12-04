@@ -3,7 +3,7 @@ using RentCar.Domain.Enums;
 
 namespace RentCar.Web.Helpers;
 
-/// <summary>Định dạng hiển thị theo chuẩn Việt Nam: tiền VND không có số lẻ, ngày dd/MM/yyyy HH:mm (mục 2.4.2).</summary>
+///                                                                                                                       
 public static class Fmt
 {
     public static string Cars(RentCar.Domain.Entities.RentalContract contract) =>
@@ -60,7 +60,7 @@ public static class Fmt
         _ => "Khác"
     };
 
-    /// <summary>v9: nhãn tăng trưởng cho thẻ KPI, trả về (lớp CSS, nội dung).</summary>
+    ///                                                                                 
     public static (string Css, string Text) Delta(decimal? growth)
     {
         if (growth is null) return ("kpi__delta--flat", "Mới");

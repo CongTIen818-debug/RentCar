@@ -9,7 +9,7 @@ using RentCar.Web.Models;
 
 namespace RentCar.Web.Controllers;
 
-/// <summary>Lịch bảo trì xe (FR-1.4, BR-11): chỉ Quản trị viên và Nhân viên kinh doanh.</summary>
+///                                                                                               
 [Authorize(Roles = RoleCodes.Admin + "," + RoleCodes.Sales)]
 public sealed class MaintenanceController(IAppDbContext db) : Controller
 {
@@ -66,7 +66,7 @@ public sealed class MaintenanceController(IAppDbContext db) : Controller
     {
         var m = await db.MaintenanceSchedules.FirstOrDefaultAsync(x => x.Id == form.Id, ct);
         if (m is null) return NotFound();
-        form.VehicleId = m.VehicleId; // không cho đổi xe qua form
+        form.VehicleId = m.VehicleId;                             
         if (!await PrepareAsync(m.VehicleId, ct)) return NotFound();
         await ValidateAsync(form, ct);
         if (!ModelState.IsValid) return View("Form", form);
@@ -108,8 +108,8 @@ public sealed class MaintenanceController(IAppDbContext db) : Controller
             ModelState.AddModelError(nameof(f.EndAt), "Thời gian kết thúc phải sau thời gian bắt đầu.");
             return;
         }
-        // Báo lỗi rõ trước khi chạm trigger. Điều kiện khớp trg_lichBaoTri_KhongChongHopDong và view vLichXe:
-        // hợp đồng Đã xác nhận (đến EndAt) hoặc Đang thuê (đến ngày nhận lại, chưa trả thì không giới hạn).
+                                                                                                              
+                                                                                                            
         var s = f.StartAt.Value; var e = f.EndAt.Value;
         var clash = await db.Contracts.AsNoTracking()
             .Where(c => c.Lines.Any(l => l.VehicleId == f.VehicleId)
@@ -124,7 +124,7 @@ public sealed class MaintenanceController(IAppDbContext db) : Controller
                 $"Lịch bảo trì trùng hợp đồng {clash.Code} ({clash.StartAt:dd/MM/yyyy HH:mm} – {clash.EndAt:dd/MM/yyyy HH:mm}). Hãy chọn khoảng thời gian khác.");
     }
 
-    /// <summary>Lưu và chuyển lỗi trigger (DomainException 409) thành thông báo thân thiện ngay trên form.</summary>
+    ///                                                                                                              
     private async Task<bool> TrySaveAsync(MaintenanceForm form, CancellationToken ct)
     {
         try

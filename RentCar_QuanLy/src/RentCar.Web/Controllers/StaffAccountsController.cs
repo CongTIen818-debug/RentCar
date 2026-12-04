@@ -8,10 +8,10 @@ using RentCar.Web.Models;
 
 namespace RentCar.Web.Controllers;
 
-/// <summary>
-/// Must #3 (FR-6.3, UC-06): quản lý tài khoản nhân viên, chỉ Quản trị viên.
-/// v4: nhân viên tự tạo tài khoản bằng mã đăng ký do quản trị viên cấp (mục Mã đăng ký nhân viên).
-/// </summary>
+///          
+                                                                            
+                                                                                                   
+              
 [Authorize(Roles = RoleCodes.Admin)]
 public sealed class StaffAccountsController(StaffAccountService staff, StaffInvitationService invitations) : Controller
 {
@@ -81,7 +81,7 @@ public sealed class StaffAccountsController(StaffAccountService staff, StaffInvi
     [HttpGet]
     public async Task<IActionResult> Invitations(string? state, CancellationToken ct)
     {
-        // Mã thô chỉ đi qua TempData một lần: đọc xong là xóa, tải lại trang sẽ không còn thấy.
+                                                                                                
         ViewBag.IssuedCode = TempData["IssuedCode"] as string;
         ViewBag.IssuedEmail = TempData["IssuedEmail"] as string;
         ViewBag.IssuedExpires = TempData["IssuedExpires"] as string;

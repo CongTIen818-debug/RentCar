@@ -1,3 +1,7 @@
+                                                                                            
+                                                                             
+                                                                                                  
+                                                                                       
 (() => {
     const form = document.getElementById('rental-search');
     if (!form) return;
@@ -38,8 +42,10 @@
             picker.querySelector('.calendar-toggle')?.setAttribute('aria-expanded', 'false');
         }
 
+                                                                          
+                                                                                                           
         function render() {
-            // Keep month controls mounted so clicks and focus remain inside the picker.
+                                                                                        
             if (!calendar.querySelector('.calendar-heading')) {
                 const heading = document.createElement('div');
                 heading.className = 'calendar-heading';
@@ -135,6 +141,8 @@
             if (!picker.contains(event.relatedTarget)) close();
         });
 
+                                                                                                        
+                                                                                                    
         function sync(required) {
             const date = parseDate(dateInput.value);
             const timeValid = /^([01]\d|2[0-3]):[0-5]\d$/.test(timeInput.value);
@@ -161,6 +169,8 @@
         }
     });
 
+                                                                                                           
+                                                                                        
     function validateSubmission(event) {
         const required = !event.submitter?.formNoValidate || pickers.some(picker => picker.dateInput.value);
         const valid = pickers.map(picker => picker.sync(required)).every(Boolean);
@@ -178,6 +188,6 @@
         }
     }
     form.addEventListener('submit', validateSubmission);
-    // A separate POST request form can validate/sync the compact date fields without navigating the GET quote form.
+                                                                                                                    
     form.addEventListener('rental:validate', validateSubmission);
 })();

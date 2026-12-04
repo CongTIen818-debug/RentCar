@@ -8,6 +8,9 @@ using RentCar.Infrastructure.Persistence;
 namespace RentCar.Services;
 public sealed class CustomerPrivacy(AppDbContext db,IPasswordHasher hasher)
 {
+                                                                           
+                                                                                                        
+                                                             
     public async Task AnonymizeAsync(int userId,string password,CancellationToken ct)
     {
         await using var tx=await db.Database.BeginTransactionAsync(IsolationLevel.Serializable,ct);

@@ -15,6 +15,8 @@ public class ServicesController(VehicleCatalog catalog) : Controller
         var query = catalog.Query();
         if(slug=="thue-xe-kem-tai-xe") query=query.Where(car=>car.Seats>2);
         var total=await query.CountAsync(cancellationToken);var pages=Math.Max(1,(int)Math.Ceiling(total/12d));page=Math.Clamp(page,1,pages);
+                                                                                            
+                                                                                              
         var ordered=slug=="thue-xe-tu-lai" ? query.OrderBy(car=>car.Seats).ThenByDescending(car=>car.DailyRate).ThenBy(car=>car.Id)
             :slug=="thue-xe-kem-tai-xe" ? query.OrderByDescending(car=>car.OriginalRate).ThenBy(car=>car.Id) : query.OrderBy(car=>car.Id).ThenBy(car=>car.Id);
         var cars=await ordered.Skip((page-1)*12).Take(12).ToListAsync(cancellationToken);

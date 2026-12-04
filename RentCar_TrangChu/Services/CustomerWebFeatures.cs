@@ -49,6 +49,10 @@ public static class CustomerWebFeatures
             o.AddPolicy("customer-account",ctx=>RateLimitPartition.GetNoLimiter(ctx.Connection.RemoteIpAddress?.ToString()??"local"));
             o.OnRejected=async (c,ct)=>{c.HttpContext.Response.Headers.RetryAfter="60";await c.HttpContext.Response.WriteAsJsonAsync(new {code="RATE_LIMIT",message="Bạn thao tác quá nhanh. Vui lòng thử lại sau một phút."},ct);};
         });
+                                                                                                              
+                                                                                                    
+                                                                                                 
+                                                                                                    
         services.PostConfigure<CookieAuthenticationOptions>(CookieAuthenticationDefaults.AuthenticationScheme,o=>
         {
             var signingIn=o.Events.OnSigningIn;
@@ -82,6 +86,9 @@ public static class CustomerWebFeatures
         });
     }
     private static Task ApiAuth(HttpContext ctx,int status){ctx.Response.StatusCode=status;return ctx.Response.WriteAsJsonAsync(new{code=status==401?"UNAUTHENTICATED":"FORBIDDEN",message=status==401?"Vui lòng đăng nhập.":"Bạn không có quyền thực hiện thao tác này."});}
+                                                                                                        
+                                                                                                               
+                                                                                                          
     public static async Task CustomerHeaders(HttpContext ctx,RequestDelegate next)
     {
         var p=ctx.Request.Path;
@@ -90,8 +97,8 @@ public static class CustomerWebFeatures
         if(!customer){await next(ctx);return;}
         ctx.Response.Headers.XContentTypeOptions="nosniff";ctx.Response.Headers.XFrameOptions="DENY";ctx.Response.Headers["Referrer-Policy"]=p.StartsWithSegments("/tai-khoan")?"no-referrer":"strict-origin-when-cross-origin";
         if(ctx.User.Identity?.IsAuthenticated==true || p.StartsWithSegments("/tai-khoan"))ctx.Response.Headers.CacheControl="no-store";
-        // The legacy checkout is an unfinished member stub. Do not let it display a false payment success.
-        if(p.Equals(new PathString("/Rental/Checkout"))){ctx.Response.StatusCode=409;await ctx.Response.WriteAsync("Thanh toán đang được tích hợp. Vui lòng theo dõi yêu cầu thuê của bạn.");return;}
+                                                                                                           
+        if(p.Equals(new PathString("/Rental/Checkout")) && !HttpMethods.IsGet(ctx.Request.Method)){ctx.Response.StatusCode=409;await ctx.Response.WriteAsync("Thanh toán đang được tích hợp. Vui lòng theo dõi yêu cầu thuê của bạn.");return;}
         if(p.StartsWithSegments("/api") && HttpMethods.IsPost(ctx.Request.Method))
         {
             try{await ctx.RequestServices.GetRequiredService<Microsoft.AspNetCore.Antiforgery.IAntiforgery>().ValidateRequestAsync(ctx);}

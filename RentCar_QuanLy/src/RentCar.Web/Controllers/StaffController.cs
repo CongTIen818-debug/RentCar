@@ -10,10 +10,10 @@ using RentCar.Web.Models;
 
 namespace RentCar.Web.Controllers;
 
-/// <summary>
-/// Khu vực nhân viên: lập, xác nhận hợp đồng và ghi nhận đặt cọc (UC-02, FR-3.3).
-/// Phân quyền kiểm tra ở máy chủ theo ma trận mục 2.2 (NFR-03).
-/// </summary>
+///          
+                                                                                  
+                                                                
+              
 [Authorize(Roles = StaffViewRoles)]
 public sealed class StaffController(RentalService rentals) : Controller
 {
@@ -58,7 +58,7 @@ public sealed class StaffController(RentalService rentals) : Controller
         return View(vm);
     }
 
-    /// <summary>UC-02 A7: nhân viên đặt xe hộ khách đã có hồ sơ. Gửi từ trang chi tiết xe.</summary>
+    ///                                                                                              
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = SalesRoles)]
     public async Task<IActionResult> CreateRequest(RentalRequestForm form, string? customerKey, CancellationToken ct)
     {
@@ -82,7 +82,7 @@ public sealed class StaffController(RentalService rentals) : Controller
         }
     }
 
-    /// <summary>FR-3.5: nhân viên hủy yêu cầu thuê chưa lập hợp đồng; bắt buộc có lý do.</summary>
+    ///                                                                                            
     [HttpPost, ValidateAntiForgeryToken, Authorize(Roles = SalesRoles)]
     public async Task<IActionResult> CancelRequest(int id, string? reason, CancellationToken ct)
     {
@@ -149,7 +149,7 @@ public sealed class StaffController(RentalService rentals) : Controller
         return RedirectToAction(nameof(Contract), new { id = form.ContractId });
     }
 
-    /// <summary>v8 (#13, FR-3.4): bản in hợp đồng.</summary>
+    ///                                                      
     [HttpGet]
     public async Task<IActionResult> ContractPrint(int id, CancellationToken ct)
     {
@@ -164,7 +164,7 @@ public sealed class StaffController(RentalService rentals) : Controller
         });
     }
 
-    /// <summary>v8 (#13, FR-3.4): biên nhận các khoản đặt cọc.</summary>
+    ///                                                                  
     [HttpGet]
     public async Task<IActionResult> DepositReceipt(int id, CancellationToken ct)
     {

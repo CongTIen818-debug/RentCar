@@ -1,9 +1,12 @@
-// Keep the member's estimate fields; get authoritative weekly/promotional pricing from the server.
+                                                                                                   
+                                                                                                   
+                                                                                              
+                                                                                   
 (() => {
     const toggle = document.querySelector('[data-driver-toggle]');
     const dailyTotal = document.querySelector('[data-driver-total]');
     const summary = document.querySelector('[data-rental-summary]');
-    if (!toggle || !dailyTotal || !summary) return;
+    if (!dailyTotal || !summary) return;
     const daysEl = summary.querySelector('[data-rental-days]');
     const rentalTotal = summary.querySelector('[data-rental-total]');
     const warning = document.getElementById('booking-warning');
@@ -20,14 +23,14 @@
     }
     async function update() {
         pending?.abort(); pending = null;
-        const daily = Number(dailyTotal.dataset.carRate) + (toggle.checked ? 1000000 : 0);
+        const daily = Number(dailyTotal.dataset.carRate) + (toggle?.checked ? 1000000 : 0);
         dailyTotal.textContent = format.format(daily);
         const pickupAt = dateValue('pickup'), returnAt = dateValue('return');
         if (!pickupAt || !returnAt) {
             daysEl.textContent = '1'; rentalTotal.textContent = format.format(daily); return;
         }
         const controller = new AbortController(); pending = controller;
-        const parameters = new URLSearchParams({ id: summary.dataset.carId, pickupAt, returnAt, withDriver: String(toggle.checked) });
+        const parameters = new URLSearchParams({ id: summary.dataset.carId, pickupAt, returnAt, withDriver: String(toggle?.checked ?? false) });
         rentalTotal.textContent = '…';
         try {
             const response = await fetch(summary.dataset.quoteUrl + '?' + parameters, { signal: controller.signal, headers: { Accept: 'application/json' } });
@@ -43,7 +46,7 @@
         }
     }
     function schedule() { pending?.abort(); clearTimeout(timer); timer = setTimeout(update, 180); }
-    toggle.addEventListener('change', schedule);
+    toggle?.addEventListener('change', schedule);
     for (const id of ['pickupDate', 'pickupTime', 'returnDate', 'returnTime']) {
         const field = document.getElementById(id);
         field?.addEventListener('input', schedule); field?.addEventListener('change', schedule);

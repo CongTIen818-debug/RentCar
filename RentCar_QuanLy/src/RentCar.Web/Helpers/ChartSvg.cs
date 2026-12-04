@@ -3,7 +3,7 @@ using System.Text;
 
 namespace RentCar.Web.Helpers;
 
-/// <summary>Dựng đường cong mượt cho biểu đồ SVG (Catmull-Rom chuyển thành Bezier). Không dùng thư viện ngoài.</summary>
+///                                                                                                                      
 public static class ChartSvg
 {
     public static (string Line, string Area) Build(IReadOnlyList<decimal> values, double width, double height, double pad = 12)

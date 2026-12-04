@@ -3,6 +3,9 @@ using RentCar.Models.Database;
 
 namespace RentCar.Data;
 
+                                                                                 
+                                                                                                
+                                                                                                               
 public class RentCarDbContext(DbContextOptions<RentCarDbContext> options) : DbContext(options)
 {
     public DbSet<CustomerAccount> CustomerAccounts => Set<CustomerAccount>();

@@ -17,20 +17,28 @@ public class CarsController(VehicleCatalog catalog, RentCarDbContext database, R
         if (car is null)
             return NotFound();
 
+                                                                                 
+                                                                                      
         var photos = await database.Database.SqlQuery<VehiclePhoto>($"""
             SELECT duongDanAnh AS ImageUrl FROM dbo.hinhAnhXe
             WHERE idXe = {id} AND NULLIF(duongDanAnh, '') IS NOT NULL
             """).ToListAsync(cancellationToken);
+                                                                                                       
+                                                                                                                 
         var images = photos.Select(photo => photo.ImageUrl).Prepend(car.ImageUrl ?? "")
             .Where(url => !string.IsNullOrWhiteSpace(url)).Distinct().ToList();
         var locations = await catalog.LocationsAsync(cancellationToken);
         var selectedLocation = pickupLocationId ?? selection.LocationId();
         if (!locations.Any(l => l.Id == selectedLocation)) selectedLocation = null;
+                                                                                                    
+                                                                                                     
         return View(new VehicleDetailsViewModel(car, images, catalog.Profile(car), pickupAt, returnAt,
             catalog.Seats(car) > 2 && (withDriver ?? selection.DriverIds().Contains(id)), catalog.Seats(car) > 2) { Locations = locations, PickupLocationId = selectedLocation });
     }
-    // Read-only quote for the member's existing estimate fields; never creates a request or contract.
+                                                                                                      
     [HttpGet]
+                                                                                                       
+                                                                                                      
     public async Task<IActionResult> Quote(int id, DateTime? pickupAt, DateTime? returnAt, bool withDriver,
         CancellationToken cancellationToken)
     {
@@ -47,6 +55,9 @@ public class CarsController(VehicleCatalog catalog, RentCarDbContext database, R
             if (!await available.AnyAsync(c => c.Id == id, cancellationToken))
                 throw new DomainException("Xe không còn trống trong khoảng thời gian này. Vui lòng chọn lịch khác.", 409);
             var days = (int)Math.Ceiling((returnAt.Value - pickupAt.Value).TotalDays);
+                                                                        
+                                                                                                          
+                                                                                                                      
             var quote = await pricing.QuoteAsync([car], withDriver ? 1 : 0, days, pickupAt.Value, cancellationToken);
             return Json(new { days, dailyTotal = car.DailyRate + (withDriver ? RentalPricing.DriverDailyRate : 0), total = quote.Payable, taxIncluded = true });
         }

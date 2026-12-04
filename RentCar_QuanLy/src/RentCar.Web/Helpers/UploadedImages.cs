@@ -2,10 +2,10 @@ using RentCar.Domain.Common;
 
 namespace RentCar.Web.Helpers;
 
-/// <summary>
-/// Kiểm tra và lưu ảnh biên bản: chỉ JPG hoặc PNG, tối đa 5 MB mỗi ảnh và 10 ảnh mỗi lần (UC-04 A6, FR-4.1).
-/// Kiểm tra cả chữ ký tệp để không nhận tệp đổi đuôi.
-/// </summary>
+///          
+                                                                                                             
+                                                      
+              
 public static class UploadedImages
 {
     public const int MaxFiles = 10;
@@ -20,7 +20,7 @@ public static class UploadedImages
         if (list.Count > MaxFiles)
             throw new DomainException($"Mỗi lần tải tối đa {MaxFiles} ảnh (A6).");
 
-        // Kiểm tra toàn bộ trước khi ghi, để không lưu dở dang khi một tệp sai.
+                                                                                
         foreach (var file in list)
         {
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -52,7 +52,7 @@ public static class UploadedImages
         var header = new byte[8];
         await using var stream = file.OpenReadStream();
         var read = await stream.ReadAsync(header.AsMemory(0, header.Length), ct);
-        if (read >= 3 && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF) return true;   // JPEG
-        return read >= 4 && header[0] == 0x89 && header[1] == 0x50 && header[2] == 0x4E && header[3] == 0x47; // PNG
+        if (read >= 3 && header[0] == 0xFF && header[1] == 0xD8 && header[2] == 0xFF) return true;          
+        return read >= 4 && header[0] == 0x89 && header[1] == 0x50 && header[2] == 0x4E && header[3] == 0x47;       
     }
 }

@@ -1,0 +1,24 @@
+@model RentCar.Web.Models.LoginForm
+@{ Layout = "/Views/Shared/_AuthLayout.cshtml"; ViewData["Title"] = "Đăng nhập"; }
+<p class="auth-eyebrow">CHÀO MỪNG TRỞ LẠI</p>
+<h1>Đăng nhập</h1>
+<p class="auth-intro">Tiếp tục hành trình và quản lý những chuyến đi của bạn.</p>
+<nav class="auth-tabs" aria-label="Tài khoản"><a asp-controller="Account" asp-action="Login" aria-current="page">Đăng nhập</a><a asp-controller="Account" asp-action="Register">Đăng ký</a></nav>
+@Html.ValidationSummary(true, "", new { @class = "auth-notice auth-notice-error", role = "alert" })
+<form class="auth-form" method="post" asp-controller="Account" asp-action="Login" novalidate>
+    <input type="hidden" asp-for="ReturnUrl" />
+    <div class="auth-field">
+        <label for="Email">Email</label>
+        <input asp-for="Email" type="email" autocomplete="username" placeholder="Nhập email của bạn" />
+        <span asp-validation-for="Email" class="auth-error"></span>
+    </div>
+    <div class="auth-field">
+        <label for="Password">Mật khẩu</label>
+        <div class="auth-password"><input asp-for="Password" autocomplete="current-password" placeholder="Nhập mật khẩu" /><button type="button" data-password-toggle aria-controls="Password" aria-pressed="false" aria-label="Hiện mật khẩu"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <span asp-validation-for="Password" class="auth-error"></span>
+    </div>
+    <a class="auth-forgot" asp-controller="Account" asp-action="ForgotPassword">Quên mật khẩu?</a>
+    <button class="auth-submit" type="submit">Đăng nhập <span aria-hidden="true">→</span></button>
+</form>
+<p class="auth-switch">Chưa có tài khoản? <a asp-controller="Account" asp-action="Register">Đăng ký ngay</a></p>
+<div class="auth-staff"><span>Bạn là nhân viên RentCar?</span><a asp-controller="Account" asp-action="StaffRegister">Đăng ký bằng mã được cấp <span aria-hidden="true">↗</span></a></div>

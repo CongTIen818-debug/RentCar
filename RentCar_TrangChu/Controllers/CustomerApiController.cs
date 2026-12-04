@@ -24,6 +24,9 @@ public sealed class RequestDraft
 [ApiController]
 [Route("api")]
 [RequestSizeLimit(16384)]
+                                                                                   
+                                                                                 
+                                                                                      
 public sealed class CustomerApiController(CatalogSearchService searcher,VehicleCatalog catalog,RentalPricing pricing,
     AuthService auth,CustomerRequestSubmission submission,CustomerRequests requests,IAntiforgery antiforgery) : ControllerBase
 {

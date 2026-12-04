@@ -1,0 +1,30 @@
+                                                                       
+                                                                     
+                                                                               
+:root {
+    --brand-accent: #ff5e00;
+    --brand-hover: color-mix(in srgb, var(--brand-accent) 83%, white);
+    --brand-text: var(--brand-accent);
+    --brand-ink: color-mix(in srgb, var(--brand-accent) 48%, black);
+    --brand-soft: color-mix(in srgb, var(--brand-accent) 12%, #111);
+    --brand-pale: color-mix(in srgb, var(--brand-accent) 10%, white);
+    --brand-border: color-mix(in srgb, var(--brand-accent) 38%, #292929);
+    --brand-on-accent: #17130b;
+                                                                 
+    --rentcar-brand-orange: var(--brand-accent);
+    --rentcar-orange-hover: var(--brand-hover);
+    --rentcar-orange-ink: var(--brand-ink);
+    --rentcar-orange-soft: var(--brand-pale);
+    --rentcar-orange: var(--rentcar-orange-ink);
+}
+.rentcar-shell.rentcar-dark {
+    --rentcar-orange-ink: var(--brand-text);
+    --rentcar-orange: var(--brand-text);
+    --rentcar-orange-soft: var(--brand-soft);
+}
+.rentcar-shell :is(.rentcar-brand-mark, .footer-brand-mark, .showroom-details),
+.auth-page .auth-brand-mark { color: var(--brand-on-accent); }
+.rentcar-shell .showroom-details:hover { background: var(--brand-hover); border-color: var(--brand-hover); color: var(--brand-on-accent); }
+.rentcar-shell :is(.btn, .form-control, .form-check-input):focus {
+    box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--brand-accent) 25%, transparent);
+}

@@ -1,7 +1,7 @@
-﻿-- LEGACY: only for the old RentCarDb schema (bit vehicle status, khuyenMai tables).
--- For RentCarDb_V2 use CreateRentCarDbV2.sql and SeedRentCarDbV2.sql.
--- Source: https://richcars.vn/vi/richcars-dich-vu-thue-xe-sang-uy-tin-lau-doi/
--- Reference prices, synthetic plates. Retain vehicles referenced by historical contracts.
+                                                                                    
+                                                                      
+                                                                               
+                                                                                          
 SET XACT_ABORT ON;
 SET QUOTED_IDENTIFIER ON;
 BEGIN TRANSACTION;

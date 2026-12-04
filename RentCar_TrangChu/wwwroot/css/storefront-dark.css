@@ -1,7 +1,6 @@
-/* Customer storefront theme. Management and printed documents keep their own styles. */
+                                                                                        
 .rentcar-shell.rentcar-dark {
- --rentcar-orange-ink: #ff984f; --rentcar-orange: #ff984f;
- --rentcar-orange-soft: #302016; --rentcar-border: #303030;
+ --rentcar-border: #303030;
  --bs-body-color: #f3f3f3; --bs-body-bg: #090909;
  --bs-secondary-color: #b7b7b7; --bs-border-color: #353535;
  color-scheme: dark; background: #090909; color: #f3f3f3;
@@ -11,7 +10,7 @@
 .rentcar-dark .storefront-account, .rentcar-dark .storefront-services a { border-color: transparent; }
 .rentcar-dark .storefront-account { border-left-color: #353535; }
 .rentcar-dark .storefront-account-tabs > a, .rentcar-dark .storefront-account a, .rentcar-dark .storefront-account button, .rentcar-dark .storefront-services a { color: #f3f3f3; }
-.rentcar-dark .storefront-services a:hover, .rentcar-dark .storefront-services a[aria-current="page"] { background: #302016; border-color: var(--rentcar-brand-orange); color: #ff984f; }
+.rentcar-dark .storefront-services a:hover, .rentcar-dark .storefront-services a[aria-current="page"] { background: var(--brand-soft); border-color: var(--rentcar-brand-orange); color: var(--brand-text); }
 .rentcar-dark .rentcar-brand small, .rentcar-dark .rentcar-footer, .rentcar-dark .vehicle-filter-count, .rentcar-dark .vehicle-filter-option small, .rentcar-dark .sidebar-sort label { color: #b7b7b7; }
 .rentcar-shell.rentcar-dark .mobile-filter-toggle { background: #1b1b1b; border-color: #353535; color: #f3f3f3; }
 .rentcar-dark :is(.showroom-car, .showroom-car-body, .rental-car, .vehicle-gallery, .vehicle-booking, .rental-search, .contract-panel, .request-card, .requests-empty, .requests-dialog, .requests-stats > div, .requests-refresh, .requests-filters a, .requests-cancel, .rentcar-login-card, .card) { background: #171717; border-color: #353535; color: #f3f3f3; }
@@ -20,10 +19,10 @@
 .rentcar-dark .request-vehicle, .rentcar-dark .account-readonly, .rentcar-dark .vehicle-specs > div:nth-child(odd) { background: #222; }
 .rentcar-dark .showroom-image-link { background: #222; }
 .rentcar-dark .showroom-car-footer, .rentcar-dark .request-schedule, .rentcar-dark .contract-money-total, .rentcar-dark .rentcar-terms section { border-color: #353535; }
-.rentcar-dark .requests-stats > div:first-child, .rentcar-dark .requests-filters a[aria-current="page"], .rentcar-dark .contracts-help, .rentcar-dark .contract-warning { background: #302016; border-color: #704424; color: #ffb889; }
+.rentcar-dark .requests-stats > div:first-child, .rentcar-dark .requests-filters a[aria-current="page"], .rentcar-dark .contracts-help, .rentcar-dark .contract-warning { background: var(--brand-soft); border-color: var(--brand-border); color: var(--brand-text); }
 .rentcar-dark .request-message-pending { background: #302717; border-color: #66502b; color: #edc77a; }
 .rentcar-dark .request-message-approved { background: #172c20; border-color: #315d40; color: #9cd9ae; }
-.rentcar-dark .request-message-expired { background: #35241b; border-color: #75472d; color: #ffb889; }
+.rentcar-dark .request-message-expired { background: #35241b; border-color: #75472d; color: var(--brand-text); }
 .rentcar-dark .request-message-cancelled { background: #252525; border-color: #444; color: #c0c0c0; }
 .rentcar-dark :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]), select, textarea), .rentcar-shell.rentcar-dark :is(.rental-date-input, .rental-time-input) { background-color: #222; border-color: #484848; color: #f3f3f3; }
 .rentcar-dark input::placeholder, .rentcar-dark textarea::placeholder { color: #aaa; opacity: 1; }
@@ -38,7 +37,7 @@
 .rentcar-dark .contract-table th { background: #252525; color: #ccc; }
 .rentcar-dark .text-muted { color: #b7b7b7 !important; }
 .rentcar-dark .text-danger { color: #ff9a93 !important; }
-/* Keep the gray car banner, with a borderless search across its lower edge. */
+                                                                               
 .rentcar-home-light.rentcar-dark #rental-search { border: 0; background: #191919; color: #f3f3f3; box-shadow: 0 10px 30px #0008; }
 .rentcar-home-light.rentcar-dark #rental-search .rental-location p { color: #b7b7b7; }
 @media (min-width: 1251px) {
@@ -50,7 +49,7 @@
  .rentcar-home-light.rentcar-dark #rental-search > p[role="alert"] { grid-row: 2; }
 }
 
-/* Preserve the compact booking panel on the vehicle details page. */
+                                                                     
 .rentcar-shell.rentcar-dark .vehicle-booking:not(.rental-cost-panel) .review-search { display: block; padding: 0; }
 .rentcar-shell.rentcar-dark .vehicle-booking:not(.rental-cost-panel) .rental-date-picker { display: block; }
 .rentcar-shell.rentcar-dark .vehicle-booking:not(.rental-cost-panel) .rental-date-entry { display: grid; grid-template-columns: minmax(0, 1fr) 96px; }

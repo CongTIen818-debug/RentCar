@@ -10,7 +10,7 @@ using RentCar.Web.Models;
 
 namespace RentCar.Web.Controllers;
 
-/// <summary>Khu vực khách hàng: gửi yêu cầu thuê và xem hợp đồng của chính mình (FR-3.1, FR-6.2a).</summary>
+///                                                                                                          
 [Authorize(Roles = RoleCodes.Customer)]
 public sealed class RentalsController(RentalService rentals) : Controller
 {
@@ -45,7 +45,7 @@ public sealed class RentalsController(RentalService rentals) : Controller
         }
     }
 
-    /// <summary>FR-3.5: khách hủy yêu cầu của chính mình khi chưa lập hợp đồng.</summary>
+    ///                                                                                   
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> CancelRequest(int id, CancellationToken ct)
     {
@@ -80,7 +80,7 @@ public sealed class RentalsController(RentalService rentals) : Controller
         });
     }
 
-    /// <summary>v8 (#13): khách in hợp đồng của chính mình.</summary>
+    ///                                                               
     [HttpGet]
     public async Task<IActionResult> ContractPrint(int id, CancellationToken ct)
     {
@@ -95,7 +95,7 @@ public sealed class RentalsController(RentalService rentals) : Controller
         });
     }
 
-    /// <summary>v8 (#13): khách xem biên nhận đặt cọc của chính mình.</summary>
+    ///                                                                         
     [HttpGet]
     public async Task<IActionResult> DepositReceipt(int id, CancellationToken ct)
     {

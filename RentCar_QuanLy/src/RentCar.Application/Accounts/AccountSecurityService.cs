@@ -5,15 +5,15 @@ using RentCar.Domain.Entities;
 
 namespace RentCar.Application.Accounts;
 
-/// <summary>
-/// Must #4 (FR-6.1b, FR-6.1c, UC-07): đổi mật khẩu khi đã đăng nhập, và quên mật khẩu bằng mã đặt lại
-/// dùng một lần, hết hạn sau 30 phút. Mã chỉ lưu dạng băm; mã được gửi qua email (IEmailSender), không ghi log.
-/// </summary>
+///          
+                                                                                                      
+                                                                                                                
+              
 public sealed class AccountSecurityService(IAppDbContext db, IPasswordHasher hasher, IEmailSender mailer)
 {
     private const string ResetSubject = "RentCar: mã đặt lại mật khẩu";
 
-    /// <summary>Đổi mật khẩu của tài khoản đang đăng nhập: phải xác minh mật khẩu hiện tại.</summary>
+    ///                                                                                               
     public async Task ChangePasswordAsync(int userId, string currentPassword, string newPassword,
         string confirmPassword, CancellationToken ct = default)
     {
@@ -40,11 +40,11 @@ public sealed class AccountSecurityService(IAppDbContext db, IPasswordHasher has
         await db.SaveChangesAsync(ct);
     }
 
-    /// <summary>
-    /// Tạo mã đặt lại và gửi qua email. Trả về mã thô chỉ khi đang ở chế độ mô phỏng (chưa cấu hình SMTP);
-    /// người gọi chỉ được hiện mã đó ở môi trường Development. Trả về null trong mọi trường hợp khác,
-    /// kể cả khi email không tồn tại, để người dùng không biết email có đăng ký hay không.
-    /// </summary>
+    ///          
+                                                                                                           
+                                                                                                      
+                                                                                           
+                  
     public async Task<string?> RequestResetCodeAsync(string emailAddress, CancellationToken ct = default)
     {
         var normalized = (emailAddress ?? "").Trim().ToLowerInvariant();
@@ -55,12 +55,12 @@ public sealed class AccountSecurityService(IAppDbContext db, IPasswordHasher has
         var now = VietnamTime.Now;
         user.ResetCodeHash = AccountRules.HashCode(code);
         user.ResetCodeExpiresAt = now.AddMinutes(AccountRules.ResetCodeMinutes);
-        await db.SaveChangesAsync(ct); // lưu băm trước khi gửi, để mã trong email luôn kiểm tra được
+        await db.SaveChangesAsync(ct);                                                               
 
         var sent = await mailer.SendAsync(user.Email, ResetSubject, ResetBody(AccountRules.FormatCode(code)), ct);
         if (!sent)
         {
-            // Gửi lỗi thì hủy mã vừa tạo, không để lại mã sống mà người dùng không nhận được.
+                                                                                              
             user.ResetCodeHash = null;
             user.ResetCodeExpiresAt = null;
         }
@@ -79,7 +79,7 @@ public sealed class AccountSecurityService(IAppDbContext db, IPasswordHasher has
         return sent && mailer.IsSimulated ? code : null;
     }
 
-    /// <summary>Đặt lại mật khẩu bằng mã còn hạn và chưa dùng. Mã bị xóa ngay sau khi dùng để chặn dùng lại.</summary>
+    ///                                                                                                                
     public async Task ResetPasswordAsync(string email, string code, string newPassword, string confirmPassword,
         CancellationToken ct = default)
     {
@@ -91,7 +91,7 @@ public sealed class AccountSecurityService(IAppDbContext db, IPasswordHasher has
         var now = VietnamTime.Now;
         var user = await db.Users.FirstOrDefaultAsync(u => u.Email.ToLower() == normalized && u.IsActive, ct);
 
-        // Sai email, sai mã, hết hạn hoặc đã dùng đều trả cùng một thông báo.
+                                                                              
         var codeOk = user is not null && user.ResetCodeHash is not null && user.ResetCodeExpiresAt is { } expires
                      && expires >= now && AccountRules.CodeMatches(user.ResetCodeHash, code ?? "");
         if (user is null || !codeOk)

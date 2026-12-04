@@ -7,7 +7,9 @@ public sealed class CustomerNotice
  public string Key {get;set;}="";public int? ContractId {get;set;}public string Message {get;set;}="";public int? SendStatus {get;set;}public DateTime AtUtc {get;set;}public bool IsRead {get;set;}
 }
 public sealed record CustomerNoticePage(IReadOnlyList<CustomerNotice> Items,int Total,int Unread,int Page,int Pages);
-// Read existing notifications and derive reminders; never send emails or change request/contract status.
+                                                                                                         
+                                                                        
+                                                                                                      
 public sealed class CustomerNotifications(RentCarDbContext db)
 {
  private static FormattableString Query(int userId)=>$"""

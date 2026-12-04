@@ -1,4 +1,4 @@
-﻿@using System.Globalization
+@using System.Globalization
 @model IEnumerable<dynamic>
 @{
     ViewData["Title"] = "Đặt thuê & thanh toán cọc";
@@ -149,7 +149,7 @@
         .rc-co-pm-card:has(input:checked) {
             border-color: var(--rentcar-brand-orange);
             background: var(--rentcar-orange-soft);
-            color: #9a3412;
+            color: var(--brand-ink);
         }
 
     .rc-co-detail-box {
@@ -233,7 +233,7 @@
 
     .rc-co-deposit {
         background: var(--rentcar-orange-soft);
-        border: 1px solid #fed7aa;
+        border: 1px solid var(--brand-border);
         border-radius: 8px;
         padding: 12px 14px;
         margin: 12px 0;
@@ -304,10 +304,12 @@
 
     @if (TempData["CustomerMessage"] is string msg)
     {
-        <div class="rc-co-panel" style="background:var(--rentcar-orange-soft);border-color:#fed7aa;color:#9a3412;">@msg</div>
+        <div class="rc-co-panel" style="background:var(--rentcar-orange-soft);border-color:var(--brand-border);color:var(--brand-ink);">@msg</div>
     }
 
     <form method="post" asp-action="Checkout" class="rc-co-split" id="checkoutForm">
+        @if (ViewBag.RequestId is int requestId)
+        { <input type="hidden" name="requestId" value="@requestId" /> }
         @Html.AntiForgeryToken()
         @if (!string.IsNullOrEmpty(singleId))
         {
@@ -315,7 +317,7 @@
         }
         <input type="hidden" name="carIds" value="@carIdsCsv" />
 
-        <!-- CỘT TRÁI -->
+                         
         <div>
             <div class="rc-co-panel">
                 <h2>Thông tin khách hàng &amp; nhận xe</h2>
@@ -393,7 +395,7 @@
             </div>
         </div>
 
-        <!-- CỘT PHẢI -->
+                         
         <div>
             <div class="rc-co-panel">
                 <h2>Danh sách xe thuê (@Model.Count() xe)</h2>
@@ -483,7 +485,7 @@
                 </div>
 
                 <div class="rc-co-deposit">
-                    <div style="font-size:13px;color:#9a3412;font-weight:600;">Thanh toán đặt cọc trước (20%)</div>
+                    <div style="font-size:13px;color:var(--brand-ink);font-weight:600;">Thanh toán đặt cọc trước (20%)</div>
                     <div class="rc-co-deposit-val" id="depositText">@deposit.ToString("N0", currency) ₫</div>
                 </div>
 

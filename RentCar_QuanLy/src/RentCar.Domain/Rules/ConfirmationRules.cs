@@ -5,10 +5,10 @@ namespace RentCar.Domain.Rules;
 
 public sealed record ConfirmationCheck(string Label, bool Passed);
 
-/// <summary>
-/// Danh sách kiểm tra trước khi xác nhận hợp đồng (BR-01, BR-03, BR-12).
-/// Hàm thuần: nhận dữ liệu đã nạp sẵn, không truy vấn CSDL, nên kiểm thử được (NFR-07).
-/// </summary>
+///          
+                                                                         
+                                                                                        
+              
 public static class ConfirmationRules
 {
     public static IReadOnlyList<ConfirmationCheck> Evaluate(RentalContract contract, decimal depositPaid, bool hasClash)

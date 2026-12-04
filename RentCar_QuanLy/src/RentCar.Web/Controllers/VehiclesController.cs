@@ -9,7 +9,7 @@ using RentCar.Web.Models;
 
 namespace RentCar.Web.Controllers;
 
-/// <summary>Quản lý đội xe (FR-1.1 đến FR-1.3, UC-04): chỉ Quản trị viên và Nhân viên kinh doanh.</summary>
+///                                                                                                         
 [Authorize(Roles = RoleCodes.Admin + "," + RoleCodes.Sales)]
 public sealed class VehiclesController(IAppDbContext db, IWebHostEnvironment env) : Controller
 {
@@ -41,7 +41,7 @@ public sealed class VehiclesController(IAppDbContext db, IWebHostEnvironment env
         await ValidateAsync(form, ct);
         if (!ModelState.IsValid) return View("Form", await PrepareAsync(form, ct));
 
-        // Ghi ảnh trước, lưu CSDL một lần. Nếu lưu lỗi thì xóa ảnh vừa ghi để không còn tệp thừa.
+                                                                                                  
         string? imagePath = null;
         try
         {
@@ -166,7 +166,7 @@ public sealed class VehiclesController(IAppDbContext db, IWebHostEnvironment env
         }
         var target = (VehicleStatus)form.Status;
 
-        // Ma trận chuyển trạng thái, khớp với trigger trg_xe_ChuyenTrangThai trong CSDL (BR-08).
+                                                                                                 
         var allowed = v.Status switch
         {
             VehicleStatus.Ready => new[] { VehicleStatus.PendingInspection, VehicleStatus.Maintenance, VehicleStatus.Retired },
@@ -182,8 +182,8 @@ public sealed class VehiclesController(IAppDbContext db, IWebHostEnvironment env
 
         if (target is (VehicleStatus.Maintenance or VehicleStatus.Retired) && target != v.Status)
         {
-            // Khớp với view vLichXe trong CSDL: hợp đồng Đã xác nhận còn hạn,
-            // hoặc hợp đồng Đang thuê mà xe chưa được nhận lại (BR-11).
+                                                                              
+                                                                        
             var now = VietnamTime.Now;
             var busy = await db.Contracts.AnyAsync(c => c.Lines.Any(l => l.VehicleId == form.Id) &&
                 ((c.Status == ContractStatus.Confirmed && c.EndAt > now) ||
@@ -203,7 +203,7 @@ public sealed class VehiclesController(IAppDbContext db, IWebHostEnvironment env
         }
         catch (DomainException ex)
         {
-            // Thông báo từ trigger CSDL đã được chuyển thành DomainException 409 ở AppDbContext.
+                                                                                                 
             TempData["Error"] = ex.Message;
         }
         catch (DbUpdateException)
@@ -243,7 +243,7 @@ public sealed class VehiclesController(IAppDbContext db, IWebHostEnvironment env
         return form;
     }
 
-    /// <summary>Ghi ảnh xe vào wwwroot/uploads/vehicles với tên ngẫu nhiên và trả về đường dẫn web.</summary>
+    ///                                                                                                       
     private async Task<string> SaveImageAsync(IFormFile file, CancellationToken ct)
     {
         var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
@@ -259,7 +259,7 @@ public sealed class VehiclesController(IAppDbContext db, IWebHostEnvironment env
         return ImageFolderUrl + name;
     }
 
-    /// <summary>Xóa ảnh cũ hoặc ảnh vừa ghi nhưng chưa lưu được. Chỉ xóa tệp nằm trong thư mục ảnh xe.</summary>
+    ///                                                                                                          
     private void DeleteImage(string? webPath)
     {
         if (string.IsNullOrWhiteSpace(webPath) || !webPath.StartsWith(ImageFolderUrl, StringComparison.Ordinal)) return;
@@ -267,7 +267,7 @@ public sealed class VehiclesController(IAppDbContext db, IWebHostEnvironment env
         if (System.IO.File.Exists(file)) System.IO.File.Delete(file);
     }
 
-    /// <summary>Kiểm tra chữ ký tệp để không nhận tệp đổi đuôi (FR-1.2b).</summary>
+    ///                                                                             
     private static async Task<bool> HasImageSignatureAsync(IFormFile file, string ext, CancellationToken ct)
     {
         var header = new byte[8];

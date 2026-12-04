@@ -4,8 +4,8 @@ using RentCar.Domain.Entities;
 
 namespace RentCar.Infrastructure.Persistence;
 
-// Ánh xạ tên thuộc tính C# sang tên cột tiếng Việt không dấu của CSDL RentCarDb.
-// Bảng có trigger phải khai báo HasTrigger: nếu không, EF Core không thể dùng mệnh đề OUTPUT khi INSERT/UPDATE.
+                                                                                 
+                                                                                                                
 
 internal sealed class RoleConfiguration : IEntityTypeConfiguration<Role>
 {
@@ -308,8 +308,8 @@ internal sealed class PaymentConfiguration : IEntityTypeConfiguration<Payment>
 {
     public void Configure(EntityTypeBuilder<Payment> b)
     {
-        // Script RentCarDb_BanChuan.sql có trigger AFTER DELETE trên bảng thanhToan.
-        // Khai báo để EF Core 8 không phát sinh OUTPUT clause không tương thích trigger.
+                                                                                     
+                                                                                         
         b.ToTable("thanhToan", "dbo", t => t.HasTrigger("trg_thanhToan_ChanXoa"));
         b.HasKey(x => x.Id);
         b.Property(x => x.Id).HasColumnName("idThanhToan");
@@ -346,7 +346,7 @@ internal sealed class HandoverRecordConfiguration : IEntityTypeConfiguration<Han
 {
     public void Configure(EntityTypeBuilder<HandoverRecord> b)
     {
-        // Bảng bienBanBanGiao không có trigger; mỗi hợp đồng đúng một dòng (UNIQUE idHopDong).
+                                                                                               
         b.ToTable("bienBanBanGiao", "dbo");
         b.HasKey(x => x.Id);
         b.Property(x => x.Id).HasColumnName("idBienBanBanGiao");

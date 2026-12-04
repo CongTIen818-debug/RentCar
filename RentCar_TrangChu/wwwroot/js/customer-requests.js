@@ -1,3 +1,6 @@
+                                                                                   
+                                                                                                         
+                                                                                                     
 (() => {
   'use strict';
   const noticeLink = document.querySelector('[data-customer-request-notices]');
@@ -20,13 +23,19 @@
       dot.setAttribute('aria-label', `${count} thông báo duyệt chưa đọc`);
     });
   }
+                                                                                
+                                                                                                 
   async function pollBadge() {
     if (!noticeLink?.dataset.unreadUrl || document.hidden) return;
     try {
       const response = await fetch(noticeLink.dataset.unreadUrl, { headers: { Accept: 'application/json' }, cache: 'no-store' });
       if (response.ok && !response.redirected && response.headers.get('content-type')?.includes('application/json')) badge((await response.json()).count);
-    } catch { /* Giữ trạng thái trước đó nếu mạng tạm thời không khả dụng. */ }
+    } catch {                                                                 }
   }
+                                                                                       
+                                                                          
+                                                                                                         
+                                                                                                  
   async function post(form) {
     const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, cache: 'no-store' });
     if (response.redirected) { window.location.assign(response.url); return null; }
@@ -36,16 +45,22 @@
   }
   async function read(form) {
     if (!form || !form.isConnected) return;
+                                                                                      
+                                                                                                     
     const key = `${form.action}|${new FormData(form).get('version')}`;
     if (reading.has(key)) return;
     reading.add(key);
     try {
       const result = await post(form);
       if (!result) return;
+                                                                                           
+                                                                             
       badge(result.count);
       form.replaceWith(Object.assign(document.createElement('span'), { className: 'request-read-done', textContent: 'Đã đọc thông báo' }));
     } catch { reading.delete(key); }
   }
+                                                                                                
+                                                                       
   function observe() {
     observer?.disconnect();
     timers.forEach(clearTimeout); timers.clear();
@@ -62,6 +77,9 @@
     }, { threshold: 0.25 });
     document.querySelectorAll('[data-approval-notice]').forEach(node => observer.observe(node));
   }
+                                                                                                       
+                                                                                                          
+                                                                        
   function countdown() {
     document.querySelectorAll('[data-expirable="true"]').forEach(card => {
       const counter = card.querySelector('[data-request-countdown]');

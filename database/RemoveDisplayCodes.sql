@@ -4,7 +4,7 @@ GO
 SET XACT_ABORT ON;
 BEGIN TRANSACTION;
 
--- Bỏ các mã hiển thị tự sinh, dùng ID để liên kết dữ liệu.
+                                                           
 IF COL_LENGTH('dbo.xe', 'maXe') IS NOT NULL
     ALTER TABLE dbo.xe DROP COLUMN maXe;
 

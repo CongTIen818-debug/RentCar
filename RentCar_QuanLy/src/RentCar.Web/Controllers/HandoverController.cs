@@ -12,7 +12,7 @@ using RentCar.Web.Models;
 
 namespace RentCar.Web.Controllers;
 
-/// <summary>UC-03: bàn giao và nhận lại xe, kiểm tra xe sau trả, không đến nhận xe, thu chi sau thuê.</summary>
+///                                                                                                             
 [Authorize(Roles = HandoverRoles)]
 public sealed class HandoverController(HandoverService handover, RentalService rentals, IWebHostEnvironment env) : Controller
 {
@@ -150,7 +150,7 @@ public sealed class HandoverController(HandoverService handover, RentalService r
         return RedirectToAction("Contract", "Staff", new { id = form.ContractId });
     }
 
-    /// <summary>v8 (#13, FR-4.5): biên bản bàn giao và nhận xe, in được.</summary>
+    ///                                                                            
     [HttpGet]
     public async Task<IActionResult> Print(int id, CancellationToken ct)
     {

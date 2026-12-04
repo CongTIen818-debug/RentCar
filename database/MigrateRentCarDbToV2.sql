@@ -1,6 +1,6 @@
-﻿-- Copy existing RentCarDb data into the EMPTY RentCarDb_V2.
--- Preserves IDs, passwords, images, original money and UTC schedules.
--- Old states: contract 0/1/2/3 -> 1/2/3/4; vehicle 0 -> 4.
+                                                            
+                                                                      
+                                                           
 USE RentCarDb_V2;
 GO
 SET ANSI_NULLS ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON; SET ARITHABORT ON;
@@ -36,7 +36,7 @@ SET IDENTITY_INSERT dbo.loaiXe ON;
 INSERT dbo.loaiXe(idLoaiXe,tenLoai,moTa) SELECT idLoaiXe,tenLoai,moTa FROM RentCarDb.dbo.loaiXe;
 SET IDENTITY_INSERT dbo.loaiXe OFF;
 
--- Seat counts follow the member's supplied fleet data. Unknown years remain NULL.
+                                                                                  
 DECLARE @spec TABLE(idXe int PRIMARY KEY,soCho tinyint,tienDatCoc decimal(18,2));
 INSERT @spec VALUES (1,5,3000000),(3,5,3000000),(4,5,5000000),(6,4,5000000),(10,2,3000000),
 (11,4,5000000),(12,2,5000000),(13,2,5000000),(14,4,5000000),(15,5,5000000),(16,4,5000000),
@@ -56,8 +56,8 @@ SET IDENTITY_INSERT dbo.hinhAnhXe ON;
 INSERT dbo.hinhAnhXe(idHinhAnhXe,duongDanAnh,idXe) SELECT idHinhAnhXe,duongDanAnh,idXe FROM RentCarDb.dbo.hinhAnhXe;
 SET IDENTITY_INSERT dbo.hinhAnhXe OFF;
 
--- Percentage-only promotions in V2. Current fixed-amount discounts correspond exactly to 10%.
--- Reject ambiguous conversions rather than silently changing prices.
+                                                                                              
+                                                                     
 IF EXISTS(
  SELECT k.idKhuyenMai FROM RentCarDb.dbo.khuyenMai k
  JOIN RentCarDb.dbo.khuyenMaiXe kx ON kx.idKhuyenMai=k.idKhuyenMai
@@ -80,7 +80,7 @@ FROM RentCarDb.dbo.khuyenMai k;
 SET IDENTITY_INSERT dbo.uuDai OFF;
 INSERT dbo.uuDaiXe(idUuDai,idXe) SELECT idKhuyenMai,idXe FROM RentCarDb.dbo.khuyenMaiXe;
 
--- Historical contracts had no pickup/return location. Use an explicit unknown-location placeholder.
+                                                                                                    
 INSERT dbo.diemGiaoNhan(tenDiem,diaChi) VALUES(N'Chưa xác định - hợp đồng cũ',N'Chưa có thông tin địa điểm trong dữ liệu cũ');
 DECLARE @point int=SCOPE_IDENTITY();
 

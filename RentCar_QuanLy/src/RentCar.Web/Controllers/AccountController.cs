@@ -12,7 +12,7 @@ using RentCar.Web.Models;
 
 namespace RentCar.Web.Controllers;
 
-/// <summary>UC-01 đăng nhập, UC-05 đăng ký, UC-07 đổi/quên mật khẩu, FR-6.2a hồ sơ khách hàng.</summary>
+///                                                                                                      
 public sealed class AccountController(
     AuthService auth,
     AccountSecurityService security,
@@ -128,8 +128,8 @@ public sealed class AccountController(
         if (!ModelState.IsValid) return View(form);
 
         var code = await security.RequestResetCodeAsync(form.Email, ct);
-        // Mã chỉ hiện trên màn hình khi chưa cấu hình SMTP và đang chạy môi trường Development.
-        // Mã không được ghi vào log. Thông báo bên dưới giống hệt dù email có tồn tại hay không.
+                                                                                                
+                                                                                                 
         if (code is not null && env.IsDevelopment()) TempData["DevResetCode"] = code;
 
         TempData["Success"] = "Nếu email đã đăng ký, hệ thống đã gửi mã đặt lại mật khẩu đến email đó. Mã có hiệu lực trong 30 phút.";
@@ -163,7 +163,7 @@ public sealed class AccountController(
     [HttpGet, AllowAnonymous]
     public IActionResult StaffRegister() => View(new StaffRegisterForm());
 
-    /// <summary>v4: nhân viên tự tạo tài khoản bằng mã do quản trị viên cấp. Tài khoản dùng được ngay.</summary>
+    ///                                                                                                          
     [HttpPost, AllowAnonymous, ValidateAntiForgeryToken]
     public async Task<IActionResult> StaffRegister(StaffRegisterForm form, CancellationToken ct)
     {
@@ -183,7 +183,7 @@ public sealed class AccountController(
         }
     }
 
-    /// <summary>Không trả mật khẩu về lại trình duyệt khi form có lỗi.</summary>
+    ///                                                                          
     private static StaffRegisterForm ClearPasswords(StaffRegisterForm form)
     {
         form.Password = "";
@@ -237,7 +237,7 @@ public sealed class AccountController(
         ViewBag.IdMasked = MaskId(data.IdNumber);
     }
 
-    /// <summary>NFR-13: giao diện chỉ hiện 4 số cuối của số giấy tờ.</summary>
+    ///                                                                        
     private static string MaskId(string? id)
     {
         if (string.IsNullOrEmpty(id)) return "";

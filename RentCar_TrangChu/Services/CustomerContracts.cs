@@ -6,11 +6,14 @@ using RentCar.Models;
 
 namespace RentCar.Services;
 
-// Read-only adapter: reuse the member's entities, ownership query and deposit receipts; no state transitions.
+                                                                                                              
 public sealed class CustomerContracts(AppDbContext database, RentalService rentals)
 {
     public async Task<CustomerContractsPage> ListAsync(int customerId, int page, ContractStatus? status, string? query, CancellationToken ct)
     {
+                                                                                                   
+                                                                                                        
+                                                                                                              
         var owned = database.Contracts.AsNoTracking().Where(c => c.CustomerId == customerId);
         var counts = await owned.GroupBy(c => c.Status).Select(g => new CustomerContractCount(g.Key, g.Count())).ToListAsync(ct);
         if (status.HasValue) owned = owned.Where(c => c.Status == status);
@@ -30,5 +33,7 @@ public sealed class CustomerContracts(AppDbContext database, RentalService renta
         var contract = await rentals.GetContractAsync(contractId, customerId, ct);
         return contract is null ? null : new(contract);
     }
+                                                                                                
+                                                                          
     public Task<IReadOnlyList<DepositReceiptLine>> ReceiptsAsync(int contractId, CancellationToken ct) => rentals.GetDepositReceiptsAsync(contractId, ct);
 }

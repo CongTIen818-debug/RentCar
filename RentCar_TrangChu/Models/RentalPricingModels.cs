@@ -2,6 +2,8 @@ namespace RentCar.Models;
 
 public record RentalPriceBreakdown(decimal VehicleTotal, decimal DiscountRate, decimal Discount,
     int DriverCount, decimal DriverTotal, decimal VatRate, decimal Vat, decimal Payable) { public string DiscountLabel { get; init; } = "Ưu đãi thuê xe"; }
+                                                                              
+                                                                                          
 public record RentalLine(VehicleSearchResult Car, bool CanHaveDriver, bool WithDriver);
 public record RentalReviewViewModel(IReadOnlyList<RentalLine> Lines, DateTime? PickupAt, DateTime? ReturnAt,
     int Days, RentalPriceBreakdown Price, string? Error, int? SingleId = null)

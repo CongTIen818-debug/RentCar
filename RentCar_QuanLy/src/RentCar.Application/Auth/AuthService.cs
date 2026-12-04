@@ -13,7 +13,7 @@ public sealed record RegisterCustomerRequest(
     string FullName, DateOnly? BirthDate, string Phone, string Email, string IdNumber, string? Address,
     string LicenseNumber, string LicenseClass, DateOnly? LicenseExpiry, string Password, string ConfirmPassword);
 
-/// <summary>UC-01 đăng nhập có khóa tạm (FR-6.4) và UC-05 đăng ký tài khoản khách hàng (FR-6.5).</summary>
+///                                                                                                        
 public sealed class AuthService(IAppDbContext db, IPasswordHasher hasher)
 {
     public const int MaxFailedAttempts = 5;
@@ -42,7 +42,7 @@ public sealed class AuthService(IAppDbContext db, IPasswordHasher hasher)
             throw new DomainException($"Tài khoản đang tạm khóa do nhập sai nhiều lần. Thử lại sau {minutes} phút.", 423);
         }
 
-        // Hết thời gian khóa tạm thì đặt lại bộ đếm, để một lần sai sau đó không khóa lại ngay (FR-6.4).
+                                                                                                         
         if (user.LockedUntil is not null)
         {
             user.LockedUntil = null;
@@ -132,7 +132,7 @@ public sealed class AuthService(IAppDbContext db, IPasswordHasher hasher)
         return user;
     }
 
-    /// <summary>NFR-02: tối thiểu 8 ký tự, có chữ hoa, chữ thường và chữ số.</summary>
+    ///                                                                                
     public static bool IsStrongPassword(string p) =>
         p.Length >= 8 && p.Any(char.IsUpper) && p.Any(char.IsLower) && p.Any(char.IsDigit);
 }
