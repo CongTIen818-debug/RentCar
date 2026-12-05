@@ -1,5 +1,6 @@
 .vs/
 bin/
 obj/
+/database/
 *.user
 appsettings.Development.json
