@@ -1,3 +1,4 @@
+
 @inject RentCar.Services.RentalSelection Selection
 @inject IConfiguration Configuration
                                                                    
@@ -95,10 +96,19 @@
     <button type="button" class="drawer-backdrop" data-sidebar-close aria-label="Đóng thanh bên" hidden></button>
     <div class="rentcar-workspace">
         <main id="main-content" class="rentcar-content" tabindex="-1">
+            
+            
             @if (TempData["CustomerMessage"] is string message)
             {
-                <div class="alert alert-success" role="status">@message</div>
+                <div class="alert alert-success customer-toast-bar" role="status">
+                    <span>@message</span>
+                    @if (TempData["ShowContinueShopping"] is true)
+                    {
+                        <a class="customer-toast-action" asp-controller="Home" asp-action="Index">← Về trang chủ chọn thêm xe</a>
+                    }
+                </div>
             }
+            
             @RenderBody()
         </main>
         <partial name="_StorefrontFooter" />

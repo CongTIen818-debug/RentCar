@@ -44,7 +44,7 @@
                 <p>Điện thoại: @(cu.Phone ?? "—")</p>
                 <p>Email: @cu.Email</p>
                 <p>CCCD: @(cu.IdNumber is { Length: >= 3 } id ? "•••••" + id[^3..] : "—")</p>
-                <p>GPLX hạng @(lic?.LicenseClass ?? "—"): @(lic?.LicenseNumber ?? "—") · hết hạn @(lic is null ? "—" : lic.ExpiryDate.ToString("dd/MM/yyyy"))</p>
+                <p>GPLX hạng @(lic?.LicenseClass ?? "—"): @(lic?.LicenseNumber ?? "—"), hết hạn @(lic is null ? "—" : lic.ExpiryDate.ToString("dd/MM/yyyy"))</p>
             </div>
         </div>
     </section>
@@ -93,5 +93,5 @@
         <div><strong>Bên thuê</strong><span>(Ký, ghi rõ họ tên)</span></div>
     </footer>
 
-    <p class="sheet__foot">In lúc @Fmt.When(VietnamTime.Now) · Mã @c.Code</p>
+    <p class="sheet__foot"><span>In lúc @Fmt.When(VietnamTime.Now)</span><span>Mã @c.Code</span></p>
 </article>

@@ -1,6 +1,7 @@
                                                                                                    
 
                                                          
+
 .rentcar-header {
     position: sticky;
     top: 0;
@@ -8,18 +9,24 @@
     background: #fff;
 }
 
-                                                                                        
+.rentcar-workspace,
+.rentcar-content {
+    overflow: visible;
+    overflow-x: clip;
+}
+
 .vehicle-detail-grid:not(.rental-review) {
     grid-template-columns: minmax(0, 1fr) 370px;
+    align-items: start;
 }
 
 .vehicle-booking:not(.rental-cost-panel) {
-    position: fixed;
+    position: sticky;
     top: 80px;
-    right: clamp(18px, 3vw, 44px);
+    align-self: start;
     width: 370px;
     padding: 14px 16px;
-    max-height: calc(100vh - 90px);
+    max-height: calc(100vh - 96px);
     overflow-y: auto;
     z-index: 10;
 }
@@ -70,20 +77,57 @@
     font-size: .8rem;
 }
 
+
 .vehicle-booking:not(.rental-cost-panel) .rental-date-picker {
+    display: block;
+}
+
+.vehicle-booking:not(.rental-cost-panel) .rental-date-entry {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 70px;
+    grid-template-columns: minmax(0, 1fr) 90px;
     gap: 6px;
     align-items: center;
+    min-width: 0;
 }
 
-.vehicle-booking:not(.rental-cost-panel) .rental-time-label {
-    display: none;
+.vehicle-booking:not(.rental-cost-panel) .rental-date-input,
+.vehicle-booking:not(.rental-cost-panel) .rental-time-input {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 8px;
 }
 
-.vehicle-booking:not(.rental-cost-panel) .rental-date-picker input[id$="Time"] {
-    text-align: center;
+.vehicle-booking:not(.rental-cost-panel) .rental-date-input input,
+.vehicle-booking:not(.rental-cost-panel) .rental-time-input input {
+    min-width: 0;
+    width: 100%;
+    height: 32px;
+    padding: 0;
+    font-size: .84rem;
 }
+
+.vehicle-booking:not(.rental-cost-panel) .rental-date-input .calendar-toggle {
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+}
+
+.vehicle-booking:not(.rental-cost-panel) .rental-date-input .ui-icon,
+.vehicle-booking:not(.rental-cost-panel) .rental-time-input .ui-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
 
 .vehicle-booking:not(.rental-cost-panel) .rental-calendar {
     top: 36px;
@@ -176,6 +220,39 @@
 }
      
 
+
+.rentcar-content > .alert.customer-toast-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #172c20;
+    border: 1px solid #315d40;
+    color: #9cd9ae;
+}
+
+.customer-toast-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--brand-accent);
+    color: var(--brand-on-accent) !important;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.customer-toast-action:hover {
+    background: var(--brand-hover);
+    text-decoration: none;
+}
+
+
 @media (max-width: 1150px) {
     .vehicle-booking:not(.rental-cost-panel) {
         position: static;
@@ -186,6 +263,51 @@
 }
 
                                                                                              
-.vehicle-booking:not(.rental-cost-panel) .rental-date-entry { display: flex; gap: 6px; align-items: center; min-width: 0; }
-.vehicle-booking:not(.rental-cost-panel) .rental-date-entry input { min-width: 0; width: 100%; }
-.vehicle-booking:not(.rental-cost-panel) .rental-date-entry .calendar-toggle { flex: 0 0 auto; margin: 0; background: var(--rentcar-brand-orange); color: #fff; border: 0; border-radius: 6px; }
+
+
+.vehicle-booking .booking-weekly-price { margin: 5px 0 9px; }
+.vehicle-booking .booking-weekly-price > span { display: block; color: #b7b7b7; font-size: .76rem; margin-bottom: 2px; }
+.vehicle-booking .booking-weekly-price strong { color: var(--rentcar-orange-ink); font-size: 1.12rem; line-height: 1.3; }
+.vehicle-booking .booking-weekly-price small { font-size: .78rem; font-weight: 400; }
+.vehicle-booking .booking-period-breakdown { font-size: .76rem; line-height: 1.65; color: #b7b7b7; margin: -2px 0 10px; overflow-wrap: anywhere; }
+
+.vehicle-description .vehicle-specification-table {
+    width: 100%;
+    max-width: 600px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin: 22px 0 28px;
+    color: #ededed;
+    background: transparent;
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+.vehicle-specification-table th,
+.vehicle-specification-table td {
+    border: 0;
+    padding: 6px 14px 6px 0;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    background: transparent;
+}
+
+.vehicle-specification-table thead th {
+    padding-bottom: 12px;
+    color: #fff;
+    font-size: .86rem;
+    font-weight: 700;
+}
+
+.vehicle-specification-table thead th:first-child { color: var(--rentcar-orange-ink); }
+.vehicle-specification-table th:first-child { width: 32%; }
+.vehicle-specification-table tbody th { font-weight: 500; color: #b7b7b7; }
+.vehicle-specification-table tbody td { color: #ededed; }
+
+@media (max-width: 600px) {
+    .vehicle-description .vehicle-specification-table { font-size: .8rem; }
+    .vehicle-specification-table th,
+    .vehicle-specification-table td { padding: 5px 10px 5px 0; }
+    .vehicle-specification-table th:first-child { width: 36%; }
+}

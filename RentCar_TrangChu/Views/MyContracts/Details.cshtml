@@ -1,3 +1,4 @@
+
 @using D = RentCar.Models.CustomerContractDisplay
 @using RentCar.Domain.Enums
 @model CustomerContractDetails
@@ -5,7 +6,17 @@
 <article class="requests-page contracts-page">
     <a class="request-back" asp-action="Index">← Hợp đồng của tôi</a>
     <header class="requests-heading"><div><p class="requests-eyebrow">RENTCAR · CHI TIẾT HỢP ĐỒNG</p><h1>@c.Code</h1><p>Lập ngày @D.When(c.CreatedAt) · @c.Lines.Count xe</p></div><span class="request-status request-status-@D.Tone(c.Status)">@D.Label(c.Status)</span></header>
-    <div class="contract-toolbar"><a class="btn management-primary" asp-action="Print" asp-route-id="@c.Id" target="_blank" rel="noopener">In hợp đồng</a><a class="btn requests-refresh" asp-action="Receipt" asp-route-id="@c.Id" target="_blank" rel="noopener">Xem biên nhận cọc</a></div>
+    
+    
+    <div class="contract-toolbar">
+        @if (c.Status == ContractStatus.PendingConfirmation && Model.Money.DepositMissing > 0)
+        {
+            <a class="btn management-primary" asp-controller="Rental" asp-action="Checkout" asp-route-contractId="@c.Id">Thanh toán đặt cọc</a>
+        }
+        <a class="btn requests-refresh" asp-action="Receipt" asp-route-id="@c.Id" target="_blank" rel="noopener">Tải / In biên nhận cọc</a>
+        <a class="btn requests-refresh" asp-action="Print" asp-route-id="@c.Id" target="_blank" rel="noopener">In hợp đồng</a>
+    </div>
+    
     <section class="contract-panel"><h2>Xe trong hợp đồng</h2><partial name="_Vehicles" model="c" />
     <dl class="request-schedule contract-schedule"><div><dt>Nhận xe</dt><dd>@D.When(c.StartAt)<small>@c.PickupLocation.Name<br />@c.PickupLocation.Address</small></dd></div><div><dt>Trả xe</dt><dd>@D.When(c.EndAt)<small>@c.ReturnLocation.Name<br />@c.ReturnLocation.Address</small></dd></div></dl>
     @if (c.Status == ContractStatus.PendingConfirmation) { <p class="contract-note">Hợp đồng đang chờ xác nhận. Khi đến nhận xe, vui lòng liên hệ nhân viên để kiểm tra và ký hợp đồng.</p> }

@@ -1,14 +1,118 @@
+
 @using D = RentCar.Models.CustomerContractDisplay
+@using RentCar.Domain.Common
 @model CustomerDepositReceipt
-@{ Layout = null; var c = Model.Contract; }
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Biên nhận cọc @c.Code - RentCar</title><link rel="stylesheet" href="~/css/contract-print.css" asp-append-version="true" /></head><body>
-<nav class="print-actions"><a asp-action="Details" asp-route-id="@c.Id">← Chi tiết hợp đồng</a><button type="button" data-print>In / Lưu PDF</button></nav>
-<main class="contract-sheet"><header><span>RENTCAR</span><h1>BIÊN NHẬN ĐẶT CỌC</h1><p>Hợp đồng: <strong>@c.Code</strong></p></header>
-<p>Khách hàng: <strong>@c.Customer.FullName</strong></p><p>Điện thoại: @(c.Customer.Phone ?? "—")</p><p>Thời gian thuê: @D.When(c.StartAt) → @D.When(c.EndAt)</p>
-<p>Xe: @string.Join("; ", c.Lines.Select(l => l.Vehicle.Name + " (" + l.Vehicle.PlateNumber + ")"))</p>
-<div class="print-table-scroll"><table><thead><tr><th>Mã giao dịch</th><th>Thời điểm</th><th>Hình thức</th><th>Người ghi nhận</th><th>Số tiền</th></tr></thead><tbody>
-@foreach (var line in Model.Lines) { <tr><td>@line.Code</td><td>@D.When(line.PaidAt)</td><td>@(line.Method ?? "—")</td><td>@line.ActorName</td><td>@D.Money(line.Amount)</td></tr> }
-@if (Model.Lines.Count == 0) { <tr><td colspan="5">Chưa ghi nhận giao dịch đặt cọc thành công. Đây chưa phải xác nhận đã thu cọc.</td></tr> }
-</tbody><tfoot><tr><th colspan="4">Tổng cọc đã ghi nhận</th><th>@D.Money(Model.Lines.Sum(l => l.Amount))</th></tr></tfoot></table></div>
-<p class="contract-note">Chỉ bao gồm giao dịch cọc thành công; không bao gồm khoản đã đảo bút toán. Biên nhận tra cứu không tự phát sinh giao dịch thanh toán.</p>
-</main><script src="~/js/contract-print.js" asp-append-version="true"></script></body></html>
+@{
+    Layout = null;
+    var c = Model.Contract;
+    var totalDeposit = Model.Lines.Sum(l => l.Amount);
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Biên nhận đặt cọc @c.Code - RentCar</title>
+    <link rel="stylesheet" href="~/css/storefront-theme.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/contract-print.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/invoice-print.css" asp-append-version="true" />
+</head>
+<body>
+    <nav class="print-actions">
+        <div class="doc-toolbar-links">
+            <a asp-action="Details" asp-route-id="@c.Id">← Chi tiết hợp đồng</a>
+        </div>
+        <button type="button" data-print>In / Lưu PDF</button>
+    </nav>
+
+    @if (TempData["CustomerMessage"] is string flash)
+    {
+        <div class="doc-flash" role="status">@flash</div>
+    }
+
+    <main class="contract-sheet">
+        <header>
+            <span>RENTCAR</span>
+            <h1>BIÊN NHẬN ĐẶT CỌC</h1>
+            <div class="doc-header-meta">
+                <span>Hợp đồng: <strong>@c.Code</strong></span>
+                <span>Trạng thái: <span class="doc-badge">@D.Label(c.Status)</span></span>
+            </div>
+        </header>
+
+        <section class="doc-info-grid">
+            <div class="doc-info-card">
+                <h3>Người nộp tiền</h3>
+                <p>Họ và tên: <strong>@c.Customer.FullName</strong></p>
+                <p>Điện thoại: @(c.Customer.Phone ?? "—")</p>
+                <p>Email: @c.Customer.Email</p>
+                <p>CCCD/CMND: @D.MaskIdCard(c.Customer.IdNumber)</p>
+            </div>
+            <div class="doc-info-card">
+                <h3>Thông tin hợp đồng</h3>
+                <p>Thời gian thuê: <strong>@D.When(c.StartAt)</strong> → <strong>@D.When(c.EndAt)</strong></p>
+                <p>Điểm nhận / trả: @c.PickupLocation.Name</p>
+                <p>Xe thuê: @string.Join("; ", c.Lines.Select(l => l.Vehicle.Name + " (" + l.Vehicle.PlateNumber + ")"))</p>
+            </div>
+        </section>
+
+        <div class="print-table-scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã giao dịch</th>
+                        <th>Ngày giờ thu</th>
+                        <th>Loại giao dịch</th>
+                        <th>Phương thức</th>
+                        <th>Người ghi nhận</th>
+                        <th class="doc-num">Số tiền</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in Model.Lines)
+                    {
+                        <tr>
+                            <td>@line.Code</td>
+                            <td>@D.When(line.PaidAt)</td>
+                            <td>Đặt cọc</td>
+                            <td>@(line.Method ?? "—")</td>
+                            <td>@line.ActorName</td>
+                            <td class="doc-num">@D.Money(line.Amount)</td>
+                        </tr>
+                    }
+                    @if (Model.Lines.Count == 0)
+                    {
+                        <tr><td colspan="6">Chưa ghi nhận giao dịch đặt cọc thành công. Đây chưa phải xác nhận đã thu cọc.</td></tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="5">Tổng tiền đặt cọc đã ghi nhận</th>
+                        <th class="doc-num">@D.Money(totalDeposit)</th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <p class="doc-words">
+            Số tiền bằng chữ: <strong>@D.MoneyInWords(totalDeposit)</strong>
+        </p>
+
+        <p class="contract-note">
+            Chỉ bao gồm giao dịch đặt cọc hợp lệ; không bao gồm khoản đã đảo bút toán. Biên nhận tra cứu không tự phát sinh giao dịch thanh toán.
+        </p>
+
+        <div class="signature">
+            <div>NGƯỜI NỘP TIỀN<br /><small>(Ký, ghi rõ họ tên)</small></div>
+            <div>NGƯỜI THU TIỀN / KẾ TOÁN<br /><small>(Ký, ghi rõ họ tên)</small></div>
+        </div>
+
+        <footer class="doc-footer-stamp">
+            <span>Thời điểm in: @D.When(VietnamTime.Now)</span>
+            <span>Biên nhận đặt cọc · Hợp đồng @c.Code</span>
+        </footer>
+    </main>
+
+    <script src="~/js/contract-print.js" asp-append-version="true"></script>
+</body>
+</html>

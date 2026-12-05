@@ -7,7 +7,8 @@
 }
 
 <nav class="crumbs">
-    <a asp-controller="Handover" asp-action="Index">Bàn giao</a><span>/</span><span>@Model.Code</span>
+    <a asp-controller="Handover" asp-action="Index">Bàn giao</a>
+    <span>@Model.Code</span>
 </nav>
 
 <header class="page-head">
@@ -32,9 +33,9 @@ else
 <section class="panel">
         <div class="panel__head">
             <h2 class="h-icon">@await Html.PartialAsync("_Icon", "clock:sm")<span>Lúc bàn giao</span></h2>
-            <span class="chip chip--info">@Model.Code</span>
+            <span class="tag">@Model.Code</span>
         </div>
-        <dl class="facts">
+        <dl class="facts facts--2">
             <div><dt>Thời điểm giao</dt><dd>@Fmt.When(h.DeliveredAt.Value)</dd></div>
             <div><dt>Số km khi giao</dt><dd>@(h.DeliveryKm?.ToString("N0") ?? "—") km</dd></div>
             <div><dt>Nhiên liệu khi giao</dt><dd>@(h.DeliveryFuelPercent ?? 0)%</dd></div>
@@ -45,7 +46,7 @@ else
         <p class="hint">Phụ phí được tính khi lưu: trả muộn quá 120 phút (SP-01), vượt hạn mức km (SP-02) và chi phí hư hỏng nếu có (SP-03).</p>
     </section>
 
-    <section class="card">
+    <section class="panel">
         <div class="panel__head">
             <div>
                 <h2 class="h-icon">@await Html.PartialAsync("_Icon", "camera:sm")<span>Biên bản nhận xe</span></h2>
@@ -69,7 +70,7 @@ else
 </div>
 
             <input type="hidden" name="ContractId" value="@Model.Id" />
-            <div class="form-grid--2">
+            <div class="form-grid form-grid--2">
                 <label class="field span-2">
                     <span class="field__label">Thời điểm nhận lại</span>
                     <input class="field__input" type="datetime-local" name="ReturnedAt" value="@now.ToString("yyyy-MM-ddTHH:mm")" required />
@@ -92,7 +93,7 @@ else
                     <input type="file" name="Images" accept="image/jpeg,image/png" multiple data-file-input aria-label="Ảnh xe khi nhận lại" />
                 </div>
             </div>
-            <div class="form-footer-split">
+            <div class="form-footer form-footer-split">
                 
                 <button class="btn btn--amber" type="submit">Lưu nhận xe và tính phụ phí</button>
             </div>

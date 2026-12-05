@@ -1,3 +1,4 @@
+                                                                    
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
@@ -98,7 +99,11 @@ public static class CustomerWebFeatures
         ctx.Response.Headers.XContentTypeOptions="nosniff";ctx.Response.Headers.XFrameOptions="DENY";ctx.Response.Headers["Referrer-Policy"]=p.StartsWithSegments("/tai-khoan")?"no-referrer":"strict-origin-when-cross-origin";
         if(ctx.User.Identity?.IsAuthenticated==true || p.StartsWithSegments("/tai-khoan"))ctx.Response.Headers.CacheControl="no-store";
                                                                                                            
-        if(p.Equals(new PathString("/Rental/Checkout")) && !HttpMethods.IsGet(ctx.Request.Method)){ctx.Response.StatusCode=409;await ctx.Response.WriteAsync("Thanh toán đang được tích hợp. Vui lòng theo dõi yêu cầu thuê của bạn.");return;}
+                                                                               
+          
+                                                                                                                                                                                                                                               
+          
+          
         if(p.StartsWithSegments("/api") && HttpMethods.IsPost(ctx.Request.Method))
         {
             try{await ctx.RequestServices.GetRequiredService<Microsoft.AspNetCore.Antiforgery.IAntiforgery>().ValidateRequestAsync(ctx);}

@@ -11,28 +11,29 @@
 }
 
 <nav class="crumbs">
-    <a asp-controller="Catalog" asp-action="Index">Tra cứu xe</a> &nbsp;/&nbsp; <span>@v.Name</span>
+    <a asp-controller="Catalog" asp-action="Index">Tra cứu xe</a>
+    <span>@v.Name</span>
 </nav>
 
 <div class="detail">
+    <header class="detail__head">
+        <p class="eyebrow">@v.VehicleType.Name</p>
+        <h1>@v.Name</h1>
+        <div class="detail__meta">
+            <span class="tag">Biển số @v.PlateNumber</span>
+            <p class="lead">@v.Brand @v.Model, năm @v.ModelYear@(string.IsNullOrEmpty(v.Color) ? "" : ", màu " + v.Color)</p>
+        </div>
+    </header>
+
     <section class="detail__main">
         <div class="gallery">
             <div class="gallery__main">
-                <span class="car__ph big" aria-hidden="true">@v.Brand.Substring(0, 1)</span>
-                @if (!string.IsNullOrEmpty(v.PrimaryImagePath))
-                {
-                    <img src="@v.PrimaryImagePath" alt="@v.Name" onerror="this.remove()" />
-                }
+                <span class="car__ph" aria-hidden="true">@v.Brand.Substring(0, 1)</span>
+                @await Html.PartialAsync("_CarPhoto", v.Name + "|" + v.PrimaryImagePath)
             </div>
         </div>
 
-        <header class="detail__head">
-            <p class="eyebrow">@v.VehicleType.Name · @v.PlateNumber</p>
-            <h1>@v.Name</h1>
-            <p class="lead">@v.Brand @v.Model · năm @v.ModelYear@(string.IsNullOrEmpty(v.Color) ? "" : " · màu " + v.Color)</p>
-        </header>
-
-        <dl class="facts">
+        <dl class="facts facts--2">
             <div><dt>Số chỗ</dt><dd>@v.Seats</dd></div>
             <div><dt>Hộp số</dt><dd>@v.Transmission</dd></div>
             <div><dt>Nhiên liệu</dt><dd>@v.FuelType</dd></div>
@@ -62,7 +63,7 @@
                 <span class="field__label">Trả xe</span>
                 <input class="field__input" type="datetime-local" name="endAt" value="@endValue" required />
             </label>
-            <button class="btn btn--ghost btn--block" type="submit">Cập nhật giá</button>
+            <button class="btn btn--ghost btn--block span-2" type="submit">Cập nhật giá</button>
         </form>
 
         @if (!Model.Detail.IsAvailable)
@@ -75,7 +76,7 @@
                 <div class="quote__row"><span>@q.DayCount ngày thuê (làm tròn theo 24 giờ)</span><span>@Fmt.Vnd(q.Gross)</span></div>
                 @if (q.WeekCount > 0)
                 {
-                    <div class="quote__row sub"><span>Gồm @q.WeekCount tuần tính theo giá tuần</span><span></span></div>
+                    <div class="quote__row"><span>Gồm @q.WeekCount tuần tính theo giá tuần</span></div>
                 }
                 @if (q.DiscountAmount > 0)
                 {

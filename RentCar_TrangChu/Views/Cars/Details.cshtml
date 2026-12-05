@@ -4,6 +4,26 @@
 @{
     ViewData["Title"] = Model.Car.Name;
     var currency = CultureInfo.GetCultureInfo("vi-VN");
+    var specifications = new Dictionary<string, string>
+    {
+        ["Hãng xe"] = Model.Car.Brand ?? "",
+        ["Phiên bản"] = Model.Car.Edition ?? "",
+        ["Năm sản xuất"] = Model.Car.Year?.ToString() ?? "",
+        ["Kiểu dáng"] = Model.Car.VehicleType,
+        ["Số chỗ"] = Model.Car.Seats > 0 ? $"{Model.Car.Seats} chỗ" : "",
+        ["Hộp số"] = Model.Car.Transmission,
+        ["Nhiên liệu"] = Model.Car.Fuel,
+        ["Màu sắc"] = Model.Car.Color ?? ""
+    };
+    if (Model.Profile is not null)
+    {
+        foreach (var spec in Model.Profile.Specifications)
+        {
+            var label = spec.Key.Replace(" tham khảo", "", StringComparison.OrdinalIgnoreCase);
+            if (!label.StartsWith("Giá thuê", StringComparison.OrdinalIgnoreCase))
+                specifications.TryAdd(label, spec.Value);
+        }
+    }
 }
                                                
 <link rel="stylesheet" href="~/css/vehicle-details.css" asp-append-version="true" />
@@ -13,7 +33,13 @@
 </nav>
 <div class="detail-heading">
     <p class="detail-category">@Model.Car.VehicleType</p>
-    <h1>@Model.Car.Name <span>@Model.Car.Edition</span></h1>
+    <h1>@Model.Car.Name
+        @if (!string.IsNullOrWhiteSpace(Model.Car.Edition) &&
+             !string.Equals(Model.Car.Edition.Trim(), "Tiêu chuẩn", StringComparison.OrdinalIgnoreCase))
+        {
+            <span>@Model.Car.Edition</span>
+        }
+    </h1>
     <p>@Model.Car.Year · @Model.Car.Color</p>
 </div>
 <div class="vehicle-detail-grid">
@@ -50,30 +76,18 @@
             {
                 <p>@Model.Car.Name @Model.Car.Edition, màu @Model.Car.Color, năm @Model.Car.Year.</p>
             }
-            <h2>Thông tin xe</h2>
-            <dl class="vehicle-specs">
-                <div><dt>Hãng xe</dt><dd>@Model.Car.Brand</dd></div>
-                <div><dt>Phiên bản</dt><dd>@Model.Car.Edition</dd></div>
-                <div><dt>Năm sản xuất</dt><dd>@Model.Car.Year</dd></div>
-                <div><dt>Màu sắc</dt><dd>@Model.Car.Color</dd></div>
-                <div><dt>Loại xe</dt><dd>@Model.Car.VehicleType</dd></div>
-                <div><dt>Số chỗ</dt><dd>@Model.Car.Seats</dd></div>
-                <div><dt>Hộp số</dt><dd>@Model.Car.Transmission</dd></div>
-                <div><dt>Nhiên liệu</dt><dd>@Model.Car.Fuel</dd></div>
-            </dl>
-            @if (Model.Profile is not null)
-            {
-                <h2>Thông số tham khảo</h2>
-                <dl class="vehicle-specs">
-                    @foreach (var spec in Model.Profile.Specifications)
+            <table class="vehicle-specification-table">
+                <caption class="visually-hidden">Thông số kỹ thuật @Model.Car.Name</caption>
+                <thead>
+                    <tr><th scope="col">Thông số</th><th scope="col">@Model.Car.Name</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var spec in specifications.Where(item => !string.IsNullOrWhiteSpace(item.Value)))
                     {
-                        <div><dt>@spec.Key</dt><dd>@spec.Value</dd></div>
+                        <tr><th scope="row">@spec.Key</th><td>@spec.Value</td></tr>
                     }
-                </dl>
-                <p class="detail-source">Thông số theo dòng xe, trang bị có thể khác theo thị trường và phiên bản.
-                    <a href="@Model.Profile.SourceUrl" target="_blank" rel="noopener noreferrer">Nguồn @Model.Profile.SourceName ↗</a>
-                </p>
-            }
+                </tbody>
+            </table>
             <h2>Thuê xe tại RentCar</h2>
             <details class="rental-faq">
                 <summary>Tôi có được nhận đúng chiếc xe này không?</summary>
@@ -96,6 +110,13 @@
             <del>@Model.Car.OriginalRate.ToString("N0", currency) ₫</del>
         }
         <p class="booking-price">@Model.Car.DailyRate.ToString("N0", currency) <span>₫ / ngày</span></p>
+        @if (Model.Car.WeeklyRate > 0)
+        {
+            <div class="booking-weekly-price">
+                <span>Giá thuê mỗi tuần</span>
+                <strong>@Model.Car.WeeklyRate.ToString("N0", currency) <small>₫ / tuần</small></strong>
+            </div>
+        }
         <p class="booking-availability">@(Model.Car.Status switch { 1 => "Sẵn sàng tiếp nhận đặt thuê", 2 => "Chờ kiểm tra", 3 => "Đang bảo trì", 4 => "Ngừng hoạt động", _ => "Chưa xác định trạng thái" })</p>
         @if (Model.Car.IsReady)
         {
@@ -153,10 +174,13 @@
                 <p class="driver-daily-total">@(Model.CanHaveDriver ? "Xe và tài xế / ngày:" : "Giá thuê xe / ngày:")
                     <strong data-driver-total data-car-rate="@Model.Car.DailyRate.ToString(CultureInfo.InvariantCulture)">@((Model.Car.DailyRate + (Model.WithDriver ? 1000000m : 0m)).ToString("N0", currency)) ₫</strong>
                 </p>
+
                 <p class="driver-daily-total" data-rental-summary data-quote-url="@Url.Action("Quote", "Cars")" data-car-id="@Model.Car.Id">
-                    Tạm tính (<span data-rental-days>1</span> ngày):
+                    <span>Tạm tính (<span data-rental-days>1 ngày</span>):</span>
                     <strong data-rental-total>@((Model.Car.DailyRate + (Model.WithDriver ? 1000000m : 0m)).ToString("N0", currency)) ₫</strong>
                 </p>
+
+                <p class="booking-period-breakdown" data-rental-breakdown hidden></p>
                 <p class="small text-muted">Giá đã gồm thuế</p>
                 <p id="booking-warning" class="booking-warning" role="alert" hidden="@(TempData["RequestError"] is null)">@TempData["RequestError"]</p>
                 <button type="submit" id="btn-book-now" formaction="@Url.Action("CreateRequest", "Rental")"

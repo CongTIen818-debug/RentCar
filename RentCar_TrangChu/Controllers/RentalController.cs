@@ -1,3 +1,4 @@
+                                                         
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using RentCar.Models;
@@ -6,14 +7,27 @@ using System.Security.Claims;
 using RentCar.Data;
 using Microsoft.Data.SqlClient;
 using RentCar.Domain.Common;
+                                            
+using RentCar.Domain.Entities;
+using RentCar.Domain.Enums;
+using RentCar.Infrastructure.Persistence;
+  
 using RentCar.Application.Rentals;
 namespace RentCar.Controllers;
 
 [AutoValidateAntiforgeryToken]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
+                                                
+  
+                              
+                                                                                                  
+                                                                                                                   
+  
 public class RentalController(
     VehicleCatalog catalog, RentalSelection selection, RentalPricing pricing, RentCarDbContext db,
-    CustomerRequestSubmission submission, ILogger<RentalController> logger, CustomerRequests requests) : Controller
+    CustomerRequestSubmission submission, ILogger<RentalController> logger, CustomerRequests requests,
+    AppDbContext managementDb, RentalService rentalService) : Controller
+  
 {
 
                                                                             
@@ -50,6 +64,9 @@ public class RentalController(
         if(Request.Headers.Accept.ToString().Contains("application/json",StringComparison.OrdinalIgnoreCase))
             return Json(new{count=selection.Read().Count,message="Đã thêm xe và lựa chọn tài xế vào đội xe."});
         TempData["CustomerMessage"] = "Đã thêm xe và lựa chọn tài xế vào đội xe.";
+                                                                      
+        TempData["ShowContinueShopping"] = true;
+          
         return RedirectToAction("Details", "Cars", new { id, pickupAt, returnAt, withDriver, pickupLocationId });
     }
 
@@ -139,141 +156,71 @@ public class RentalController(
         { Locations = locations, PickupLocationId = selectedLocation });
     }
          
+                                                                                      
+      
+             
+                                                                                                             
+                                                               
+     
+           
+     
+
+              
+                                                                                                              
+                                                                                 
+     
+           
+     
+      
     [HttpGet]
-    public async Task<IActionResult> Checkout(int? id, int[]? carIds, DateTime? pickupAt, DateTime? returnAt,
-    CancellationToken cancellationToken, int? requestId = null)
+    public async Task<IActionResult> Checkout(int? requestId = null, int? contractId = null, CancellationToken cancellationToken = default)
     {
-                                                                                       
-                                                                                                        
-                                                                                                      
-        CustomerRequestCard? approvedRequest = null;
-        if (requestId.HasValue)
-        {
-            if (User.Identity?.IsAuthenticated != true)
-                return RedirectToAction("Login", "Account", new { returnUrl = Url.Action(nameof(Checkout), "Rental", new { requestId }) });
-            if (!User.IsInRole("KHACHHANG")) return Forbid();
-            var ownerId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
-            approvedRequest = await requests.FindAsync(ownerId, requestId.Value, cancellationToken);
-            if (approvedRequest is null) return NotFound();
-            if (!approvedRequest.CanPay)
-            {
-                TempData["RequestError"] = approvedRequest.IsExpired
-                    ? "Đã quá thời hạn thanh toán cọc 24 tiếng, vui lòng gửi lại yêu cầu."
-                    : "Yêu cầu chưa đủ điều kiện thanh toán cọc hoặc đã được ghi nhận cọc.";
-                return RedirectToAction("Index", "MyRequests");
-            }
-                                                                                                   
-            id = null;
-            carIds = approvedRequest.Vehicles.Select(v => v.VehicleId).ToArray();
-            pickupAt = VietnamTime.FromUtc(approvedRequest.Request.PickupAtUtc);
-            returnAt = VietnamTime.FromUtc(approvedRequest.Request.ReturnAtUtc);
-        }
-        var ids = carIds is { Length: > 0 }
-            ? carIds.Distinct().ToList()
-            : id.HasValue
-                ? [id.Value]
-                : selection.Read();
-
-        if (ids.Count == 0)
-        {
-            TempData["CustomerMessage"] = "Vui lòng chọn ít nhất một xe trước khi đặt thuê.";
-            return RedirectToAction(nameof(Index));
-        }
-
         if (User.Identity?.IsAuthenticated == true && !User.IsInRole("KHACHHANG"))
             return Forbid();
 
         if (User.Identity?.IsAuthenticated != true ||
             !int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var customerId))
         {
-            var returnUrl = Url.Action(nameof(Checkout), "Rental", new
-            {
-                id,
-                carIds = ids.ToArray(),
-                pickupAt = pickupAt?.ToString("yyyy-MM-ddTHH:mm"),
-                returnAt = returnAt?.ToString("yyyy-MM-ddTHH:mm")
-            });
-            var loginUrl = Url.Action("Login", "Account", new { returnUrl })!;
-            TempData["CustomerMessage"] = "Vui lòng đăng nhập trước khi đặt thuê.";
-            ViewBag.LoginUrl = loginUrl;
+            var returnUrl = Url.Action(nameof(Checkout), "Rental", new { requestId, contractId });
+            ViewBag.LoginUrl = Url.Action("Login", "Account", new { returnUrl })!;
+            TempData["CustomerMessage"] = "Vui lòng đăng nhập để thanh toán đặt cọc.";
             return View("RequireLogin");
         }
 
-        var customer = await db.CustomerAccounts.AsNoTracking()
-            .FirstOrDefaultAsync(u => u.Id == customerId && u.IsActive, cancellationToken);
-        if (customer is null)
-            return RedirectToAction("Login", "Account");
-
-        var cars = await catalog.Query(false)
-            .Where(car => ids.Contains(car.Id))
-            .OrderBy(car => car.Id)
-            .ToListAsync(cancellationToken);
-
-        if (cars.Count != ids.Count)
+        var contract = await LoadCustomerContractAsync(customerId, requestId, contractId, cancellationToken);
+        if (contract is null)
         {
-            TempData["CustomerMessage"] = "Có xe không tồn tại trong danh sách chọn.";
-            return RedirectToAction(nameof(Index));
+            TempData["RequestError"] = "Không tìm thấy hợp đồng chờ đặt cọc tương ứng. Vui lòng chọn từ yêu cầu đã duyệt.";
+            return RedirectToAction("Index", "MyRequests");
         }
 
-        var days = 0;
-        var total = 0m;
-        string? scheduleError = null;
-        var isScheduleValid = false;
+        var depositPaid = contract.Payments
+            .Where(p => p.Type == PaymentType.Deposit && p.StatusCode == 1)
+            .Sum(p => p.Amount);
 
-        if (pickupAt.HasValue || returnAt.HasValue)
+        if (contract.Status != ContractStatus.PendingConfirmation)
         {
-            var zone = TimeZoneInfo.FindSystemTimeZoneById("SE Asia Standard Time");
-            var today = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, zone).Date;
-
-            if (pickupAt is null || returnAt is null)
-                scheduleError = "Vui lòng nhập đầy đủ ngày giờ nhận và trả xe.";
-            else if (pickupAt.Value.Date <= today)
-                scheduleError = "Ngày nhận xe phải sau ngày hôm nay.";
-            else if (returnAt <= pickupAt)
-                scheduleError = "Ngày giờ trả xe phải sau ngày giờ nhận.";
-            else
-            {
-                var start = DateTime.SpecifyKind(pickupAt.Value, DateTimeKind.Unspecified);
-                var end = DateTime.SpecifyKind(returnAt.Value, DateTimeKind.Unspecified);
-                                                                                                 
-                                                                                                   
-                                                                                          
-                                                                                                          
-                var availableCount = cars.Count;
-                if (approvedRequest is null)
-                {
-                    var available = await catalog.AvailableAsync(catalog.Query(), start, end, cancellationToken);
-                    availableCount = await available.CountAsync(car => ids.Contains(car.Id), cancellationToken);
-                }
-
-                if (availableCount != cars.Count)
-                    scheduleError = "Có xe không còn trống trong khoảng thời gian này. Vui lòng đổi lịch.";
-                else
-                {
-                    days = (int)Math.Ceiling((returnAt.Value - pickupAt.Value).TotalDays);
-                    total = cars.Sum(car => car.DailyRate * days);
-                    isScheduleValid = true;
-                }
-            }
+            TempData["CustomerMessage"] = $"Hợp đồng {contract.Code} không còn ở trạng thái chờ đặt cọc.";
+            return RedirectToAction("Details", "MyContracts", new { id = contract.Id });
         }
 
-        ViewBag.RequestId = approvedRequest?.Request.Id;
-        ViewBag.Days = days;
-        ViewBag.Total = total;
-        ViewBag.PickupAt = pickupAt;
-        ViewBag.ReturnAt = returnAt;
-        ViewBag.Customer = customer;
-        ViewBag.ScheduleError = scheduleError;
-        ViewBag.IsScheduleValid = isScheduleValid;
-        return View(cars);
+        if (depositPaid >= contract.DepositAmount)
+        {
+            TempData["CustomerMessage"] = $"Hợp đồng {contract.Code} đã ghi nhận đủ tiền đặt cọc.";
+            return RedirectToAction("Details", "MyContracts", new { id = contract.Id });
+        }
+
+        if (contract.HoldUntil is { } holdUntil && holdUntil <= VietnamTime.Now)
+        {
+            TempData["RequestError"] = "Đã quá thời hạn thanh toán cọc 24 tiếng, vui lòng gửi lại yêu cầu.";
+            return RedirectToAction("Index", "MyRequests");
+        }
+
+        return View(BuildCheckoutViewModel(contract, depositPaid, "Chuyển khoản", null));
     }
-                                                                                               
-                                                                                                
-                                                                                                 
-                                                                                                     
+
     [HttpPost]
-    public async Task<IActionResult> Checkout(int? id, string? carIds, DateTime? pickupAt, DateTime? returnAt,
-        string? paymentMethod, string? note, CancellationToken cancellationToken)
+    public async Task<IActionResult> Checkout(int contractId, int? requestId, string? paymentMethod, CancellationToken cancellationToken = default)
     {
         if (User.Identity?.IsAuthenticated == true && !User.IsInRole("KHACHHANG"))
             return Forbid();
@@ -284,50 +231,112 @@ public class RentalController(
             return RedirectToAction("Login", "Account");
         }
 
-        List<int> ids;
-        if (id.HasValue && id.Value > 0)
-            ids = [id.Value];
-        else if (!string.IsNullOrWhiteSpace(carIds))
-            ids = carIds.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
-                .Select(s => int.TryParse(s, out var v) ? v : 0)
-                .Where(v => v > 0).Distinct().ToList();
-        else
-            ids = selection.Read().ToList();
+        var contract = await LoadCustomerContractAsync(customerId, requestId, contractId, cancellationToken);
+        if (contract is null)
+            return NotFound();
 
-        if (ids.Count == 0 || pickupAt is null || returnAt is null || returnAt <= pickupAt)
+        var depositPaid = contract.Payments
+            .Where(p => p.Type == PaymentType.Deposit && p.StatusCode == 1)
+            .Sum(p => p.Amount);
+        var depositRemaining = Math.Max(0m, contract.DepositAmount - depositPaid);
+
+        if (depositRemaining <= 0m)
         {
-            TempData["CustomerMessage"] = "Thông tin xe hoặc thời gian thuê không hợp lệ.";
-            return RedirectToAction(nameof(Review), new { id, pickupAt, returnAt });
+            TempData["CustomerMessage"] = $"Hợp đồng {contract.Code} đã ghi nhận đủ tiền đặt cọc.";
+            return RedirectToAction("Details", "MyContracts", new { id = contract.Id });
         }
 
-        var zone = TimeZoneInfo.FindSystemTimeZoneById("SE Asia Standard Time");
-        var start = DateTime.SpecifyKind(pickupAt.Value, DateTimeKind.Unspecified);
-        var end = DateTime.SpecifyKind(returnAt.Value, DateTimeKind.Unspecified);
-
-        var cars = await catalog.Query(false)
-            .Where(car => ids.Contains(car.Id))
-            .OrderBy(car => car.Id)
-            .ToListAsync(cancellationToken);
-
-        var available = await catalog.AvailableAsync(catalog.Query(), start, end, cancellationToken);
-        var availableCount = await available.CountAsync(car => ids.Contains(car.Id), cancellationToken);
-        if (cars.Count != ids.Count || availableCount != cars.Count)
+        var method = paymentMethod?.Trim();
+        if (method is not ("Chuyển khoản" or "Cổng thử nghiệm"))
         {
-            TempData["CustomerMessage"] = "Có xe không còn trống trong khoảng thời gian đã chọn.";
-            return RedirectToAction(nameof(Review), new { id, pickupAt, returnAt });
+            return View(BuildCheckoutViewModel(contract, depositPaid, "Chuyển khoản", "Vui lòng chọn phương thức thanh toán hợp lệ."));
         }
 
-        var days = (int)Math.Ceiling((returnAt.Value - pickupAt.Value).TotalDays);
-        var total = cars.Sum(car => car.DailyRate * days);
+        try
+        {
+            var payment = await rentalService.RecordPaymentAsync(
+                contract.Id,
+                PaymentType.Deposit,
+                depositRemaining,
+                method,
+                customerId,
+                cancellationToken);
 
-                                                                                                                    
-
-        foreach (var carId in ids)
-            selection.Remove(carId);
-
-        TempData["CustomerMessage"] = $"Đặt thuê thành công ({days} ngày, tổng {total:N0} ₫).";
-        return RedirectToAction(nameof(Index));
+            TempData["CustomerMessage"] = $"Thanh toán đặt cọc thành công ({payment.Code} · {depositRemaining:N0} ₫).";
+            return RedirectToAction("Details", "MyContracts", new { id = contract.Id });
+        }
+        catch (DomainException ex)
+        {
+            return View(BuildCheckoutViewModel(contract, depositPaid, method, ex.Message));
+        }
+        catch (FieldValidationException ex)
+        {
+            return View(BuildCheckoutViewModel(contract, depositPaid, method, string.Join(" ", ex.Errors.Values)));
+        }
     }
+
+    private async Task<RentalContract?> LoadCustomerContractAsync(int customerId, int? requestId, int? contractId, CancellationToken ct)
+    {
+        if (!contractId.HasValue && !requestId.HasValue)
+            return null;
+
+        var query = managementDb.Contracts
+            .AsNoTracking()
+            .Include(c => c.Customer)
+            .Include(c => c.PickupLocation)
+            .Include(c => c.ReturnLocation)
+            .Include(c => c.Lines).ThenInclude(l => l.Vehicle)
+            .Include(c => c.Payments)
+            .AsSplitQuery()
+            .Where(c => c.CustomerId == customerId);
+
+        return contractId.HasValue
+            ? await query.FirstOrDefaultAsync(c => c.Id == contractId.Value, ct)
+            : await query.FirstOrDefaultAsync(c => c.RentalRequestId == requestId!.Value, ct);
+    }
+
+    private static CheckoutViewModel BuildCheckoutViewModel(RentalContract c, decimal depositPaid, string selectedMethod, string? error) =>
+        new()
+        {
+            RequestId = c.RentalRequestId,
+            ContractId = c.Id,
+            ContractCode = c.Code,
+            StartAt = c.StartAt,
+            EndAt = c.EndAt,
+            HoldUntil = c.HoldUntil,
+            PickupLocationName = c.PickupLocation.Name,
+            PickupLocationAddress = c.PickupLocation.Address,
+            ReturnLocationName = c.ReturnLocation.Name,
+            ReturnLocationAddress = c.ReturnLocation.Address,
+            CustomerName = c.Customer.FullName,
+            CustomerEmail = c.Customer.Email,
+            CustomerPhone = c.Customer.Phone,
+            CustomerAddress = c.Customer.Address,
+            Lines = c.Lines.OrderBy(l => l.Id).Select(l => new CheckoutVehicleLine(
+                l.VehicleId,
+                l.Vehicle.Name,
+                l.Vehicle.PlateNumber,
+                l.Vehicle.PrimaryImagePath,
+                l.DayCount,
+                l.WeekCount,
+                l.DailyRateAtBooking,
+                l.WeeklyRateAtBooking,
+                l.GrossLine,
+                l.WithDriver,
+                l.DriverDailyFee)).ToList(),
+            GrossAmount = c.GrossAmount,
+            DiscountAmount = c.DiscountAmount,
+            PromotionName = c.PromotionName,
+            DriverAmount = c.DriverAmount,
+            VatRate = c.VatRate,
+            VatAmount = c.VatAmount,
+            TotalPayable = c.TotalPayable,
+            DepositRequired = c.DepositAmount,
+            DepositPaid = depositPaid,
+            SelectedMethod = selectedMethod,
+            ErrorMessage = error
+        };
+      
          
                                                                                                        
     [HttpPost]

@@ -4,9 +4,11 @@
 }
 
 <header class="page-head">
-    <p class="eyebrow">Khu vực giao nhận</p>
-    <h1 class="h-icon">@await Html.PartialAsync("_Icon", "key:md")<span>Bàn giao và nhận xe</span></h1>
-    <p>Đối chiếu hợp đồng, ghi km, nhiên liệu và tình trạng xe. Mọi thay đổi đều được ghi lại.</p>
+    <div class="page-head__text">
+        <p class="eyebrow">Khu vực giao nhận</p>
+        <h1 class="h-icon">@await Html.PartialAsync("_Icon", "key:md")<span>Bàn giao và nhận xe</span></h1>
+        <p>Đối chiếu hợp đồng, ghi km, nhiên liệu và tình trạng xe. Mọi thay đổi đều được ghi lại.</p>
+    </div>
 </header>
 
 <section class="panel">
@@ -39,8 +41,10 @@
                             <td>@c.Customer.FullName<small>@c.Customer.Phone</small></td>
                             <td>@Fmt.Cars(c)<small></small></td>
                             <td>@Fmt.When(c.StartAt)</td>
-                            <td class="actions">
-                                <a class="btn btn--ink btn--sm" asp-controller="Handover" asp-action="Delivery" asp-route-id="@c.Id">Bàn giao</a>
+                            <td>
+                                <div class="table-actions">
+                                    <a class="btn btn--ink btn--sm" asp-controller="Handover" asp-action="Delivery" asp-route-id="@c.Id">Bàn giao</a>
+                                </div>
                             </td>
                         </tr>
                     }
@@ -87,15 +91,17 @@
                                     <span class="chip chip--bad">Quá hạn</span>
                                 }
                             </td>
-                            <td class="actions">
-                                @if (c.Handover?.ReturnedAt is null)
-                                {
-                                    <a class="btn btn--amber btn--sm" asp-controller="Handover" asp-action="Return" asp-route-id="@c.Id">Nhận lại xe</a>
-                                }
-                                else
-                                {
-                                    <span class="chip chip--info">Đã nhận lại</span>
-                                }
+                            <td>
+                                <div class="table-actions">
+                                    @if (c.Handover?.ReturnedAt is null)
+                                    {
+                                        <a class="btn btn--amber btn--sm" asp-controller="Handover" asp-action="Return" asp-route-id="@c.Id">Nhận lại xe</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="chip chip--info">Đã nhận lại</span>
+                                    }
+                                </div>
                             </td>
                         </tr>
                     }

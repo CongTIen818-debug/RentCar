@@ -40,7 +40,8 @@
                     <tr>
                         <td>#@r.Id</td>
                         <td>
-                            <strong>@r.Customer.FullName</strong><small>@r.Customer.Phone</small>
+                            <strong>@r.Customer.FullName</strong>
+                            <small>@r.Customer.Phone</small>
                             @if (r.CreatedById.HasValue && r.CreatedById != r.CustomerId)
                             {
                                 <span class="tag">Nhân viên đặt hộ</span>
@@ -55,11 +56,11 @@
                                 <small>@(r.HoldUntil > now ? "Giữ chỗ đến " + Fmt.When(r.HoldUntil) : "Đã quá hạn giữ chỗ")</small>
                             }
                         </td>
-                        <td class="actions">
+                        <td>
                             @if (canCreate && r.Status == RentalRequestStatus.Pending)
                             {
                                 <div class="actions__stack">
-                                    <form method="post" asp-controller="Staff" asp-action="CreateContract">
+                                    <form class="inline-form" method="post" asp-controller="Staff" asp-action="CreateContract">
                                         <input type="hidden" name="requestId" value="@r.Id" />
                                         <input class="field__input field__input--sm" name="promotionCode" maxlength="30" placeholder="Mã ưu đãi (nếu có)" aria-label="Mã ưu đãi" />
                                         <button class="btn btn--ink btn--sm" type="submit">Lập hợp đồng</button>
@@ -110,8 +111,10 @@
                         <td>@Fmt.When(c.StartAt)<small>đến @Fmt.When(c.EndAt)</small></td>
                         <td>@Fmt.Vnd(c.TotalPayable)</td>
                         <td><span class="chip @Fmt.ContractCss(c.Status)">@Fmt.ContractLabel(c.Status)</span></td>
-                        <td class="actions">
-                            <a class="btn btn--ghost btn--sm" asp-controller="Staff" asp-action="Contract" asp-route-id="@c.Id">Mở</a>
+                        <td>
+                            <div class="table-actions">
+                                <a class="btn btn--ghost btn--sm" asp-controller="Staff" asp-action="Contract" asp-route-id="@c.Id">Mở</a>
+                            </div>
                         </td>
                     </tr>
                 }

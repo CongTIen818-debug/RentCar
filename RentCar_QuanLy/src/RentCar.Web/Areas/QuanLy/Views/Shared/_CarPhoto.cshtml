@@ -1,0 +1,36 @@
+
+@model string
+@{
+    var parts = (Model ?? "").Split('|');
+    var carName = parts[0];
+    var dbPath = parts.Length > 1 ? parts[1] : "";
+    var key = carName.ToLowerInvariant();
+    var map = new (string Key, string Slug)[]
+    {
+        ("huracan", "lamborghini-huracan"), ("lamborghini", "lamborghini-huracan"),
+        ("ferrari", "ferrari-488"), ("488", "ferrari-488"),
+        ("ghost", "rolls-royce-ghost"), ("rolls", "rolls-royce-ghost"),
+        ("mulsanne", "bentley-mulsanne"), ("bentley", "bentley-mulsanne"),
+        ("maybach", "mercedes-maybach-s450"),
+        ("c300", "mercedes-c300"), ("c 300", "mercedes-c300"), ("c-class", "mercedes-c300"),
+        ("s450", "mercedes-s450"), ("s 450", "mercedes-s450"), ("s-class", "mercedes-s450"), ("mercedes", "mercedes-s450"),
+        ("panamera", "porsche-panamera"), ("macan", "porsche-macan"),
+        ("718", "porsche-718"), ("boxster", "porsche-718"), ("cayman", "porsche-718"),
+        ("911", "porsche-911"), ("carrera", "porsche-911"), ("porsche", "porsche-911"),
+        ("z4", "bmw-z4"), ("4 series", "bmw-4-series"), ("m440", "bmw-4-series"),
+        ("7 series", "bmw-7-series"), ("i7", "bmw-7-series"), ("bmw", "bmw-7-series"),
+        ("land cruiser", "toyota-land-cruiser"), ("landcruiser", "toyota-land-cruiser"),
+        ("rx", "lexus-rx350"), ("lexus", "lexus-rx350"),
+        ("range rover", "range-rover"), ("audi", "audi-q8"), ("q8", "audi-q8")
+    };
+    string? fallback = null;
+    foreach (var entry in map)
+    {
+        if (key.Contains(entry.Key)) { fallback = Url.Content("~/_content/RentCar.Web/img/cars/") + entry.Slug + ".jpg"; break; }
+    }
+    var photo = string.IsNullOrWhiteSpace(dbPath) ? fallback : dbPath;
+}
+@if (!string.IsNullOrEmpty(photo))
+{
+    <img src="@photo" alt="@carName" loading="lazy" data-fallback="@fallback" onerror="var f=this.getAttribute('data-fallback');if(f&amp;&amp;this.getAttribute('src')!==f){this.src=f}else{this.remove()}" />
+}

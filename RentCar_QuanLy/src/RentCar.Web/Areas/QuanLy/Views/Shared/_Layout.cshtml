@@ -23,31 +23,47 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
     <title>@(ViewData["Title"] is string pageTitle && pageTitle.Length > 0 ? pageTitle + " · " : "")RentCar</title>
+    <link rel="icon" type="image/png" href="~/_content/RentCar.Web/img/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/_content/RentCar.Web/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <div class="ambient" aria-hidden="true">
-        <span class="blob blob--mint"></span>
-        <span class="blob blob--sky"></span>
-        <span class="blob blob--pearl"></span>
+    <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+
+    <div class="topstrip">
+        <div class="topstrip__inner">
+            <span>Thuê xe tự lái, giữ chỗ 24 giờ</span>
+            <span>Hợp đồng điện tử, bàn giao có biên bản</span>
+        </div>
     </div>
 
-    <a class="skip-link" href="#main">Bỏ qua tới nội dung chính</a>
+    <div class="masthead">
+        <div class="masthead__inner">
+            <a class="brand" asp-controller="Catalog" asp-action="Index">
+                <span class="brand__logo" title="RentCar, thuê xe và quản lý hợp đồng"><img src="~/_content/RentCar.Web/img/logo-rentcar.png" alt="RentCar" width="639" height="468" /></span>
+            </a>
+            <p class="masthead__pitch">
+                <strong>Thuê xe tự lái, nhận xe nhanh gọn</strong>
+                <span>Xe sẵn sàng theo lịch thật, giá tính rõ theo ngày và theo tuần</span>
+            </p>
+            <div class="masthead__board" aria-hidden="true">
+                <div class="board__plate">
+                    <span class="board__step"><b>01</b>Chọn xe</span>
+                    <span class="board__step"><b>02</b>Giữ chỗ 24 giờ</span>
+                    <span class="board__step"><b>03</b>Đặt cọc, ký hợp đồng</span>
+                    <span class="board__step"><b>04</b>Nhận xe</span>
+                </div>
+                <div class="board__bars"><i></i><i></i><i></i><i></i></div>
+            </div>
+        </div>
+    </div>
 
     <header class="topbar">
         <div class="topbar__inner">
-            <a class="brand" asp-controller="Catalog" asp-action="Index">
-                <span class="brand__mark">RC</span>
-                <span class="brand__text">
-                    <strong>RentCar</strong>
-                    <small>Thuê xe &amp; quản lý hợp đồng</small>
-                </span>
-            </a>
-
             <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false">Menu</button>
 
             <nav id="site-nav" class="nav" aria-label="Điều hướng chính">
@@ -138,9 +154,11 @@
     </main>
 
     <footer class="footer">
-        Đồ án RentCar · Nhóm K24CNT2-G8 (DT11-03) · Dữ liệu giả lập, không dùng thanh toán thật
+        <span>Đồ án RentCar, nhóm K24CNT2-G8 (DT11-03)</span>
+        <span>Dữ liệu giả lập, không dùng thanh toán thật</span>
     </footer>
 
     <script src="~/_content/RentCar.Web/js/site.js" asp-append-version="true"></script>
+    <script src="~/_content/RentCar.Web/js/fx.js" asp-append-version="true"></script>
 </body>
 </html>

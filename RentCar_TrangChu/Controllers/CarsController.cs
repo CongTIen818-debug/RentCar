@@ -59,7 +59,11 @@ public class CarsController(VehicleCatalog catalog, RentCarDbContext database, R
                                                                                                           
                                                                                                                       
             var quote = await pricing.QuoteAsync([car], withDriver ? 1 : 0, days, pickupAt.Value, cancellationToken);
-            return Json(new { days, dailyTotal = car.DailyRate + (withDriver ? RentalPricing.DriverDailyRate : 0), total = quote.Payable, taxIncluded = true });
+            return Json(new { days, weeks = car.WeeklyRate > 0 ? days / 7 : 0,
+                extraDays = car.WeeklyRate > 0 && days >= 7 ? days % 7 : days,
+                dailyRate = car.DailyRate, weeklyRate = car.WeeklyRate,
+                driverDailyRate = withDriver ? RentalPricing.DriverDailyRate : 0,
+                dailyTotal = car.DailyRate + (withDriver ? RentalPricing.DriverDailyRate : 0), total = quote.Payable, taxIncluded = true });
         }
         catch (DomainException error) { return StatusCode(error.StatusCode, new { message = error.Message }); }
     }

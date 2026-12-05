@@ -1,3 +1,4 @@
+                                                       
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -30,6 +31,10 @@ public sealed class MyContractsController(CustomerContracts contracts, ILogger<M
     public Task<IActionResult> Details(int id, CancellationToken cancellationToken) => Show(id, "Details", cancellationToken);
     [HttpGet("{id:int}/in")]
     public Task<IActionResult> Print(int id, CancellationToken cancellationToken) => Show(id, "Print", cancellationToken);
+                                                               
+    [HttpGet("{id:int}/hoa-don")]
+    public IActionResult Invoice(int id) => RedirectToAction(nameof(Details), new { id });
+      
                                                                         
                                                                                        
     private async Task<IActionResult> Show(int id, string viewName, CancellationToken ct)

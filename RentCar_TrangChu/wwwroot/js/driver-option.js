@@ -10,6 +10,7 @@
     const daysEl = summary.querySelector('[data-rental-days]');
     const rentalTotal = summary.querySelector('[data-rental-total]');
     const warning = document.getElementById('booking-warning');
+    const breakdown = document.querySelector('[data-rental-breakdown]');
     const format = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
     let timer, pending;
     function dateValue(prefix) {
@@ -27,7 +28,9 @@
         dailyTotal.textContent = format.format(daily);
         const pickupAt = dateValue('pickup'), returnAt = dateValue('return');
         if (!pickupAt || !returnAt) {
-            daysEl.textContent = '1'; rentalTotal.textContent = format.format(daily); return;
+            daysEl.textContent = '1 ngày'; rentalTotal.textContent = format.format(daily);
+            if (breakdown) { breakdown.hidden = true; breakdown.textContent = ''; }
+            return;
         }
         const controller = new AbortController(); pending = controller;
         const parameters = new URLSearchParams({ id: summary.dataset.carId, pickupAt, returnAt, withDriver: String(toggle?.checked ?? false) });
@@ -37,11 +40,24 @@
             const result = await response.json();
             if (!response.ok) throw new Error(result.message || 'Chưa tính được giá thuê. Vui lòng thử lại.');
             if (controller.signal.aborted) return;
-            daysEl.textContent = String(result.days); dailyTotal.textContent = format.format(result.dailyTotal); rentalTotal.textContent = format.format(result.total);
+            daysEl.textContent = result.weeks > 0
+                ? `${result.weeks} tuần${result.extraDays > 0 ? ` + ${result.extraDays} ngày` : ''}`
+                : `${result.days} ngày`;
+            dailyTotal.textContent = format.format(result.dailyTotal);
+            rentalTotal.textContent = format.format(result.total);
+            if (breakdown) {
+                breakdown.hidden = !(result.weeks > 0);
+                const parts = [`${result.weeks} tuần × ${format.format(result.weeklyRate)}`];
+                if (result.extraDays > 0) parts.push(`${result.extraDays} ngày × ${format.format(result.dailyRate)}`);
+                if (result.driverDailyRate > 0) parts.push(`Tài xế: ${result.days} ngày × ${format.format(result.driverDailyRate)}`);
+                breakdown.textContent = result.weeks > 0 ? parts.join(' + ') : '';
+            }
             if (warning?.dataset.quoteError) { warning.hidden = true; delete warning.dataset.quoteError; }
         } catch (error) {
             if (error.name === 'AbortError') return;
             rentalTotal.textContent = '—';
+            daysEl.textContent = '—';
+            if (breakdown) { breakdown.hidden = true; breakdown.textContent = ''; }
             if (warning) { warning.textContent = error.message; warning.hidden = false; warning.dataset.quoteError = 'true'; }
         }
     }
