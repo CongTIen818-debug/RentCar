@@ -2,5 +2,8 @@
 bin/
 obj/
 /tests/
+/HUONG_DAN_CHAY_BAN_ZIP.md
+/TICH_HOP_YEU_CAU_CUA_TOI.md
+/Kết hợp trang bán hàng và 1 số thay đổi RentCar(trang quản lý).md
 *.user
 appsettings.Development.json
