@@ -7,6 +7,25 @@
     if (!form) return;
 
     const pad = number => String(number).padStart(2, '0');
+    const selfBusyDays = new Set();
+    const otherBusyDays = new Set();
+    const busyUrl = form.dataset.busyUrl || '';
+
+    function dayKey(date) {
+        return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate());
+    }
+
+    function addBusyRange(range, targetSet) {
+        if (!range?.start || !range?.end) return;
+        const [sy, sm, sd] = range.start.split('-').map(Number);
+        const [ey, em, ed] = range.end.split('-').map(Number);
+        const cur = new Date(sy, sm - 1, sd);
+        const end = new Date(ey, em - 1, ed);
+        for (let guard = 0; cur <= end && guard < 400; guard++) {
+            targetSet.add(dayKey(cur));
+            cur.setDate(cur.getDate() + 1);
+        }
+    }
     function parseDate(value) {
         const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value);
         if (!match) return null;
@@ -82,14 +101,49 @@
             for (let index = 0; index < offset; index++) grid.append(document.createElement('span'));
             const total = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
             const selected = parseDate(dateInput.value);
+            const pickupPicked = parseDate(document.getElementById('pickupDate')?.value || '');
+            const returnPicked = parseDate(document.getElementById('returnDate')?.value || '');
+            const pickupMs = pickupPicked?.getTime() ?? null;
+            const returnMs = returnPicked?.getTime() ?? null;
+
             for (let day = 1; day <= total; day++) {
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.textContent = day;
                 const date = new Date(month.getFullYear(), month.getMonth(), day);
-                button.disabled = date < earliestDate(isPickup);
+                const key = dayKey(date);
+                const ms = date.getTime();
+                const isSelfBusy = selfBusyDays.has(key);
+                const isOtherBusy = !isSelfBusy && otherBusyDays.has(key);
+                const isPast = date < earliestDate(isPickup);
+
+                if (isSelfBusy || isOtherBusy) {
+                    const sameSet = isSelfBusy ? selfBusyDays : otherBusyDays;
+                    const prevDate = new Date(month.getFullYear(), month.getMonth(), day - 1);
+                    const nextDate = new Date(month.getFullYear(), month.getMonth(), day + 1);
+                    const dow = (date.getDay() + 6) % 7;
+                    const hasPrevSame = dow > 0 && sameSet.has(dayKey(prevDate)) && (isSelfBusy || !selfBusyDays.has(dayKey(prevDate)));
+                    const hasNextSame = dow < 6 && sameSet.has(dayKey(nextDate)) && (isSelfBusy || !selfBusyDays.has(dayKey(nextDate)));
+
+                    button.classList.add(isSelfBusy ? 'cal-day--self' : 'cal-day--other');
+                    if (!hasPrevSame) button.classList.add('cal-day--range-start');
+                    if (!hasNextSame) button.classList.add('cal-day--range-end');
+                    button.title = isSelfBusy
+                        ? 'Bạn đã đặt hoặc gửi yêu cầu ngày này'
+                        : 'Xe đã có lịch thuê hoặc bảo trì ngày này';
+                }
+
+                if (!isSelfBusy && !isOtherBusy) {
+                    if ((pickupMs !== null && ms === pickupMs) || (returnMs !== null && ms === returnMs)) {
+                        button.classList.add('cal-day--endpoint');
+                    } else if (pickupMs !== null && returnMs !== null && ms > pickupMs && ms < returnMs) {
+                        button.classList.add('cal-day--in-range');
+                    }
+                }
+
+                button.disabled = isPast || isSelfBusy || isOtherBusy;
                 button.setAttribute('aria-label', date.toLocaleDateString('vi-VN'));
-                button.setAttribute('aria-pressed', String(selected?.getTime() === date.getTime()));
+                button.setAttribute('aria-pressed', String(selected?.getTime() === ms));
                 button.addEventListener('click', () => {
                     dateInput.value = pad(day) + '/' + pad(month.getMonth() + 1) + '/' + month.getFullYear();
                     dateInput.dispatchEvent(new Event('input', { bubbles: true }));
@@ -99,6 +153,15 @@
                 grid.append(button);
             }
             calendar.append(grid);
+
+            if (busyUrl && !calendar.querySelector('.calendar-legend')) {
+                const legend = document.createElement('div');
+                legend.className = 'calendar-legend';
+                legend.innerHTML =
+                    '<span><i class="legend-dot legend-dot--self"></i>Lịch bạn đã đặt / yêu cầu</span>' +
+                    '<span><i class="legend-dot legend-dot--other"></i>Lịch của khách khác</span>';
+                calendar.append(legend);
+            }
         }
 
         function open() {
@@ -159,8 +222,22 @@
                 : '';
             return dateInput.checkValidity() && timeInput.checkValidity();
         }
-        return { sync, dateInput, timeInput, hiddenInput };
+        return { sync, dateInput, timeInput, hiddenInput, render, calendar };
     });
+
+    if (busyUrl) {
+        fetch(busyUrl, { headers: { Accept: 'application/json' } })
+            .then(r => r.ok ? r.json() : null)
+            .then(data => {
+                if (!data) return;
+                for (const r of (data.selfRanges || [])) addBusyRange(r, selfBusyDays);
+                for (const r of (data.otherRanges || [])) addBusyRange(r, otherBusyDays);
+                for (const p of pickers) {
+                    if (!p.calendar.hidden) p.render();
+                }
+            })
+            .catch(() => {});
+    }
 
     form.addEventListener('input', () => {
         for (const picker of pickers) {
