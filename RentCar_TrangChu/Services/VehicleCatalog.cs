@@ -53,21 +53,10 @@ public class VehicleCatalog(RentCarDbContext database, IWebHostEnvironment envir
     public async Task<IQueryable<VehicleSearchResult>> AvailableAsync(
         IQueryable<VehicleSearchResult> cars, DateTime start, DateTime end, CancellationToken cancellationToken)
     {
-                                                                               
-                                                                                                 
-                                                                                                           
-                                                                             
-                                                                                                     
-        var occupied = await database.Database.SqlQuery<OccupiedVehicle>($"""
-            SELECT DISTINCT idXe AS VehicleId
-            FROM dbo.vLichXe
-            WHERE {start} < ketThuc AND batDau < {end}
-            """).ToListAsync(cancellationToken);
-                                                                                                        
-                                                                            
-                                                                                        
-        var ids = occupied.Select(item => item.VehicleId).ToArray();
-        return ids.Length == 0 ? cars : cars.Where(car => !ids.Contains(car.Id));
+        var ids = await database.Database.SqlQuery<int>($"""
+            SELECT idXe AS [Value] FROM dbo.fnXeKhaDung({start}, {end})
+            """).ToArrayAsync(cancellationToken);
+        return cars.Where(car => ids.Contains(car.Id));
     }
 
                                                                                                     

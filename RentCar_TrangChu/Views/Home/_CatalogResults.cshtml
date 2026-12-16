@@ -1,4 +1,14 @@
 @model VehicleFilterViewModel
+<div data-catalog-meta hidden data-total="@Model.ResultCount" data-is-search="@(Model.IsSearch ? "true" : "false")"
+     data-pickup-date="@Model.PickupAt?.ToString("dd/MM/yyyy")" data-pickup-time="@(Model.PickupAt?.ToString("HH:mm") ?? "09:00")"
+     data-return-date="@Model.ReturnAt?.ToString("dd/MM/yyyy")" data-return-time="@(Model.ReturnAt?.ToString("HH:mm") ?? "09:00")"
+     data-pickup-at="@Model.PickupAt?.ToString("yyyy-MM-ddTHH:mm")" data-return-at="@Model.ReturnAt?.ToString("yyyy-MM-ddTHH:mm")"
+     data-location-id="@Model.LocationId"></div>
+@if (Model.ResultCount == 0)
+{
+    <p role="status" data-catalog-empty>Chưa có xe phù hợp. Bạn hãy thử lịch thuê hoặc bộ lọc khác.</p>
+}
+
 <partial name="_VehicleGrid" model="@(new VehicleListViewModel(Model.Results, Model.PickupAt, Model.ReturnAt))" />
         @if (Model.Pages > 1)
         {
@@ -13,3 +23,13 @@
                 @if(Model.Page<Model.Pages) { <a href="@PageUrl(Model.Page+1)">Trang sau →</a> }
             </nav>
         }
+
+@if (Context.Request.Headers["X-RentCar-Catalog"] == "1")
+{
+    <template data-catalog-filter-template><partial name="_VehicleFilters" model="Model" /></template>
+    @if (!Model.IsSearch)
+    {
+        <template data-catalog-intro-template><partial name="_HomeIntro" /></template>
+        <template data-catalog-story-template><partial name="_HomeStory" /></template>
+    }
+}

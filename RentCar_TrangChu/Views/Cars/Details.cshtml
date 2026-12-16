@@ -146,7 +146,8 @@
                                                                                                                                          
                    
               
-            <form id="rental-search" asp-controller="Rental" asp-action="Add" method="post" class="mt-2">
+            <form id="rental-search" asp-controller="Rental" asp-action="Add" method="post" class="mt-2"
+                  data-busy-url="@Url.Action("BusyDates", "Cars", new { id = Model.Car.Id })">
                 <input type="hidden" name="id" value="@Model.Car.Id" />
                 <div class="rental-search review-search mb-3">
                     <partial name="_MemberRentalDates" model="@(new RentalDates(Model.PickupAt, Model.ReturnAt))" />

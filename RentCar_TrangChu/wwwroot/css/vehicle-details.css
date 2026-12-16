@@ -311,3 +311,94 @@
     .vehicle-specification-table td { padding: 5px 10px 5px 0; }
     .vehicle-specification-table th:first-child { width: 36%; }
 }
+
+.rental-calendar .calendar-days {
+    column-gap: 0 !important;
+    row-gap: 4px !important;
+}
+
+.rental-calendar .calendar-days button.cal-day--self,
+.rental-calendar .calendar-days button.cal-day--self:disabled {
+    background: rgba(34, 197, 94, 0.30) !important;
+    color: #ecfdf5 !important;
+    border: none !important;
+    border-radius: 0;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+    font-weight: 700;
+}
+
+.rental-calendar .calendar-days button.cal-day--other,
+.rental-calendar .calendar-days button.cal-day--other:disabled {
+    background: rgba(239, 68, 68, 0.28) !important;
+    color: #fee2e2 !important;
+    border: none !important;
+    border-radius: 0;
+    opacity: 1 !important;
+    cursor: not-allowed !important;
+    font-weight: 700;
+}
+
+.rental-calendar .calendar-days button.cal-day--range-start,
+.rental-calendar .calendar-days button.cal-day--range-start:disabled {
+    border-top-left-radius: 999px !important;
+    border-bottom-left-radius: 999px !important;
+}
+
+.rental-calendar .calendar-days button.cal-day--range-end,
+.rental-calendar .calendar-days button.cal-day--range-end:disabled {
+    border-top-right-radius: 999px !important;
+    border-bottom-right-radius: 999px !important;
+}
+
+.rental-calendar .calendar-days button.cal-day--endpoint {
+    border-radius: 999px !important;
+    border: 2px solid #ff8c2b !important;
+    background: rgba(255, 122, 24, 0.30) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.rental-calendar .calendar-days button.cal-day--in-range {
+    background: rgba(255, 122, 24, 0.14) !important;
+    color: #ffe4c8 !important;
+}
+
+.rental-calendar .calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.72rem;
+    color: #cbd5e1;
+}
+
+.rental-calendar .calendar-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.rental-calendar .legend-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+}
+
+.rental-calendar .legend-dot--self {
+    background: rgba(34, 197, 94, 0.40);
+    border: 1px solid #22c55e;
+}
+
+.rental-calendar .legend-dot--other {
+    background: rgba(239, 68, 68, 0.40);
+    border: 1px solid #ef4444;
+}
+
+#btn-book-now:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}

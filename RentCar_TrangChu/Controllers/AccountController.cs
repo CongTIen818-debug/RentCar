@@ -10,7 +10,7 @@ using RentCar.Domain.Entities;
 using RentCar.Domain.Enums;
 using RentCar.Web.Models;
 
-namespace RentCar.Web.Controllers;
+namespace RentCar.Controllers;
 
 ///                                                                                                      
 public sealed class AccountController(
@@ -79,6 +79,9 @@ public sealed class AccountController(
             await auth.RegisterCustomerAsync(new RegisterCustomerRequest(
                 form.FullName, form.BirthDate, form.Phone, form.Email, form.IdNumber, form.Address,
                 form.LicenseNumber, form.LicenseClass, form.LicenseExpiry, form.Password, form.ConfirmPassword), ct);
+
+            if (User.Identity?.IsAuthenticated == true)
+                await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
 
             TempData["Success"] = "Đăng ký thành công. Hãy đăng nhập để tra cứu xe và gửi yêu cầu thuê.";
             return RedirectToAction(nameof(Login));

@@ -2,37 +2,37 @@
     <div class="storefront-footer-inner">
         <div class="storefront-footer-columns">
             <div class="storefront-footer-brand">
-                <div class="footer-wordmark"><span class="footer-brand-mark" aria-hidden="true">R</span><strong>Rent<span>Car</span></strong></div>
+                <a class="footer-wordmark" asp-controller="Home" asp-action="Index" aria-label="Về trang chủ RentCar"><span class="footer-brand-mark" aria-hidden="true">R</span><strong>Rent<span>Car</span></strong></a>
                 <p>Xe sang cho mọi hành trình.</p>
                 <span class="footer-brand-caption">TỰ LÁI · KÈM TÀI XẾ · SỰ KIỆN</span>
             </div>
             <section class="footer-column" aria-labelledby="footer-consultation">
                 <h2 id="footer-consultation">Tư vấn thuê xe</h2>
-                <p class="footer-highlight">Đồng hành cùng chuyến đi của bạn</p>
-                <p>Thuê một xe hoặc nhiều xe</p>
-                <p>Điểm giao nhận tại Hà Nội</p>
+                <p class="footer-highlight"><a asp-controller="Home" asp-action="Index" asp-fragment="home-story-title">Đồng hành cùng chuyến đi của bạn</a></p>
+                <p><a asp-controller="Home" asp-action="Index" asp-fragment="showroom-title">Thuê một xe hoặc nhiều xe</a></p>
+                <p><a asp-controller="Home" asp-action="Index" asp-fragment="rental-search">Điểm giao nhận tại Hà Nội</a></p>
             </section>
             <section class="footer-column" aria-labelledby="footer-support">
                 <h2 id="footer-support">Hỗ trợ khách hàng</h2>
                 <ul>
-                    <li><span>Hướng dẫn thuê xe</span></li>
-                    <li><span>Điều khoản thuê xe</span></li>
-                    <li><span>Chính sách đặt cọc</span></li>
-                    <li><span>Chính sách bảo mật</span></li>
+                    <li><a asp-controller="Home" asp-action="Terms" asp-fragment="dieu-kien-thue">Hướng dẫn thuê xe</a></li>
+                    <li><a asp-controller="Home" asp-action="Terms">Điều khoản thuê xe</a></li>
+                    <li><a asp-controller="Home" asp-action="Terms" asp-fragment="yeu-cau-va-dat-coc">Chính sách đặt cọc</a></li>
+                    <li><a asp-controller="Home" asp-action="Privacy">Chính sách bảo mật</a></li>
                 </ul>
             </section>
             <section class="footer-column" aria-labelledby="footer-about">
                 <h2 id="footer-about">Về RentCar</h2>
                 <ul>
-                    <li><span>Thuê xe tự lái</span></li>
-                    <li><span>Thuê xe kèm tài xế</span></li>
-                    <li><span>Thuê xe cho sự kiện</span></li>
-                    <li><span>Đội xe sang &amp; siêu xe</span></li>
+                    <li><a asp-controller="Services" asp-action="Index" asp-route-slug="thue-xe-tu-lai">Thuê xe tự lái</a></li>
+                    <li><a asp-controller="Services" asp-action="Index" asp-route-slug="thue-xe-kem-tai-xe">Thuê xe kèm tài xế</a></li>
+                    <li><a asp-controller="Services" asp-action="Index" asp-route-slug="thue-xe-su-kien">Thuê xe cho sự kiện</a></li>
+                    <li><a asp-controller="Home" asp-action="Index" asp-fragment="showroom-title">Đội xe sang &amp; siêu xe</a></li>
                 </ul>
             </section>
         </div>
         <div class="storefront-footer-bottom">
-            <p>&copy; @DateTime.Today.Year <span>RentCar</span>. Bảo lưu mọi quyền.</p>
+            <p>&copy; @DateTime.Today.Year <a asp-controller="Home" asp-action="Index">RentCar</a>. Bảo lưu mọi quyền.</p>
             <p class="footer-signature">TRỌN VẸN TỪNG HÀNH TRÌNH</p>
         </div>
     </div>

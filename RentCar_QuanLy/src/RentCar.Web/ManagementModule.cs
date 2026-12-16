@@ -85,7 +85,7 @@ services
 
         services.AddAuthorization();
         services.AddControllersWithViews()
-            .AddApplicationPart(typeof(Controllers.AccountController).Assembly)
+            .AddApplicationPart(typeof(ManagementModule).Assembly)
             .AddRazorOptions(options => options.ViewLocationExpanders.Insert(0, new ManagementViewLocationExpander()));
         return services;
     }

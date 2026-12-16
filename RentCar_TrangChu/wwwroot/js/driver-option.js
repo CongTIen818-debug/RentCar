@@ -10,6 +10,7 @@
     const daysEl = summary.querySelector('[data-rental-days]');
     const rentalTotal = summary.querySelector('[data-rental-total]');
     const warning = document.getElementById('booking-warning');
+    const bookBtn = document.getElementById('btn-book-now');
     const breakdown = document.querySelector('[data-rental-breakdown]');
     const format = new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' });
     let timer, pending;
@@ -30,6 +31,7 @@
         if (!pickupAt || !returnAt) {
             daysEl.textContent = '1 ngày'; rentalTotal.textContent = format.format(daily);
             if (breakdown) { breakdown.hidden = true; breakdown.textContent = ''; }
+            if (bookBtn) bookBtn.disabled = false;
             return;
         }
         const controller = new AbortController(); pending = controller;
@@ -38,8 +40,13 @@
         try {
             const response = await fetch(summary.dataset.quoteUrl + '?' + parameters, { signal: controller.signal, headers: { Accept: 'application/json' } });
             const result = await response.json();
-            if (!response.ok) throw new Error(result.message || 'Chưa tính được giá thuê. Vui lòng thử lại.');
+            if (!response.ok) {
+                const err = new Error(result.message || 'Chưa tính được giá thuê. Vui lòng thử lại.');
+                err.conflict = Boolean(result.conflict);
+                throw err;
+            }
             if (controller.signal.aborted) return;
+            if (bookBtn) bookBtn.disabled = false;
             daysEl.textContent = result.weeks > 0
                 ? `${result.weeks} tuần${result.extraDays > 0 ? ` + ${result.extraDays} ngày` : ''}`
                 : `${result.days} ngày`;
@@ -58,6 +65,7 @@
             rentalTotal.textContent = '—';
             daysEl.textContent = '—';
             if (breakdown) { breakdown.hidden = true; breakdown.textContent = ''; }
+            if (bookBtn) bookBtn.disabled = Boolean(error.conflict);
             if (warning) { warning.textContent = error.message; warning.hidden = false; warning.dataset.quoteError = 'true'; }
         }
     }

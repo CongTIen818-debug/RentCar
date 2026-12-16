@@ -44,37 +44,7 @@
 </section>
 @if (!showingResults)
 {
-<section class="rental-benefits" aria-labelledby="rental-benefits-title">
-    <h2 id="rental-benefits-title">Thuê xe sang, <span>trọn vẹn từng hành trình.</span></h2>
-    <div class="rental-benefits-grid">
-        <article>
-            <svg class="benefit-icon" aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4 4 7 8 9 4-2 8-5 8-9V6z"/><path d="m8 12 3 3 5-6"/></svg>
-            <div><h3>Chi phí rõ ràng</h3><p>Xem giá thuê và các khoản chi phí trước khi gửi yêu cầu.</p></div>
-        </article>
-        <article>
-            <svg class="benefit-icon" aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 14 1-5h14l1 5v5h-3v-2H7v2H4zM4 14h16M7 9l2-4h6l2 4"/></svg>
-            <div><h3>Đội xe đa dạng</h3><p>Khám phá xe sang và siêu xe phù hợp với chuyến đi của bạn.</p></div>
-        </article>
-        <article>
-            <svg class="benefit-icon" aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3l3 3h5a2 2 0 0 1 0 4H9l-3-2H3M15 16l4-3a2 2 0 0 1 3 2l-5 6H9M14 4c-3-3-7 1-3 4l3 3 3-3c4-3 0-7-3-4z"/></svg>
-            <div><h3>Linh hoạt nhu cầu</h3><p>Tự lái, kèm tài xế hoặc thuê nhiều xe cho sự kiện.</p></div>
-        </article>
-    </div>
-</section>
-<section class="rental-services" aria-label="Dịch vụ thuê xe">
-    <a class="rental-service rental-service-main" href="/dich-vu/thue-xe-tu-lai">
-        <img src="~/images/services/self-drive-showroom.png" asp-append-version="true" alt="Bộ sưu tập siêu xe cho thuê tự lái" />
-        <h2>Thuê xe tự lái</h2>
-    </a>
-    <a class="rental-service" href="/dich-vu/thue-xe-kem-tai-xe">
-        <img src="~/images/services/chauffeur.jpg" asp-append-version="true" alt="Nội thất xe sang cho dịch vụ thuê kèm tài xế" />
-        <h2>Thuê kèm tài xế</h2>
-    </a>
-    <a class="rental-service rental-service-event" href="/dich-vu/thue-xe-su-kien">
-        <img src="~/images/services/event-rental-corrected.png" asp-append-version="true" alt="Người mẫu bên chiếc Rolls-Royce vàng tại showroom" />
-        <h2>Thuê xe sự kiện</h2>
-    </a>
-</section>
+    <partial name="_HomeIntro" />
 }
 
 @if (Model is { SearchError: null })
@@ -83,12 +53,8 @@
         <div class="showroom-heading">
             <p>BỘ SƯU TẬP RENTCAR</p>
             <h2 id="showroom-title">@(Model.IsSearch ? "Kết quả tìm xe" : "Cho thuê xe sang & siêu xe")</h2>
-            <span>@Model.ResultCount xe phù hợp</span>
+            <span data-catalog-count>@Model.ResultCount xe phù hợp</span>
         </div>
-        @if (Model.ResultCount == 0)
-        {
-            <p role="status">Chưa có xe phù hợp. Bạn hãy thử lịch thuê hoặc bộ lọc khác.</p>
-        }
         <p class="catalog-feedback" data-catalog-feedback role="status" aria-live="polite"></p>
         <div class="catalog-toolbar">
             <button type="button" class="drawer-toggle" data-sidebar-toggle aria-controls="storefront-sidebar" aria-expanded="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16" /></svg><span>Danh mục</span></button>
@@ -105,73 +71,7 @@
 }
 
 @section Sidebar {
-    <div class="vehicle-filters">
-        <h2>Lọc xe</h2>
-        @if (Model is null)
-        {
-            <p role="status">Chưa tải được bộ lọc từ cơ sở dữ liệu.</p>
-        }
-        else
-        {
-            <div>
-                <details class="filter-group" open="@(Model.SelectedBrands.Length > 0)">
-                    <summary>Hãng xe @if (Model.SelectedBrands.Length > 0) { <span class="filter-selected-count">@Model.SelectedBrands.Length</span> }</summary>
-                    <fieldset>
-                        <legend class="visually-hidden">Hãng xe</legend>
-                        @foreach (var option in Model.Brands)
-                        {
-                            <label class="vehicle-filter-option">
-                                <input form="rental-search" type="checkbox" name="brands" value="@option.Value"
-                                       checked="@Model.SelectedBrands.Contains(option.Value, StringComparer.OrdinalIgnoreCase)" />
-                                <span>@option.Value</span><small>@option.Count</small>
-                            </label>
-                        }
-                    </fieldset>
-                </details>
-                <details class="filter-group" open="@(Model.SelectedTypes.Length > 0)">
-                    <summary>Loại xe @if (Model.SelectedTypes.Length > 0) { <span class="filter-selected-count">@Model.SelectedTypes.Length</span> }</summary>
-                    <fieldset>
-                        <legend class="visually-hidden">Loại xe</legend>
-                        @foreach (var option in Model.Types)
-                        {
-                            <label class="vehicle-filter-option">
-                                <input form="rental-search" type="checkbox" name="types" value="@option.Value" checked="@Model.SelectedTypes.Contains(option.Value)" />
-                                <span>@option.Value</span><small>@option.Count</small>
-                            </label>
-                        }
-                    </fieldset>
-                </details>
-                <details class="filter-group" open="@(Model.SelectedSeats.Length > 0)">
-                    <summary>Số chỗ @if (Model.SelectedSeats.Length > 0) { <span class="filter-selected-count">@Model.SelectedSeats.Length</span> }</summary>
-                    <fieldset>
-                        <legend class="visually-hidden">Số chỗ</legend>
-                        @foreach (var option in Model.Seats)
-                        {
-                            <label class="vehicle-filter-option">
-                                <input form="rental-search" type="checkbox" name="seats" value="@option.Value" checked="@Model.SelectedSeats.Contains(option.Value)" />
-                                <span>@option.Value chỗ</span><small>@option.Count</small>
-                            </label>
-                        }
-                    </fieldset>
-                </details>
-
-                <details class="filter-group" open="@(Model.Search.Transmissions.Length>0)"><summary>Hộp số</summary><fieldset><legend class="visually-hidden">Hộp số</legend>
-                    @foreach(var option in Model.Transmissions) { <label class="vehicle-filter-option"><input form="rental-search" type="checkbox" name="transmissions" value="@option.Value" checked="@Model.Search.Transmissions.Contains(option.Value)" /><span>@option.Value</span><small>@option.Count</small></label> }
-                </fieldset></details>
-                <details class="filter-group" open="@(Model.Search.Fuels.Length>0)"><summary>Nhiên liệu</summary><fieldset><legend class="visually-hidden">Nhiên liệu</legend>
-                    @foreach(var option in Model.Fuels) { <label class="vehicle-filter-option"><input form="rental-search" type="checkbox" name="fuels" value="@option.Value" checked="@Model.Search.Fuels.Contains(option.Value)" /><span>@option.Value</span><small>@option.Count</small></label> }
-                </fieldset></details>
-        <div class="sidebar-sort"><label for="car-sort">Sắp xếp đội xe</label>
-        <select id="car-sort" name="sort" form="rental-search">
-            @foreach (var option in new[] { ("default","Mặc định"),("price-asc","Giá tăng dần"),("price-desc","Giá giảm dần"),("name","Tên xe A–Z"),("seats","Số chỗ tăng dần") })
-            { <option value="@option.Item1" selected="@(Model.Search.Sort == option.Item1)">@option.Item2</option> }
-        </select></div>
-                <button form="rental-search" type="submit" formnovalidate>Áp dụng</button>
-                <a asp-controller="Home" asp-action="Index">Xóa lọc</a>
-                <p class="vehicle-filter-count" role="status">@Model.ResultCount xe phù hợp</p>
-            </div>
-        }
-    </div>
+    <partial name="_VehicleFilters" model="Model" />
 }
 
 @section Scripts {
