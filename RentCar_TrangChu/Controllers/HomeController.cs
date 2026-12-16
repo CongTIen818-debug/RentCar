@@ -33,10 +33,17 @@ public class HomeController(CatalogSearchService searcher, VehicleCatalog catalo
         }
         catch(DomainException ex)
         {
+            if (Request.Headers["X-RentCar-Catalog"] == "1") return BadRequest(new { message = ex.Message });
             Response.StatusCode=400;
             return View(new VehicleFilterViewModel([],search.Brands,[],search.Seats,[],search.Types,0,0,0,search.PickupAt,search.ReturnAt,true,ex.Message,[]) {Search=search,Locations=[],LocationId=search.LocationId});
         }
-        catch(SqlException ex) {logger.LogError(ex,"Unable to search fleet.");Response.StatusCode=503;return View();}
+        catch(SqlException ex)
+        {
+            logger.LogError(ex,"Unable to search fleet.");
+            if (Request.Headers["X-RentCar-Catalog"] == "1") return StatusCode(503, new { message = "Chưa tải được dữ liệu xe. Vui lòng thử lại sau." });
+            Response.StatusCode=503;
+            return View();
+        }
     }
     public IActionResult Privacy()=>View();
     [HttpGet("dieu-khoan")]

@@ -2,7 +2,8 @@
 @{ Layout = "/Views/Shared/_AuthLayout.cshtml"; ViewData["Title"] = "Đăng nhập"; }
 <p class="auth-eyebrow">CHÀO MỪNG TRỞ LẠI</p>
 <h1>Đăng nhập</h1>
-<p class="auth-intro">Tiếp tục hành trình và quản lý những chuyến đi của bạn.</p>
+<p class="auth-intro">Tài khoản: tien123456@gmail.com</p>
+<p class="auth-intro">Mật khẩu: 2410900074K24cnt2</p>
 <nav class="auth-tabs" aria-label="Tài khoản"><a asp-controller="Account" asp-action="Login" aria-current="page">Đăng nhập</a><a asp-controller="Account" asp-action="Register">Đăng ký</a></nav>
 @Html.ValidationSummary(true, "", new { @class = "auth-notice auth-notice-error", role = "alert" })
 <form class="auth-form" method="post" asp-controller="Account" asp-action="Login" novalidate>

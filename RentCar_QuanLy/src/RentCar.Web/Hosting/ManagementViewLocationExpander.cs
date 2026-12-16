@@ -9,7 +9,7 @@ public sealed class ManagementViewLocationExpander : IViewLocationExpander
     public void PopulateValues(ViewLocationExpanderContext context)
     {
         var action = context.ActionContext.ActionDescriptor as ControllerActionDescriptor;
-        context.Values["ManagementModule"] = action?.ControllerTypeInfo.Assembly == typeof(Controllers.AccountController).Assembly ? "1" : "0";
+        context.Values["ManagementModule"] = action?.ControllerTypeInfo.Assembly == typeof(RentCar.Web.ManagementModule).Assembly ? "1" : "0";
     }
     public IEnumerable<string> ExpandViewLocations(ViewLocationExpanderContext context, IEnumerable<string> viewLocations) =>
         context.Values["ManagementModule"] == "1"

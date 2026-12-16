@@ -33,3 +33,13 @@
     .footer-column h2 { margin-bottom: 15px; }
     .storefront-footer-bottom { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
+
+.storefront-footer a { color: inherit; text-decoration: none; }
+.storefront-footer .footer-column li a,
+.storefront-footer .storefront-footer-bottom p a { color: var(--brand-text); }
+.storefront-footer a:hover { color: var(--brand-text); text-decoration: underline; text-underline-offset: 4px; }
+.storefront-footer a:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 4px; border-radius: 3px; }
+#rental-search,
+#showroom-title,
+#home-story-title,
+.rentcar-terms section[id] { scroll-margin-top: calc(var(--rentcar-header-height, 80px) + 24px); }

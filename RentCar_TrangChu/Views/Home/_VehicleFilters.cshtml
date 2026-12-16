@@ -1,0 +1,70 @@
+@model VehicleFilterViewModel
+<div class="vehicle-filters" data-catalog-filters>
+        <h2>Lọc xe</h2>
+        @if (Model is null)
+        {
+            <p role="status">Chưa tải được bộ lọc từ cơ sở dữ liệu.</p>
+        }
+        else
+        {
+            <div>
+                <details class="filter-group" open="@(Model.SelectedBrands.Length > 0)">
+                    <summary>Hãng xe @if (Model.SelectedBrands.Length > 0) { <span class="filter-selected-count">@Model.SelectedBrands.Length</span> }</summary>
+                    <fieldset>
+                        <legend class="visually-hidden">Hãng xe</legend>
+                        @foreach (var option in Model.Brands)
+                        {
+                            <label class="vehicle-filter-option">
+                                <input form="rental-search" type="checkbox" name="brands" value="@option.Value"
+                                       checked="@Model.SelectedBrands.Contains(option.Value, StringComparer.OrdinalIgnoreCase)" />
+                                <span>@option.Value</span><small>@option.Count</small>
+                            </label>
+                        }
+                    </fieldset>
+                </details>
+                <details class="filter-group" open="@(Model.SelectedTypes.Length > 0)">
+                    <summary>Loại xe @if (Model.SelectedTypes.Length > 0) { <span class="filter-selected-count">@Model.SelectedTypes.Length</span> }</summary>
+                    <fieldset>
+                        <legend class="visually-hidden">Loại xe</legend>
+                        @foreach (var option in Model.Types)
+                        {
+                            <label class="vehicle-filter-option">
+                                <input form="rental-search" type="checkbox" name="types" value="@option.Value" checked="@Model.SelectedTypes.Contains(option.Value)" />
+                                <span>@option.Value</span><small>@option.Count</small>
+                            </label>
+                        }
+                    </fieldset>
+                </details>
+                <details class="filter-group" open="@(Model.SelectedSeats.Length > 0)">
+                    <summary>Số chỗ @if (Model.SelectedSeats.Length > 0) { <span class="filter-selected-count">@Model.SelectedSeats.Length</span> }</summary>
+                    <fieldset>
+                        <legend class="visually-hidden">Số chỗ</legend>
+                        @foreach (var option in Model.Seats)
+                        {
+                            <label class="vehicle-filter-option">
+                                <input form="rental-search" type="checkbox" name="seats" value="@option.Value" checked="@Model.SelectedSeats.Contains(option.Value)" />
+                                <span>@option.Value chỗ</span><small>@option.Count</small>
+                            </label>
+                        }
+                    </fieldset>
+                </details>
+
+                <details class="filter-group" open="@(Model.Search.Transmissions.Length>0)"><summary>Hộp số</summary><fieldset><legend class="visually-hidden">Hộp số</legend>
+                    @foreach(var option in Model.Transmissions) { <label class="vehicle-filter-option"><input form="rental-search" type="checkbox" name="transmissions" value="@option.Value" checked="@Model.Search.Transmissions.Contains(option.Value)" /><span>@option.Value</span><small>@option.Count</small></label> }
+                </fieldset></details>
+                <details class="filter-group" open="@(Model.Search.Fuels.Length>0)"><summary>Nhiên liệu</summary><fieldset><legend class="visually-hidden">Nhiên liệu</legend>
+                    @foreach(var option in Model.Fuels) { <label class="vehicle-filter-option"><input form="rental-search" type="checkbox" name="fuels" value="@option.Value" checked="@Model.Search.Fuels.Contains(option.Value)" /><span>@option.Value</span><small>@option.Count</small></label> }
+                </fieldset></details>
+        <div class="sidebar-sort"><label for="car-sort">Sắp xếp đội xe</label>
+        <select id="car-sort" name="sort" form="rental-search">
+            @foreach (var option in new[] { ("default","Mặc định"),("price-asc","Giá tăng dần"),("price-desc","Giá giảm dần"),("name","Tên xe A–Z"),("seats","Số chỗ tăng dần") })
+            { <option value="@option.Item1" selected="@(Model.Search.Sort == option.Item1)">@option.Item2</option> }
+        </select></div>
+                <button form="rental-search" type="submit" formnovalidate data-catalog-apply>Áp dụng</button>
+                <a asp-controller="Home" asp-action="Index" asp-route-pickupAt="@Model.PickupAt?.ToString("yyyy-MM-ddTHH:mm")"
+                   asp-route-returnAt="@Model.ReturnAt?.ToString("yyyy-MM-ddTHH:mm")"
+                   asp-route-locationId="@Model.LocationId" data-catalog-clear>Xóa lọc</a>
+                <p class="vehicle-filter-count" role="status">@Model.ResultCount xe phù hợp</p>
+            </div>
+        }
+    </div>

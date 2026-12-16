@@ -495,15 +495,18 @@ public sealed class RentalService(IAppDbContext db)
             vehicleIds.Contains(l.VehicleId) && l.ContractId != contract.Id
             && (l.Contract.Status == ContractStatus.Confirmed
                 || l.Contract.Status == ContractStatus.Active
+                || l.Contract.Status == ContractStatus.Completed
                 || (l.Contract.Status == ContractStatus.PendingConfirmation && l.Contract.HoldUntil > now))
-            && l.Contract.StartAt < end
+            && l.Contract.StartAt.Date <= end.Date
             && ((l.Contract.Status == ContractStatus.Active && (l.Contract.Handover == null || l.Contract.Handover.ReturnedAt == null))
-                || start < (l.Contract.Handover != null && l.Contract.Handover.ReturnedAt != null ? l.Contract.Handover.ReturnedAt.Value : l.Contract.EndAt)), ct);
+                || start.Date <= (l.Contract.Handover != null && l.Contract.Handover.ReturnedAt != null
+                    && l.Contract.Handover.ReturnedAt.Value > l.Contract.EndAt
+                    ? l.Contract.Handover.ReturnedAt.Value.Date : l.Contract.EndAt.Date)), ct);
         if (contractClash) return true;
 
         return await db.RentalRequests.AsNoTracking().AnyAsync(r =>
             r.Lines.Any(l => vehicleIds.Contains(l.VehicleId)) && r.Id != contract.RentalRequestId && r.Status == RentalRequestStatus.Pending && r.HoldUntil > now
-            && r.StartAt < end && start < r.EndAt, ct);
+            && r.StartAt.Date <= end.Date && start.Date <= r.EndAt.Date, ct);
     }
 
     private async Task<decimal> GetPriceFactorAsync(int vehicleTypeId, DateTime at, CancellationToken ct)
